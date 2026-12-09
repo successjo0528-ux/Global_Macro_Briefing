@@ -1,8 +1,8 @@
 {
   "metadata": {
     "title": "글로벌 매크로 & 경제 모닝 브리핑",
-    "updated_at": "2026-12-09 05:05:32",
-    "date_str": "2026년 12월 09일 (수)",
+    "updated_at": "2026-12-10 05:02:08",
+    "date_str": "2026년 12월 10일 (목)",
     "indicator_count": 19,
     "news_count": 25
   },
@@ -16,23 +16,23 @@
       "unit": "%",
       "format": "{:.3f}%",
       "description": "단기 무위험 금리 및 연준의 기준금리 방향성을 가장 빠르게 선반영하는 단기채 지표",
-      "price": 4.247,
-      "previous_close": 4.147,
-      "change": 0.1,
-      "change_percent": 2.41,
-      "display_price": "4.247%",
+      "price": 4.245,
+      "previous_close": 4.207,
+      "change": 0.038,
+      "change_percent": 0.9,
+      "display_price": "4.245%",
       "status": "up",
       "history": [
-        4.147,
         4.207,
         4.215,
         4.213,
         4.218,
         4.232,
-        4.247
+        4.247,
+        4.245
       ],
       "chart_url": "https://finance.yahoo.com/quote/%5EIRX/",
-      "updated_at": "2026-12-08 20:00:42"
+      "updated_at": "2026-12-09 20:00:43"
     },
     {
       "id": "us10y",
@@ -44,23 +44,23 @@
       "has_yield_signal": true,
       "format": "{:.3f}%",
       "description": "글로벌 무위험 금리 벤치마크, 밸류에이션 및 유동성 바로미터 (5% 돌파 시 경계 경보)",
-      "price": 4.993,
-      "previous_close": 4.923,
-      "change": 0.07,
-      "change_percent": 1.42,
-      "display_price": "4.993%",
-      "status": "up",
+      "price": 4.941,
+      "previous_close": 5.054,
+      "change": -0.113,
+      "change_percent": -2.24,
+      "display_price": "4.941%",
+      "status": "down",
       "history": [
-        4.923,
         5.054,
         5.076,
         5.076,
         5.022,
         5.004,
-        4.993
+        5.004,
+        4.941
       ],
       "chart_url": "https://finance.yahoo.com/quote/%5ETNX/",
-      "updated_at": "2026-12-08 20:00:42",
+      "updated_at": "2026-12-09 20:00:43",
       "yield_signal": {
         "level": "warn",
         "tag": "🟠 주의 구간 (4.50~5.00%)",
@@ -76,23 +76,23 @@
       "unit": "%",
       "format": "{:.3f}%",
       "description": "초장기 채권 금리, 미국의 막대한 재정적자 및 기간 프리미엄(Term Premium) 바로미터",
-      "price": 5.358,
-      "previous_close": 5.301,
-      "change": 0.057,
-      "change_percent": 1.08,
-      "display_price": "5.358%",
-      "status": "up",
+      "price": 5.308,
+      "previous_close": 5.415,
+      "change": -0.107,
+      "change_percent": -1.98,
+      "display_price": "5.308%",
+      "status": "down",
       "history": [
-        5.301,
         5.415,
         5.425,
         5.418,
         5.378,
         5.366,
-        5.358
+        5.367,
+        5.308
       ],
       "chart_url": "https://finance.yahoo.com/quote/%5ETYX/",
-      "updated_at": "2026-12-08 20:00:42"
+      "updated_at": "2026-12-09 20:00:43"
     },
     {
       "id": "dxy",
@@ -103,22 +103,22 @@
       "unit": "pt",
       "format": "{:.2f} pt",
       "description": "주요 6개국 통화 대비 달러화 가치 (달러 강세/약세 지표)",
-      "price": 104.733,
-      "previous_close": 104.72,
-      "change": 0.013,
-      "change_percent": 0.01,
-      "display_price": "104.73 pt",
-      "status": "up",
+      "price": 104.793,
+      "previous_close": 104.84,
+      "change": -0.047,
+      "change_percent": -0.04,
+      "display_price": "104.79 pt",
+      "status": "down",
       "history": [
-        104.72,
         104.84,
         105.04,
         104.9,
         104.64,
-        104.733
+        104.74,
+        104.793
       ],
       "chart_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
-      "updated_at": "2026-12-08 20:00:43"
+      "updated_at": "2026-12-09 20:00:44"
     },
     {
       "id": "usdjpy",
@@ -129,23 +129,23 @@
       "unit": "엔",
       "format": "{:,.2f}엔",
       "description": "엔 캐리 트레이드 청산 리스크 및 일본은행(BOJ) 통화정책 바로미터",
-      "price": 160.79,
-      "previous_close": 159.561,
-      "change": 1.229,
-      "change_percent": 0.77,
-      "display_price": "160.79엔",
+      "price": 161.232,
+      "previous_close": 159.611,
+      "change": 1.621,
+      "change_percent": 1.02,
+      "display_price": "161.23엔",
       "status": "up",
       "history": [
-        159.561,
         159.611,
         160.71,
         160.578,
         160.935,
         160.74,
-        160.79
+        160.332,
+        161.232
       ],
       "chart_url": "https://finance.yahoo.com/quote/JPY%3DX/",
-      "updated_at": "2026-12-08 20:00:43"
+      "updated_at": "2026-12-09 20:00:44"
     },
     {
       "id": "gold",
@@ -156,22 +156,22 @@
       "unit": "$",
       "format": "${:,.2f}",
       "description": "인플레이션 헤지 및 대표 닻(Anchor) 안전자산, 실질금리 역방향 흐름",
-      "price": 3792.1,
-      "previous_close": 3627.7,
-      "change": 164.4,
-      "change_percent": 4.53,
-      "display_price": "$3,792.10",
+      "price": 3796.8,
+      "previous_close": 3679.5,
+      "change": 117.3,
+      "change_percent": 3.19,
+      "display_price": "$3,796.80",
       "status": "up",
       "history": [
-        3627.7,
         3679.5,
         3770.9,
         3783.3,
         3784.8,
-        3792.1
+        3797.1,
+        3796.8
       ],
       "chart_url": "https://finance.yahoo.com/quote/GC%3DF/",
-      "updated_at": "2026-12-08 20:00:43"
+      "updated_at": "2026-12-09 20:00:44"
     },
     {
       "id": "wti",
@@ -182,22 +182,22 @@
       "unit": "$",
       "format": "${:.2f}",
       "description": "헤드라인 인플레이션 시한폭탄 및 원자재 물가 압력 지표",
-      "price": 82.0,
-      "previous_close": 86.41,
-      "change": -4.41,
-      "change_percent": -5.1,
-      "display_price": "$82.00",
+      "price": 82.11,
+      "previous_close": 86.99,
+      "change": -4.88,
+      "change_percent": -5.61,
+      "display_price": "$82.11",
       "status": "down",
       "history": [
-        86.41,
         86.99,
         84.36,
         83.15,
         81.59,
-        82.0
+        82.29,
+        82.11
       ],
       "chart_url": "https://finance.yahoo.com/quote/CL%3DF/",
-      "updated_at": "2026-12-08 20:00:43"
+      "updated_at": "2026-12-09 20:00:44"
     },
     {
       "id": "btc",
@@ -208,23 +208,23 @@
       "unit": "$",
       "format": "${:,.0f}",
       "description": "글로벌 위험자산 선호도 및 잉여 유동성 측정 지표",
-      "price": 47657.66,
-      "previous_close": 58867.992,
-      "change": -11210.332,
-      "change_percent": -19.04,
-      "display_price": "$47,658",
+      "price": 49822.5,
+      "previous_close": 52760.89,
+      "change": -2938.39,
+      "change_percent": -5.57,
+      "display_price": "$49,822",
       "status": "down",
       "history": [
-        58867.992,
         52760.891,
         45358.289,
         43018.336,
         46408.949,
         47403.434,
-        47657.66
+        47297.52,
+        49822.5
       ],
       "chart_url": "https://finance.yahoo.com/quote/BTC-USD/",
-      "updated_at": "2026-12-08 20:00:43"
+      "updated_at": "2026-12-09 20:00:46"
     },
     {
       "id": "tga",
@@ -236,23 +236,23 @@
       "is_tga": true,
       "format": "${:,.1f}B",
       "description": "스콧 베센트 재무장관의 유동성 탄약고 (잔고 방출=유동성 공급/주가상승, 충전=유동성 흡수)",
-      "price": 888.1,
-      "previous_close": 17.7,
-      "change": 870.4,
+      "price": 871.7,
+      "previous_close": 35.0,
+      "change": 836.7,
       "change_percent": 0.0,
-      "display_price": "$888.1B (약 8,881억$)",
+      "display_price": "$871.7B (약 8,717억$)",
       "status": "up",
       "history": [
-        348.3,
-        291.8,
-        944.7,
-        871.7,
         34.1,
         17.7,
-        888.1
+        888.1,
+        885.7,
+        20.9,
+        35.0,
+        871.7
       ],
       "chart_url": "https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/operating-cash-balance",
-      "updated_at": "2026-12-08 20:00:43"
+      "updated_at": "2026-12-09 20:00:46"
     },
     {
       "id": "sp500",
@@ -263,23 +263,23 @@
       "unit": "pt",
       "format": "{:,.2f}",
       "description": "미국 대형주 대표 벤치마크 및 글로벌 주식 투자 심리",
-      "price": 7259.53,
-      "previous_close": 7297.49,
-      "change": -37.96,
-      "change_percent": -0.52,
-      "display_price": "7,259.53",
+      "price": 7213.24,
+      "previous_close": 7344.73,
+      "change": -131.49,
+      "change_percent": -1.79,
+      "display_price": "7,213.24",
       "status": "down",
       "history": [
-        7344.73,
         7404.2,
         7401.26,
         7405.98,
         7297.07,
         7222.54,
-        7259.53
+        7257.08,
+        7213.24
       ],
       "chart_url": "https://finance.yahoo.com/quote/%5EGSPC/",
-      "updated_at": "2026-12-08 20:00:44"
+      "updated_at": "2026-12-09 20:00:46"
     },
     {
       "id": "nasdaq",
@@ -290,23 +290,23 @@
       "unit": "pt",
       "format": "{:,.2f}",
       "description": "빅테크 및 성장주 중심의 글로벌 기술주 지표",
-      "price": 26682.596,
-      "previous_close": 26726.39,
-      "change": -43.794,
-      "change_percent": -0.16,
-      "display_price": "26,682.60",
+      "price": 26635.438,
+      "previous_close": 27065.43,
+      "change": -429.992,
+      "change_percent": -1.59,
+      "display_price": "26,635.44",
       "status": "down",
       "history": [
-        27065.43,
         27523.77,
         27367.561,
         27610.99,
         26895.391,
         26454.18,
-        26682.596
+        26691.381,
+        26635.438
       ],
       "chart_url": "https://finance.yahoo.com/quote/%5ENDX/",
-      "updated_at": "2026-12-08 20:00:44"
+      "updated_at": "2026-12-09 20:00:46"
     },
     {
       "id": "sox",
@@ -317,23 +317,23 @@
       "unit": "pt",
       "format": "{:,.2f}",
       "description": "글로벌 AI/반도체 밸류체인 및 삼성전자/SK하이닉스 외국인 수급 직결",
-      "price": 8924.183,
-      "previous_close": 9186.71,
-      "change": -262.527,
-      "change_percent": -2.86,
-      "display_price": "8,924.18",
+      "price": 9058.226,
+      "previous_close": 9438.71,
+      "change": -380.484,
+      "change_percent": -4.03,
+      "display_price": "9,058.23",
       "status": "down",
       "history": [
-        9438.71,
         9883.19,
         9626.8,
         10002.29,
         9362.48,
         8991.85,
-        8924.183
+        8933.82,
+        9058.226
       ],
       "chart_url": "https://finance.yahoo.com/quote/%5ESOX/",
-      "updated_at": "2026-12-08 20:00:44"
+      "updated_at": "2026-12-09 20:00:46"
     },
     {
       "id": "vix",
@@ -344,23 +344,23 @@
       "unit": "pt",
       "format": "{:.2f}",
       "description": "월가 S&P500 옵션 내재 변동성 및 투자자 공포/탐욕 심리",
-      "price": 21.92,
-      "previous_close": 21.96,
-      "change": -0.04,
-      "change_percent": -0.18,
-      "display_price": "21.92",
-      "status": "down",
+      "price": 22.03,
+      "previous_close": 19.26,
+      "change": 2.77,
+      "change_percent": 14.38,
+      "display_price": "22.03",
+      "status": "up",
       "history": [
-        21.96,
         19.26,
         18.38,
         18.46,
         21.67,
         23.26,
-        21.92
+        21.83,
+        22.03
       ],
       "chart_url": "https://finance.yahoo.com/quote/%5EVIX/",
-      "updated_at": "2026-12-08 20:00:45"
+      "updated_at": "2026-12-09 20:00:47"
     },
     {
       "id": "usdkrw",
@@ -372,25 +372,25 @@
       "has_fx_averages": true,
       "format": "{:,.2f}원",
       "description": "원화 가치 및 외인 수급의 핵심 변수 (1년 평균 및 3년 평균 기준선 제공)",
-      "price": 1319.07,
-      "previous_close": 1331.47,
-      "change": -12.4,
-      "change_percent": -0.93,
-      "display_price": "1,319.07원",
+      "price": 1319.38,
+      "previous_close": 1323.98,
+      "change": -4.6,
+      "change_percent": -0.35,
+      "display_price": "1,319.38원",
       "status": "down",
       "history": [
-        1331.47,
         1323.98,
         1327.48,
         1325.58,
         1316.39,
         1315.91,
-        1319.07
+        1311.71,
+        1319.38
       ],
       "chart_url": "https://finance.yahoo.com/quote/KRW%3DX/",
-      "updated_at": "2026-12-08 20:00:45",
+      "updated_at": "2026-12-09 20:00:47",
       "fx_averages": {
-        "avg_1y": 1430.9,
+        "avg_1y": 1430.8,
         "avg_3y": 1401.8
       }
     },
@@ -403,22 +403,22 @@
       "unit": "pt",
       "format": "{:,.2f}",
       "description": "국내 대형주/제조업 중심 유가증권시장 대표 벤치마크",
-      "price": 5328.41,
-      "previous_close": 4915.68,
-      "change": 412.73,
-      "change_percent": 8.4,
-      "display_price": "5,328.41",
+      "price": 5260.88,
+      "previous_close": 5221.17,
+      "change": 39.71,
+      "change_percent": 0.76,
+      "display_price": "5,260.88",
       "status": "up",
       "history": [
-        5221.17,
         5284.58,
         5348.86,
         5518.27,
         5241.55,
-        5223.94
+        5223.94,
+        5328.41
       ],
       "chart_url": "https://finance.yahoo.com/quote/%5EKS11/",
-      "updated_at": "2026-12-08 20:00:45"
+      "updated_at": "2026-12-09 20:00:47"
     },
     {
       "id": "kosdaq",
@@ -429,22 +429,22 @@
       "unit": "pt",
       "format": "{:,.2f}",
       "description": "국내 IT, 바이오, 2차전지, 중소형 성장주 대표 벤치마크",
-      "price": 729.53,
-      "previous_close": 708.99,
-      "change": 20.54,
-      "change_percent": 2.9,
-      "display_price": "729.53",
-      "status": "up",
+      "price": 724.63,
+      "previous_close": 736.55,
+      "change": -11.92,
+      "change_percent": -1.62,
+      "display_price": "724.63",
+      "status": "down",
       "history": [
-        736.55,
         731.72,
         732.2,
         756.13,
         711.39,
-        707.27
+        707.27,
+        729.53
       ],
       "chart_url": "https://finance.yahoo.com/quote/%5EKQ11/",
-      "updated_at": "2026-12-08 20:00:45"
+      "updated_at": "2026-12-09 20:00:47"
     },
     {
       "id": "kr_bond3y",
@@ -471,7 +471,7 @@
         3.81
       ],
       "chart_url": "https://finance.naver.com/marketindex/interestDetail.naver?marketindexCd=IRR_GOVT03Y",
-      "updated_at": "2026-12-08 20:00:45"
+      "updated_at": "2026-12-09 20:00:47"
     },
     {
       "id": "kr_bond10y",
@@ -484,22 +484,22 @@
       "has_kr_yield_signal": true,
       "format": "{:.3f}%",
       "description": "국내 장기 무위험 금리 벤치마크 (4.0% 경계 / 4.5% 대피 / 5.0% 위기)",
-      "price": 3.853,
-      "previous_close": 3.896,
-      "change": -0.043,
+      "price": 3.777,
+      "previous_close": 3.819,
+      "change": -0.042,
       "change_percent": -1.1,
-      "display_price": "3.853%",
+      "display_price": "3.777%",
       "status": "down",
       "history": [
-        3.94,
-        3.92,
-        3.9,
-        3.89,
-        3.87,
-        3.85
+        3.86,
+        3.84,
+        3.83,
+        3.81,
+        3.79,
+        3.78
       ],
       "chart_url": "https://kr.investing.com/rates-bonds/south-korea-10-year-bond-yield",
-      "updated_at": "2026-12-08 20:00:46",
+      "updated_at": "2026-12-09 20:00:49",
       "yield_signal": {
         "level": "safe",
         "tag": "🟢 안정 (< 4.0%)",
@@ -515,31 +515,56 @@
       "unit": "$",
       "format": "${:.2f}",
       "description": "뉴욕 야간 외국인 한국물 거래 (익일 아침 코스피 시초가 선행 지표)",
-      "price": 146.37,
-      "previous_close": 135.86,
-      "change": 10.51,
-      "change_percent": 7.74,
-      "display_price": "$146.37",
+      "price": 148.59,
+      "previous_close": 144.75,
+      "change": 3.84,
+      "change_percent": 2.65,
+      "display_price": "$148.59",
       "status": "up",
       "history": [
-        144.75,
         149.04,
         148.3,
         155.19,
         148.08,
         144.15,
-        146.37
+        146.53,
+        148.59
       ],
       "chart_url": "https://finance.yahoo.com/quote/EWY/",
-      "updated_at": "2026-12-08 20:00:47"
+      "updated_at": "2026-12-09 20:00:49"
     }
   ],
   "news": [
     {
+      "source": "CNBC",
+      "title_ko": "연준(Fed)의 소개가 모기지 및 저렴한 대출 기관에 영향을 미쳐 저축을 돕는 방법",
+      "title_en": "How the Fed rate hike can affect mortgages and affordable lenders to help you save",
+      "summary_ko": "연준(Fed)의 소개가 모기지 및 저렴한 대출 기관에 영향을 미쳐 CNBC를 절약하는 데 도움이 되는 방법. 연준(Fed)의 기준금리 경로 및 인플레이션 둔화 속도와 직결되는 사안으로, 향후 글로벌 채권 금리 안정과 주식 밸류에이션 부담 완화 여부에 핵심 변수로 작용합니다. CNBC뿐만 아니라 MarketWatch 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
+      "original_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9USklFRlIzWVZ1b09pZkZFcExQMEZ4UmEwZjYwODYtQkJYanlFMF8tTWNxSjIwVGktSlVVYmtZRWJwWGJyOWxrU3V4Wi1tYTh4OFZ0bUNQcHJZb2xzNHZsdmZBbk4zUmlPTGZFcnQ5NDMtWnozZWfSAXtBVV95cUxNbTI0NWRzWHo1ZmQzR2lHUlltOGdYYURjbjRaSmIxWEFuUEtDYzlhVEVkRER3NmRiY0F6dXE4aWVvNjJxanVLakF2WDhxaC1aak5aV05UZDhEUEtZTkY3UnNjMk9IY012d0lDbER0NUxXRmNVdHlFTUo0WUU?oc=5",
+      "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMidkFVX3lxTE9USklFRlIzWVZ1b09pZkZFcExQMEZ4UmEwZjYwODYtQkJYanlFMF8tTWNxSjIwVGktSlVVYmtZRWJwWGJyOWxrU3V4Wi1tYTh4OFZ0bUNQcHJZb2xzNHZsdmZBbk4zUmlPTGZFcnQ5NDMtWnozZWfSAXtBVV95cUxNbTI0NWRzWHo1ZmQzR2lHUlltOGdYYURjbjRaSmIxWEFuUEtDYzlhVEVkRER3NmRiY0F6dXE4aWVvNjJxanVLakF2WDhxaC1aak5aV05UZDhEUEtZTkY3UnNjMk9IY012d0lDbER0NUxXRmNVdHlFTUo0WUU%3Foc%3D5",
+      "category": "fed_liquidity",
+      "section_no": 2,
+      "section_title": "연준 정책 및 유동성 동향",
+      "section_icon": "🏛️",
+      "importance_score": 55,
+      "badge_label": "⭐ 주요 파도",
+      "badge_class": "tier-wave",
+      "pub_date": "Wed, 09 Dec 2026 15:16:30 GMT",
+      "related_articles": [
+        {
+          "source": "MarketWatch",
+          "title_ko": "연준(Fed)이 이달 금리를 인상할 것으로 예상된다. 그 전에 모기지 대출을 시도해야 합니까?",
+          "original_url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPbjRMaG1pRGlncUVzekRpWkNJMGdORi1BSEdvYTRoX2FFM3J3b2lJUTdBNzc5X3JnZHdneGFmYmdGS3psaktCc0I5SG9zOUxnNUItbHVScGhaMlVkRE9iWHhCLVN2SGJTeEVjdDNWc1Q4ZmIzUmpwalFFS0RKd0pMeUlaRFVDQkt3dUVhQmlpYk56b2hTRHFqX05vdVdqUFMzR202RG5SWXFBSWRCZFNTVWZlR1phUnd2Mkl1bS16cXhvbC1ZUEU5cFNfTQ?oc=5",
+          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiywFBVV95cUxPbjRMaG1pRGlncUVzekRpWkNJMGdORi1BSEdvYTRoX2FFM3J3b2lJUTdBNzc5X3JnZHdneGFmYmdGS3psaktCc0I5SG9zOUxnNUItbHVScGhaMlVkRE9iWHhCLVN2SGJTeEVjdDNWc1Q4ZmIzUmpwalFFS0RKd0pMeUlaRFVDQkt3dUVhQmlpYk56b2hTRHFqX05vdVdqUFMzR202RG5SWXFBSWRCZFNTVWZlR1phUnd2Mkl1bS16cXhvbC1ZUEU5cFNfTQ%3Foc%3D5"
+        }
+      ],
+      "crawled_at": "2026-12-09 20:01:02"
+    },
+    {
       "source": "Mortgage Professional America",
-      "title_ko": "연준(Fed) rate hikes may extend to spring",
+      "title_ko": "연준(Fed) 금리 인상, 봄까지 연장될 수도",
       "title_en": "Fed rate hikes may extend to spring",
-      "summary_ko": "연준(Fed) rate hikes may extend to spring Mortgage Professional America. 연준(Fed)의 기준금리 경로 및 인플레이션 둔화 속도와 직결되는 사안으로, 향후 글로벌 채권 금리 안정과 주식 밸류에이션 부담 완화 여부에 핵심 변수로 작용합니다. Mortgage Professional America뿐만 아니라 CNBC, Reuters 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
+      "summary_ko": "연준(Fed) 금리 인상, 봄까지 연장될 수도 Mortgage Professional America. 연준(Fed)의 기준금리 경로 및 인플레이션 둔화 속도와 직결되는 사안으로, 향후 글로벌 채권 금리 안정과 주식 밸류에이션 부담 완화 여부에 핵심 변수로 작용합니다. Mortgage Professional America뿐만 아니라 MarketWatch, Reuters 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
       "original_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOS2ZCMUg0UjRQb2VQOHhtRXNFLTQ1ZzlfSDVaQjBtSFF3U2tZcWRnd2Vld3pwLU4zSDJSaGFFVHFrZGFaWHR0RjB5d0RDS1lSSE1SRE91LTQ2X0ZHcXVaNjA2bGlEdUw5NTNOMl9zbTJIMjVKeDNsMkwtS0lzelpIM0RPYUFzd1d4cE1nMkZuUjhGZ1ptLWJzRUs1amZhOFlnVmdiMA?oc=5",
       "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMipAFBVV95cUxOS2ZCMUg0UjRQb2VQOHhtRXNFLTQ1ZzlfSDVaQjBtSFF3U2tZcWRnd2Vld3pwLU4zSDJSaGFFVHFrZGFaWHR0RjB5d0RDS1lSSE1SRE91LTQ2X0ZHcXVaNjA2bGlEdUw5NTNOMl9zbTJIMjVKeDNsMkwtS0lzelpIM0RPYUFzd1d4cE1nMkZuUjhGZ1ptLWJzRUs1amZhOFlnVmdiMA%3Foc%3D5",
       "category": "fed_liquidity",
@@ -553,143 +578,38 @@
       "related_articles": [
         {
           "source": "Reuters",
-          "title_ko": "연준(Fed)'s Cook says rate hikes needed to lower high inflation",
+          "title_ko": "연준(Fed) 쿡 \"높은 인플레이션 낮추려면 금리 인상 필요\"",
           "original_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNV0pwMURCc1diYXRGTmtCaC0tNnZac3RIMEtTT1BCMGxpZ093OTRFdVJpRGx4TW5YRENNTWxpN0dYLTZpQ0ZXOC1sby1jNUtYbVNseHFWN2J3MGFuQjNwa3lOR2F4S1JicENRMzQ1ZWlDMkRyRzk5eG5IcVFpQXkyS0kzYU15a1RCWXNwWERBVFRmbUFZbE80WHhKUmVoejA?oc=5",
           "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMinwFBVV95cUxNV0pwMURCc1diYXRGTmtCaC0tNnZac3RIMEtTT1BCMGxpZ093OTRFdVJpRGx4TW5YRENNTWxpN0dYLTZpQ0ZXOC1sby1jNUtYbVNseHFWN2J3MGFuQjNwa3lOR2F4S1JicENRMzQ1ZWlDMkRyRzk5eG5IcVFpQXkyS0kzYU15a1RCWXNwWERBVFRmbUFZbE80WHhKUmVoejA%3Foc%3D5"
         },
         {
           "source": "Reuters",
-          "title_ko": "J.P. Morgan sees 연준(Fed) rate hikes at next three meetings as inflation persists",
+          "title_ko": "J.P. Morgan, 연준(Fed)이 인플레이션 지속으로 향후 3차례 회의에서 금리 인상할 것으로 예상",
           "original_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWkZwc3MzeGxPMldOWGxwZnk4UFBSWGtfVC1pTnBnQXVRZzBrNTBzdGxCc05WSU5KNjVoTk1XSm82Q2UxSms1WnhkT05tTG5xU3JULWRtUTVOSlpmeXgyNTFWRVVOX1BTS3ZNaDZEendqbkJJNXlMSndLb0JiQjJ0dEhnMWs3bm5RX0hDNTZ4SVlaamJTU2ZDZVJ1VG8ycVpNdXR3NFdKMHhDVjdlUWMyWmhwVQ?oc=5",
           "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiswFBVV95cUxNWkZwc3MzeGxPMldOWGxwZnk4UFBSWGtfVC1pTnBnQXVRZzBrNTBzdGxCc05WSU5KNjVoTk1XSm82Q2UxSms1WnhkT05tTG5xU3JULWRtUTVOSlpmeXgyNTFWRVVOX1BTS3ZNaDZEendqbkJJNXlMSndLb0JiQjJ0dEhnMWs3bm5RX0hDNTZ4SVlaamJTU2ZDZVJ1VG8ycVpNdXR3NFdKMHhDVjdlUWMyWmhwVQ%3Foc%3D5"
         },
         {
+          "source": "MarketWatch",
+          "title_ko": "연준(Fed)의 월러는 시스템에서 인플레이션을 '충격'시키려면 금리 인상이 필요할 수 있다고 말했습니다.",
+          "original_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNMURESHotYzFzck1UMzlCXzNKdkthQUVJNVFZOHNlaExhR3IxSjhsazlZSHphalJnMlQ2VjNqWkVnRm1OTWFfSHl5ZkRiQ2dQLTF3SVpua18yMXp1cWhyWnNEdWZGcmFZczd6MmRxTDhsc0xPRnprd0tLUjhLWGprdWVyUnNKMEFDZWxJM0tfQmdaQm1QT2FGMlU1eE5iRUl2TzZENVZtNHpJTUJ6ckhHbEljXzJfXzctdjR4Rl9UQ0tvUzhSTk9IX29KYkdvNlFBbHFWNzNpbXFIa3M?oc=5",
+          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMi2wFBVV95cUxNMURESHotYzFzck1UMzlCXzNKdkthQUVJNVFZOHNlaExhR3IxSjhsazlZSHphalJnMlQ2VjNqWkVnRm1OTWFfSHl5ZkRiQ2dQLTF3SVpua18yMXp1cWhyWnNEdWZGcmFZczd6MmRxTDhsc0xPRnprd0tLUjhLWGprdWVyUnNKMEFDZWxJM0tfQmdaQm1QT2FGMlU1eE5iRUl2TzZENVZtNHpJTUJ6ckhHbEljXzJfXzctdjR4Rl9UQ0tvUzhSTk9IX29KYkdvNlFBbHFWNzNpbXFIa3M%3Foc%3D5"
+        },
+        {
           "source": "PrimeXBT",
-          "title_ko": "CNBC 연준(Fed) Survey sees December 금리 인상 and another by spring",
+          "title_ko": "CNBC 연준(Fed) 조사에서 12월과 봄까지 또 다른 삽입이 나올 것으로 보인다",
           "original_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPaDNBTzRqS3VYNG4zQWVHT3RsTFZaSzNjTlk5b1lsVEttTFdSSGRfWUVxRHRTSHZTQnpSV3JDOGppSU15UGN1NGx4VUZkMEJhVjBnN3FmSXlhNzJ1SFF2OVJxVV8wSHB3LTJyTE5reVRieUtVSXU1TWhTRU5XaFZoT1ZPSFIzRGxNMEkxTFpyMGN2Zw?oc=5",
           "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMikgFBVV95cUxPaDNBTzRqS3VYNG4zQWVHT3RsTFZaSzNjTlk5b1lsVEttTFdSSGRfWUVxRHRTSHZTQnpSV3JDOGppSU15UGN1NGx4VUZkMEJhVjBnN3FmSXlhNzJ1SFF2OVJxVV8wSHB3LTJyTE5reVRieUtVSXU1TWhTRU5XaFZoT1ZPSFIzRGxNMEkxTFpyMGN2Zw%3Foc%3D5"
-        },
-        {
-          "source": "CNBC",
-          "title_ko": "Dollar rallies on 연준(Fed) 금리 인상 expectations, safe",
-          "original_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPY08yS0FaWFdXU0RYT3BMX3NoeTY3MVY4WVhGS1IyVVFWcDFkaXlfbWlORE9iSGhlRU1saE92cFRxS0Q0eVQyQlY1am5jX2NHaTJpa2Rsc1ZnczE1MUJnTHQtdTF6T0NjcVpmQkhFNlRhVzlLeU9qT3VtXy14aTJzcm5SZDl2bE50SnZJ0gGQAUFVX3lxTFA2RWNLNVR0cUJ4Z3pmTDJUbDJ2dUg4dHJUS09pQk5UdlZrVEJQUnZJUFc1TkFKcl9ocGdpNDg5SURGTVhhb0tYQ1U3eV9RZ2swRmFfSGZIamREN0JfUHYwUjdUbGNyZlh4UWpLTjkwOVpVdWhyQW0tSVdZdXNtOUs3dU1hZEhHTm1PN0NGZm51QQ?oc=5",
-          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiiwFBVV95cUxPY08yS0FaWFdXU0RYT3BMX3NoeTY3MVY4WVhGS1IyVVFWcDFkaXlfbWlORE9iSGhlRU1saE92cFRxS0Q0eVQyQlY1am5jX2NHaTJpa2Rsc1ZnczE1MUJnTHQtdTF6T0NjcVpmQkhFNlRhVzlLeU9qT3VtXy14aTJzcm5SZDl2bE50SnZJ0gGQAUFVX3lxTFA2RWNLNVR0cUJ4Z3pmTDJUbDJ2dUg4dHJUS09pQk5UdlZrVEJQUnZJUFc1TkFKcl9ocGdpNDg5SURGTVhhb0tYQ1U3eV9RZ2swRmFfSGZIamREN0JfUHYwUjdUbGNyZlh4UWpLTjkwOVpVdWhyQW0tSVdZdXNtOUs3dU1hZEhHTm1PN0NGZm51QQ%3Foc%3D5"
         }
       ],
-      "crawled_at": "2026-12-08 20:01:21"
-    },
-    {
-      "source": "MarketWatch",
-      "title_ko": "The 연준(Fed) is expected to hike rates this month. Should you try for a mortgage ahead of that?",
-      "title_en": "The Fed is expected to hike rates this month. Should you try for a mortgage ahead of that?",
-      "summary_ko": "The 연준(Fed) is expected to hike rates this month. Should you try for a mortgage ahead of that? MarketWatch. 미 재무부의 TGA 현금 잔고 방출과 40조 달러 국가부채 조달(QRA) 사이클에 따른 국채 기간 프리미엄 및 글로벌 달러 유동성 환경에 직접적인 영향을 미칠 수 있습니다. MarketWatch뿐만 아니라 Reuters, CNBC 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
-      "original_url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPbjRMaG1pRGlncUVzekRpWkNJMGdORi1BSEdvYTRoX2FFM3J3b2lJUTdBNzc5X3JnZHdneGFmYmdGS3psaktCc0I5SG9zOUxnNUItbHVScGhaMlVkRE9iWHhCLVN2SGJTeEVjdDNWc1Q4ZmIzUmpwalFFS0RKd0pMeUlaRFVDQkt3dUVhQmlpYk56b2hTRHFqX05vdVdqUFMzR202RG5SWXFBSWRCZFNTVWZlR1phUnd2Mkl1bS16cXhvbC1ZUEU5cFNfTQ?oc=5",
-      "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiywFBVV95cUxPbjRMaG1pRGlncUVzekRpWkNJMGdORi1BSEdvYTRoX2FFM3J3b2lJUTdBNzc5X3JnZHdneGFmYmdGS3psaktCc0I5SG9zOUxnNUItbHVScGhaMlVkRE9iWHhCLVN2SGJTeEVjdDNWc1Q4ZmIzUmpwalFFS0RKd0pMeUlaRFVDQkt3dUVhQmlpYk56b2hTRHFqX05vdVdqUFMzR202RG5SWXFBSWRCZFNTVWZlR1phUnd2Mkl1bS16cXhvbC1ZUEU5cFNfTQ%3Foc%3D5",
-      "category": "fed_liquidity",
-      "section_no": 2,
-      "section_title": "연준 정책 및 유동성 동향",
-      "section_icon": "🏛️",
-      "importance_score": 50,
-      "badge_label": "⭐ 주요 파도",
-      "badge_class": "tier-wave",
-      "pub_date": "Fri, 04 Dec 2026 16:14:00 GMT",
-      "related_articles": [
-        {
-          "source": "CNBC",
-          "title_ko": "연준(Fed) holds rates steady: What it means for credit cards, savings accounts, mortgages and auto loans",
-          "original_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQOS1XX01ZUzNDM2Z6SXlWaUNtX2lyN1FSVTFuX1piZ0lBV3d2WEExWmMtWlFvVGc1RjFjcjZzbkJmZFpaaWpSZWlsaVQzTEhvVkZLNU5DN2dwX1pWWnA3ejFMeC1FMmkybmQtY0dieGd5WlRaczZEOVJ1YXpmZC1pdkk4MjlPTE8ybG5DMDE4YmtxUTZSZHZtb3hkNnhhaWlOeHNQN1NPcWdXUU5NQ1ZYMdIBtgFBVV95cUxQd09oM2FoRmhfbldnRjV5LUk1cEFMblBwdWFRT2J0VFktQlhuOC1IXy1wVE9hYk14OWJuNmhScU9rZGtZYmw5c0hmbHpybDhVMlM2d0hEeFhOd1Q1bUlQRGxqR0VISzl4QU9WQ0xwSjBWNE96X2laX0lFZUNjT1lCeXE1NHgxeHg4d2tacmtJTVJWdy10dEZRUDlvaWpHam5kYkxUUFkxNWdOVXFzVzFMY2Z6QllYdw?oc=5",
-          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMisAFBVV95cUxQOS1XX01ZUzNDM2Z6SXlWaUNtX2lyN1FSVTFuX1piZ0lBV3d2WEExWmMtWlFvVGc1RjFjcjZzbkJmZFpaaWpSZWlsaVQzTEhvVkZLNU5DN2dwX1pWWnA3ejFMeC1FMmkybmQtY0dieGd5WlRaczZEOVJ1YXpmZC1pdkk4MjlPTE8ybG5DMDE4YmtxUTZSZHZtb3hkNnhhaWlOeHNQN1NPcWdXUU5NQ1ZYMdIBtgFBVV95cUxQd09oM2FoRmhfbldnRjV5LUk1cEFMblBwdWFRT2J0VFktQlhuOC1IXy1wVE9hYk14OWJuNmhScU9rZGtZYmw5c0hmbHpybDhVMlM2d0hEeFhOd1Q1bUlQRGxqR0VISzl4QU9WQ0xwSjBWNE96X2laX0lFZUNjT1lCeXE1NHgxeHg4d2tacmtJTVJWdy10dEZRUDlvaWpHam5kYkxUUFkxNWdOVXFzVzFMY2Z6QllYdw%3Foc%3D5"
-        },
-        {
-          "source": "Reuters",
-          "title_ko": "Warsh",
-          "original_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPMWE0UWlwemdYNE5CaEZPSVBqZVNuSmlVSmIxWHV6R1hXa3lua1RReGpYaTEtZGttNzZoTU1XT3VGbjZWUmxFSWxnN21mMGlHVW1fazREOXdRZVk1ek9ya1JVMVNWM0NoVEVzRHY2bWJSYy1JRUtrNElLb3BPSjJzNm9wWmpmYTU3OXRIQ0E1dG82TkU2emF4QVoxTEJJU01ydzF5cHZHRVlnbGp6T3JESUtzV0ZZYjZUc2c?oc=5",
-          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiugFBVV95cUxPMWE0UWlwemdYNE5CaEZPSVBqZVNuSmlVSmIxWHV6R1hXa3lua1RReGpYaTEtZGttNzZoTU1XT3VGbjZWUmxFSWxnN21mMGlHVW1fazREOXdRZVk1ek9ya1JVMVNWM0NoVEVzRHY2bWJSYy1JRUtrNElLb3BPSjJzNm9wWmpmYTU3OXRIQ0E1dG82TkU2emF4QVoxTEJJU01ydzF5cHZHRVlnbGp6T3JESUtzV0ZZYjZUc2c%3Foc%3D5"
-        }
-      ],
-      "crawled_at": "2026-12-08 20:01:35"
-    },
-    {
-      "source": "Bloomberg",
-      "title_ko": "Watch JPM’s Herr Watching for Dissents in 연방공개시장위원회(FOMC) Rate Decision",
-      "title_en": "Watch JPM’s Herr Watching for Dissents in FOMC Rate Decision",
-      "summary_ko": "Watch JPM’s Herr Watching for Dissents in 연방공개시장위원회(FOMC) Rate Decision Bloomberg.com. 연준(Fed)의 기준금리 경로 및 인플레이션 둔화 속도와 직결되는 사안으로, 향후 글로벌 채권 금리 안정과 주식 밸류에이션 부담 완화 여부에 핵심 변수로 작용합니다. Bloomberg뿐만 아니라 Bloomberg, Reuters 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
-      "original_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNOHBlSnVmMkR0cjhGaDdyaHc5SUlkbkY3cWZtMVlaYnJSQXdKdVhyV0lGWmVvc2tsRVJTYzVTUHlTRWNLYTByLU5RcXpndzVKVjlHR3QtMHhaRmJTR0ptUEpKRHJvUW53bUtSamhmTFdsNlZKdy1XZnFEd2pZNlFtVnItbHRCZzZlQW03UmRVUmdwM05lMXNNb1p1dUF2NEt3X2M5eTRPM0VtOFcyeGc?oc=5",
-      "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMirgFBVV95cUxNOHBlSnVmMkR0cjhGaDdyaHc5SUlkbkY3cWZtMVlaYnJSQXdKdVhyV0lGWmVvc2tsRVJTYzVTUHlTRWNLYTByLU5RcXpndzVKVjlHR3QtMHhaRmJTR0ptUEpKRHJvUW53bUtSamhmTFdsNlZKdy1XZnFEd2pZNlFtVnItbHRCZzZlQW03UmRVUmdwM05lMXNNb1p1dUF2NEt3X2M5eTRPM0VtOFcyeGc%3Foc%3D5",
-      "category": "fed_liquidity",
-      "section_no": 2,
-      "section_title": "연준 정책 및 유동성 동향",
-      "section_icon": "🏛️",
-      "importance_score": 45,
-      "badge_label": "⭐ 주요 파도",
-      "badge_class": "tier-wave",
-      "pub_date": "Tue, 08 Dec 2026 00:00:00 GMT",
-      "related_articles": [
-        {
-          "source": "Reuters",
-          "title_ko": "Gold steadies as traders brace for 연준(Fed)'s final rate decision of the year",
-          "original_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQOXoyVDMweDgyOVNVUzNvV3dlVDRFMFBIb2w1ZEZveWw3eTdidzBrSWJubHBtQWNZZVRaOFdhTEZ6M2k0al9DZWxQUkpRd09VMF9RZWZuVDk1M004Z3QyZnlaX1lhZ1ZMMk1DMGpMOFRmRXljLXNUTWx6WlpjcVQ5RjRzbjk3U0tFbHdvX0tnbWlmMW1DRGVJ?oc=5",
-          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMilwFBVV95cUxQOXoyVDMweDgyOVNVUzNvV3dlVDRFMFBIb2w1ZEZveWw3eTdidzBrSWJubHBtQWNZZVRaOFdhTEZ6M2k0al9DZWxQUkpRd09VMF9RZWZuVDk1M004Z3QyZnlaX1lhZ1ZMMk1DMGpMOFRmRXljLXNUTWx6WlpjcVQ5RjRzbjk3U0tFbHdvX0tnbWlmMW1DRGVJ%3Foc%3D5"
-        },
-        {
-          "source": "Bloomberg",
-          "title_ko": "Kevin Warsh Keeps 연준(Fed) Watchers Guessing as His Colleagues Fill Void",
-          "original_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQdzhkeGEyZEpzVlZ2SFlXOFZ2US1Ha2hpR040S29LQWJoV2luTldZaXJ0LU5LSlhSQVRfSGlkckM0dXlyMXpHTzJ3UHU3ZU5QYWlwdElVWk04ejJoaXdyeU1kaVg3RnBiSC0wR0d6VDdMSl9UVU4zZXNyam9yaTJTM2NxbDlXNld3TEN5QUVNVGZCbTFnUUFjdUlZS2JPRnJwdDhwaGRDZHMwSVFKOXQ4RGZB?oc=5",
-          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMisgFBVV95cUxQdzhkeGEyZEpzVlZ2SFlXOFZ2US1Ha2hpR040S29LQWJoV2luTldZaXJ0LU5LSlhSQVRfSGlkckM0dXlyMXpHTzJ3UHU3ZU5QYWlwdElVWk04ejJoaXdyeU1kaVg3RnBiSC0wR0d6VDdMSl9UVU4zZXNyam9yaTJTM2NxbDlXNld3TEN5QUVNVGZCbTFnUUFjdUlZS2JPRnJwdDhwaGRDZHMwSVFKOXQ4RGZB%3Foc%3D5"
-        },
-        {
-          "source": "Wall Street Journal",
-          "title_ko": "Wild Market Swings Are Colliding With a 연준(Fed) Bent on Taming Inflation",
-          "original_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNNktjNDdMSmJmZDNsOE1CbkdBZVBNS2ZrVEJSUXQtazcwMUs3MHRwbk5xNmN4YmxhTC1OcUdlRVBDVmtiWXZYckVLQ1pOMFMxbXhPaXpsdjdMejlzLW5TMjYxYUVHQUJUamVMaERpbmIwSXd2bUoyMFJLWUcxV0JDZVVvUjE0UmRjaDdJTlJneE9CRnFrZ1dkZGdzeVA5MEtsSG93T0gySzktblJRWGZQUGlsUGVDXzNqRUtvV1pR?oc=5",
-          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMivgFBVV95cUxNNktjNDdMSmJmZDNsOE1CbkdBZVBNS2ZrVEJSUXQtazcwMUs3MHRwbk5xNmN4YmxhTC1OcUdlRVBDVmtiWXZYckVLQ1pOMFMxbXhPaXpsdjdMejlzLW5TMjYxYUVHQUJUamVMaERpbmIwSXd2bUoyMFJLWUcxV0JDZVVvUjE0UmRjaDdJTlJneE9CRnFrZ1dkZGdzeVA5MEtsSG93T0gySzktblJRWGZQUGlsUGVDXzNqRUtvV1pR%3Foc%3D5"
-        },
-        {
-          "source": "Wall Street Journal",
-          "title_ko": "The Three Minds Leading the 연준(Fed)’s Inflation Rethink",
-          "original_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQNWF5czc4TG03RzVGNzVVaWljdndhVk16SmlwRDRoeHhvM2dHb0gtdEZKSS1uNGUxTkFjbW51OTNRdXhGWWRhMmVTRkFnLVdkYV9KdllTU1NadGJqbDhQc0NrU0FvdXV5RVJ2NmpEa3FoSVZoYjRxZUpVZzVMdWlYOW1GaEJLTWszbnNEODBkakk0czQtQ3BWTUx5SGVOcUZuWlp1Nm9B?oc=5",
-          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMipgFBVV95cUxQNWF5czc4TG03RzVGNzVVaWljdndhVk16SmlwRDRoeHhvM2dHb0gtdEZKSS1uNGUxTkFjbW51OTNRdXhGWWRhMmVTRkFnLVdkYV9KdllTU1NadGJqbDhQc0NrU0FvdXV5RVJ2NmpEa3FoSVZoYjRxZUpVZzVMdWlYOW1GaEJLTWszbnNEODBkakk0czQtQ3BWTUx5SGVOcUZuWlp1Nm9B%3Foc%3D5"
-        }
-      ],
-      "crawled_at": "2026-12-08 20:01:57"
-    },
-    {
-      "source": "Bloomberg",
-      "title_ko": "Trump Demands 연준(Fed) Make ‘Giant’ 금리 인하 Ahead of Expected Hike",
-      "title_en": "Trump Demands Fed Make ‘Giant’ Rate Cut Ahead of Expected Hike",
-      "summary_ko": "Trump Demands 연준(Fed) Make ‘Giant’ 금리 인하 Ahead of Expected Hike Bloomberg.com. 연준(Fed)의 기준금리 경로 및 인플레이션 둔화 속도와 직결되는 사안으로, 향후 글로벌 채권 금리 안정과 주식 밸류에이션 부담 완화 여부에 핵심 변수로 작용합니다. Bloomberg뿐만 아니라 Al Jazeera, Bloomberg 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
-      "original_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPcmxMaGNtWTMyVnNKamluNVRSd3JrSl9SOUtJSmVid2w3QXR0QmJXeDFKQVVnOWtkUnRpRktpWXdxWXBQRU1nUnBfSjMzMHJWVlZ2cDlUVElmQmVNT0gwajk4OElXeVBfd09Yb2FoMHBabHlNYm9XSXkxeU4yUzMzR1o4ZGxPSDZUcnMwdm13RWU5ZWdfajFfQV9BZWkzRlNqRWg5RnhKbjJhbFRsUlVvVQ?oc=5",
-      "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMisAFBVV95cUxPcmxMaGNtWTMyVnNKamluNVRSd3JrSl9SOUtJSmVid2w3QXR0QmJXeDFKQVVnOWtkUnRpRktpWXdxWXBQRU1nUnBfSjMzMHJWVlZ2cDlUVElmQmVNT0gwajk4OElXeVBfd09Yb2FoMHBabHlNYm9XSXkxeU4yUzMzR1o4ZGxPSDZUcnMwdm13RWU5ZWdfajFfQV9BZWkzRlNqRWg5RnhKbjJhbFRsUlVvVQ%3Foc%3D5",
-      "category": "fed_liquidity",
-      "section_no": 2,
-      "section_title": "연준 정책 및 유동성 동향",
-      "section_icon": "🏛️",
-      "importance_score": 45,
-      "badge_label": "⭐ 주요 파도",
-      "badge_class": "tier-wave",
-      "pub_date": "Sun, 06 Dec 2026 16:14:51 GMT",
-      "related_articles": [
-        {
-          "source": "Bloomberg",
-          "title_ko": "연준(Fed) Minutes Show Almost All Officials Expect More Rate Hikes",
-          "original_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNT3JhS0Q0alA5RWNIWGxURDlLSWhic0NQQmY1MTJkTXlCclZDMWh4Z18xRGdhWXRsdWp2OTJjRExiSHZqRXFqSHU5VFB3WnNSV2hFWnNHdlRmRENzaDBsVGpWeTNGQU5ZRlJ0MzQza2tkUDFDdmxqMVlYNGlnM0dqajdnWVI3eVUxNVhibGhSXzZsQ2gxYlZuTk9MQ1VPUzV3ZWNxQ0NkRlZqOE9DUGpCbA?oc=5",
-          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMisAFBVV95cUxNT3JhS0Q0alA5RWNIWGxURDlLSWhic0NQQmY1MTJkTXlCclZDMWh4Z18xRGdhWXRsdWp2OTJjRExiSHZqRXFqSHU5VFB3WnNSV2hFWnNHdlRmRENzaDBsVGpWeTNGQU5ZRlJ0MzQza2tkUDFDdmxqMVlYNGlnM0dqajdnWVI3eVUxNVhibGhSXzZsQ2gxYlZuTk9MQ1VPUzV3ZWNxQ0NkRlZqOE9DUGpCbA%3Foc%3D5"
-        },
-        {
-          "source": "Al Jazeera",
-          "title_ko": "Trump calls for ‘giant’ 금리 인하 ahead of 미국 연방준비제도(연준) meeting",
-          "original_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQMHpRZEt2d3dEa0dnQUNhc2JpczBERmEtV184dThWRlYyb0hOWkhQSFVEY0hOZ0NiZTl4eFFrd0JrblRiM2FweC1SRjZMWUZidjZxbzQxOG5mYmtyUG9iR0d3cTVzNXVTMjBUWEpuX2pncVZROFdvVmpHb3pQM0Rabm1tUjlyX2lMSlJZQ3VpT1lVWjBISnNUaFhkR2VUQ2o2bm9GZkw3LWlkRkXSAbABQVVfeXFMUE41SFhhcGJMVWduV3lsSS12bjFRQ3YtNnJPb2NYZWowb0F2OGxydFMzVDZnOUdrUmlGZ2s3OGVOZk5OWWNQbjZBZFZwX0s3ZVVIdFREQU9ETWhzY1Qyc0Z2NHoyLWJ6dWFRRW85Q0pJU0thaWlSYTlIX2lqd3c4N29VWnNXbkJ1MDB5QXNlV1pFRFAtVFpFdGNoVkNTbHU0b1hFVnRCWWh0bDVHa0lRLXM?oc=5",
-          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiqwFBVV95cUxQMHpRZEt2d3dEa0dnQUNhc2JpczBERmEtV184dThWRlYyb0hOWkhQSFVEY0hOZ0NiZTl4eFFrd0JrblRiM2FweC1SRjZMWUZidjZxbzQxOG5mYmtyUG9iR0d3cTVzNXVTMjBUWEpuX2pncVZROFdvVmpHb3pQM0Rabm1tUjlyX2lMSlJZQ3VpT1lVWjBISnNUaFhkR2VUQ2o2bm9GZkw3LWlkRkXSAbABQVVfeXFMUE41SFhhcGJMVWduV3lsSS12bjFRQ3YtNnJPb2NYZWowb0F2OGxydFMzVDZnOUdrUmlGZ2s3OGVOZk5OWWNQbjZBZFZwX0s3ZVVIdFREQU9ETWhzY1Qyc0Z2NHoyLWJ6dWFRRW85Q0pJU0thaWlSYTlIX2lqd3c4N29VWnNXbkJ1MDB5QXNlV1pFRFAtVFpFdGNoVkNTbHU0b1hFVnRCWWh0bDVHa0lRLXM%3Foc%3D5"
-        }
-      ],
-      "crawled_at": "2026-12-08 20:02:11"
+      "crawled_at": "2026-12-09 20:01:10"
     },
     {
       "source": "Reuters",
-      "title_ko": "Persistent above",
-      "title_en": "Persistent above-target inflation could require rate hike, Polish central banker says",
-      "summary_ko": "Persistent above 관련 핵심 동향이 발표되었습니다. 중앙은행 통화정책 기조 및 글로벌 잉여 유동성 흐름의 변화를 나타내는 주요 매크로 시그널입니다. Reuters뿐만 아니라 Reuters, Bloomberg 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
-      "original_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQc2NsdTRVR0FOMFZJLVRZeGpaNmZ3SmwyQVdKVEp4a1FEbHc3TjhZaGZjUVRCU3g4Um9xUTNfMUswLWhBa3VYQzNSeGVMNEszS0NyMDdFczUxQkxEQjFLR2hpQ1JCdm9yQ284WGtUYmREQ3dWa2ItRXEzSUJ1aGhlWWdtR2NWeXhvR2pBbkZZWkZVdGJWUHJtWm9qZ2U3TUowM2xqOHUwTVB4bDloMVljNlJRU0FCNFBxOEZHWEZ3?oc=5",
-      "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMivgFBVV95cUxQc2NsdTRVR0FOMFZJLVRZeGpaNmZ3SmwyQVdKVEp4a1FEbHc3TjhZaGZjUVRCU3g4Um9xUTNfMUswLWhBa3VYQzNSeGVMNEszS0NyMDdFczUxQkxEQjFLR2hpQ1JCdm9yQ284WGtUYmREQ3dWa2ItRXEzSUJ1aGhlWWdtR2NWeXhvR2pBbkZZWkZVdGJWUHJtWm9qZ2U3TUowM2xqOHUwTVB4bDloMVljNlJRU0FCNFBxOEZHWEZ3%3Foc%3D5",
+      "title_ko": "연준(Fed), 업데이트된 정책 입안자들의 전망을 공개할 예정",
+      "title_en": "Fed poised to unveil rate hike, updated policymakers' projections",
+      "summary_ko": "연준(Fed), 업데이트된 정책 입안자들의 전망을 공개할 예정 Reuters. 연준(Fed)의 기준금리 경로 및 인플레이션 둔화 속도와 직결되는 사안으로, 향후 글로벌 채권 금리 안정과 주식 밸류에이션 부담 완화 여부에 핵심 변수로 작용합니다. Reuters뿐만 아니라 Bloomberg, MarketWatch 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
+      "original_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNa0RHcS00ZkNJeWRWMlpTN1kzUnpYT1U1WHJtLWtmdDVKcEpyVXl0dk1xUllKajVtMjNhbmI1ZGlWX1RIVEpYQmppWGpVaThGaXQ1aEtKVTdnWG1ONDR0UGJfYmhick56NmZXdHd0OTBCbDFLZnU0aS1ZUDZ4OG1PMnFKUjZqMTFzR3oxdU1saU5mOFJZS1cwWnhFd2liVUhtQXBZT3EzQQ?oc=5",
+      "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMipwFBVV95cUxNa0RHcS00ZkNJeWRWMlpTN1kzUnpYT1U1WHJtLWtmdDVKcEpyVXl0dk1xUllKajVtMjNhbmI1ZGlWX1RIVEpYQmppWGpVaThGaXQ1aEtKVTdnWG1ONDR0UGJfYmhick56NmZXdHd0OTBCbDFLZnU0aS1ZUDZ4OG1PMnFKUjZqMTFzR3oxdU1saU5mOFJZS1cwWnhFd2liVUhtQXBZT3EzQQ%3Foc%3D5",
       "category": "fed_liquidity",
       "section_no": 2,
       "section_title": "연준 정책 및 유동성 동향",
@@ -697,40 +617,114 @@
       "importance_score": 45,
       "badge_label": "⭐ 주요 파도",
       "badge_class": "tier-wave",
-      "pub_date": "Tue, 08 Dec 2026 10:14:21 GMT",
+      "pub_date": "Wed, 09 Dec 2026 16:59:44 GMT",
       "related_articles": [
         {
           "source": "Bloomberg",
-          "title_ko": "ECB’s Moulin Says December 금리 인상 ‘Probably Necessary’ as Inflation Persists",
-          "original_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPR1R6d1hXZ2tUc0xvNVpGT1AxbVNjT0Fjb3pneWV5MURMTDdCY3JacVZtUnEtd0pnemRqSlNUNmlZU2JZaTdQelBpcEc4U09XUFpWdnhaSF84cjFlNnpJMFQ4SUpyUnFncWtncl82TEx1MTA2Q3A4eWZoY2J5VHVGalNBTlFiRUpYRTh5Sk5NN1FfV3ZPbmJPSU1aRGkxaGd4LVhZa1RscmlQZw?oc=5",
-          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiqgFBVV95cUxPR1R6d1hXZ2tUc0xvNVpGT1AxbVNjT0Fjb3pneWV5MURMTDdCY3JacVZtUnEtd0pnemRqSlNUNmlZU2JZaTdQelBpcEc4U09XUFpWdnhaSF84cjFlNnpJMFQ4SUpyUnFncWtncl82TEx1MTA2Q3A4eWZoY2J5VHVGalNBTlFiRUpYRTh5Sk5NN1FfV3ZPbmJPSU1aRGkxaGd4LVhZa1RscmlQZw%3Foc%3D5"
+          "title_ko": "연준(Fed)이 만든 'Shock' 피규어? 이 경제에서?",
+          "original_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQ1N1UEpzQUo3X0NFTW1tdEhiWlRtQzFzVEdCa1R4V1hJbjc4VUo4cWxZdHZEdHVUT0JZWkIyMHdfSThfVUNPeFRKanpxTndYTnA2d1BwN0hyVWtCamhiYVRMYW1qTWxNMDkwa1ZMcF9pY0xWVHBxUDBrTWItX2trcTZxOHZiOWhGVVBSLWZNREh0QVJBRFhONThHRUs0WHhpNmZhTlFlSEJoaWRzU04xRzJKS0ZCYjFvSkZ0dQ?oc=5",
+          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMivAFBVV95cUxQQ1N1UEpzQUo3X0NFTW1tdEhiWlRtQzFzVEdCa1R4V1hJbjc4VUo4cWxZdHZEdHVUT0JZWkIyMHdfSThfVUNPeFRKanpxTndYTnA2d1BwN0hyVWtCamhiYVRMYW1qTWxNMDkwa1ZMcF9pY0xWVHBxUDBrTWItX2trcTZxOHZiOWhGVVBSLWZNREh0QVJBRFhONThHRUs0WHhpNmZhTlFlSEJoaWRzU04xRzJKS0ZCYjFvSkZ0dQ%3Foc%3D5"
         },
         {
+          "source": "MarketWatch",
+          "title_ko": "연준(Fed), 월가 경고에도 금리인상 강행할 듯",
+          "original_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQcnRlTUNNYmpULXFCYjJuLUpkVFJra1RtSDc3NlpoamVGZE5kcDg1ZkQyNF9jM0ZSUnVsOWQ2QjAyS1ZmYTNjaFl3bS1fT3VEcDA3MWpJanRJSC1kWVpLaVVTaXRGRTdqaHlmNVpQVUx6SkNRZDBFTTFWMnJmcHMwZGhkXzBmc2wwZi0zdFFlU3MxaXlCbVBnYTZISlpLVXJPX2xLdHcxZEFRaXFXMC1wSGV6SXdwekg2R0E?oc=5",
+          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiugFBVV95cUxQcnRlTUNNYmpULXFCYjJuLUpkVFJra1RtSDc3NlpoamVGZE5kcDg1ZkQyNF9jM0ZSUnVsOWQ2QjAyS1ZmYTNjaFl3bS1fT3VEcDA3MWpJanRJSC1kWVpLaVVTaXRGRTdqaHlmNVpQVUx6SkNRZDBFTTFWMnJmcHMwZGhkXzBmc2wwZi0zdFFlU3MxaXlCbVBnYTZISlpLVXJPX2xLdHcxZEFRaXFXMC1wSGV6SXdwekg2R0E%3Foc%3D5"
+        }
+      ],
+      "crawled_at": "2026-12-09 20:01:14"
+    },
+    {
+      "source": "Reuters",
+      "title_ko": "연준(Fed) 정책입안자들은 2027년에 두 차례 더 금리 인상을 할 것으로 전망된다.",
+      "title_en": "Fed policymakers see two more rate hikes in 2027, forecasts show",
+      "summary_ko": "연준(Fed) 정책입안자들은 2027년에 두 차례 더 금리 인상이 있을 것으로 전망하고 있다. 연준(Fed)의 기준금리 경로 및 인플레이션 둔화 속도와 직결되는 사안으로, 향후 글로벌 채권 금리 안정과 주식 밸류에이션 부담 완화 여부에 핵심 변수로 작용합니다. Reuters뿐만 아니라 Bloomberg, MarketWatch 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
+      "original_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQRjlTN2lGRGw5TG9RVFJhX1VVbmN1NElUemx5U3NDUU05dFFvN1R4UlB0bmo3VWVoQkR5cExqQ3dud1JaM2t3d0dGXy1hVmxuSWVILVRXV2tYWFQtUzVTR21iemtRQU1fLWRQamt0dUw0RlpJaVk3bFZiV0l5aWhkY1BSejJyaVkzNjIzV20tbHJDYmx4Q3pmV29XZnJod1dIUHozWlBLbXY?oc=5",
+      "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiqAFBVV95cUxQRjlTN2lGRGw5TG9RVFJhX1VVbmN1NElUemx5U3NDUU05dFFvN1R4UlB0bmo3VWVoQkR5cExqQ3dud1JaM2t3d0dGXy1hVmxuSWVILVRXV2tYWFQtUzVTR21iemtRQU1fLWRQamt0dUw0RlpJaVk3bFZiV0l5aWhkY1BSejJyaVkzNjIzV20tbHJDYmx4Q3pmV29XZnJod1dIUHozWlBLbXY%3Foc%3D5",
+      "category": "fed_liquidity",
+      "section_no": 2,
+      "section_title": "연준 정책 및 유동성 동향",
+      "section_icon": "🏛️",
+      "importance_score": 45,
+      "badge_label": "⭐ 주요 파도",
+      "badge_class": "tier-wave",
+      "pub_date": "Wed, 09 Dec 2026 19:05:05 GMT",
+      "related_articles": [
+        {
           "source": "Reuters",
-          "title_ko": "연준(Fed) policymakers focused on inflation risks in October, with some seeing need for bigger 금리 인상",
+          "title_ko": "연준(Fed) 정책입안자들은 10월 인플레이션 위험에 초점을 맞추었으며, 일부에서는 더 큰 변화가 필요하다고 보고 있습니다.",
           "original_url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOQWp0U1B6TG9KQU5oY25mQTRtbk5hTUZxNnI3azdIZDNNcU9iN1hzSndVckt3eU5ReUZockwxa1JOMVYyNTQ5d281c3NnU1pEU3pKaEZMSUZEdFQ3bG9DaXk4Umx1NG5WQ3ZvMko2VzBYdlgwYUI0Rm9ud1kzU1VMeWdZNXlkd3FJWTBvc25qV1ROWDZubGV4SF9QUk1EcG9BWGprZzRxcU9xa2g5TmRiUDRqR0FoYmNreUNicmFiWQ?oc=5",
           "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMivwFBVV95cUxOQWp0U1B6TG9KQU5oY25mQTRtbk5hTUZxNnI3azdIZDNNcU9iN1hzSndVckt3eU5ReUZockwxa1JOMVYyNTQ5d281c3NnU1pEU3pKaEZMSUZEdFQ3bG9DaXk4Umx1NG5WQ3ZvMko2VzBYdlgwYUI0Rm9ud1kzU1VMeWdZNXlkd3FJWTBvc25qV1ROWDZubGV4SF9QUk1EcG9BWGprZzRxcU9xa2g5TmRiUDRqR0FoYmNreUNicmFiWQ%3Foc%3D5"
         },
         {
           "source": "Reuters",
-          "title_ko": "연준(Fed)'s Williams says inflation still too high, signals more rate hikes possible",
+          "title_ko": "연준(Fed)의 윌리엄스 \"인플레이션은 여전히 ​​너무 높아 추가 금리 인상 가능성 신호\"",
           "original_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNa3lvbHFTMGFKUm9paUJYVzFoQzd1QnQtSzAtTlZmSlFyRW5Sc1hic3p2MVV0VWVrYjFkNDdQZlFTUWMzZGFueG5yMTVMcGhLWUxwQi16Ujk5b2ppMVRWTGowaHlMZDQ4Z19xbWpCQTRFVzFHSHhxeW9kbG80OTVtSEZsb3REX29FRFFPR0xzTnFjYXh6?oc=5",
           "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMilAFBVV95cUxNa3lvbHFTMGFKUm9paUJYVzFoQzd1QnQtSzAtTlZmSlFyRW5Sc1hic3p2MVV0VWVrYjFkNDdQZlFTUWMzZGFueG5yMTVMcGhLWUxwQi16Ujk5b2ppMVRWTGowaHlMZDQ4Z19xbWpCQTRFVzFHSHhxeW9kbG80OTVtSEZsb3REX29FRFFPR0xzTnFjYXh6%3Foc%3D5"
         },
         {
-          "source": "Reuters",
-          "title_ko": "연준(Fed) 금리 인하 pushed back to late 2026 on war-related inflation risks: Reuters poll",
-          "original_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNdWszZ19GeFVWZWFiNVNHV1RNcTFvRmtubmhJTjRwZnNrWkh1c0NxSTZIY1NILTVqVVVrb0NzMkN6VXAtN2VldjRGczI2MDFNTlFtQzlqa1dSZlNkNXpYZV9pbTJBbjhtNFZiS2tSci1wS3F6dlpCZV9ueTBEWjlIUjJGNF9FeENleldEdlI0LXB4MHRNSlB6bkNZQTJwb1p6b08yV3ZtUVNCWVczd1VqbXpzRjFoalU?oc=5",
-          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMitwFBVV95cUxNdWszZ19GeFVWZWFiNVNHV1RNcTFvRmtubmhJTjRwZnNrWkh1c0NxSTZIY1NILTVqVVVrb0NzMkN6VXAtN2VldjRGczI2MDFNTlFtQzlqa1dSZlNkNXpYZV9pbTJBbjhtNFZiS2tSci1wS3F6dlpCZV9ueTBEWjlIUjJGNF9FeENleldEdlI0LXB4MHRNSlB6bkNZQTJwb1p6b08yV3ZtUVNCWVczd1VqbXpzRjFoalU%3Foc%3D5"
+          "source": "Bloomberg",
+          "title_ko": "연준(Fed) 회의록에 따르면 거의 모든 관료들이 추가 금리 인상을 예상하고 있습니다.",
+          "original_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNT3JhS0Q0alA5RWNIWGxURDlLSWhic0NQQmY1MTJkTXlCclZDMWh4Z18xRGdhWXRsdWp2OTJjRExiSHZqRXFqSHU5VFB3WnNSV2hFWnNHdlRmRENzaDBsVGpWeTNGQU5ZRlJ0MzQza2tkUDFDdmxqMVlYNGlnM0dqajdnWVI3eVUxNVhibGhSXzZsQ2gxYlZuTk9MQ1VPUzV3ZWNxQ0NkRlZqOE9DUGpCbA?oc=5",
+          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMisAFBVV95cUxNT3JhS0Q0alA5RWNIWGxURDlLSWhic0NQQmY1MTJkTXlCclZDMWh4Z18xRGdhWXRsdWp2OTJjRExiSHZqRXFqSHU5VFB3WnNSV2hFWnNHdlRmRENzaDBsVGpWeTNGQU5ZRlJ0MzQza2tkUDFDdmxqMVlYNGlnM0dqajdnWVI3eVUxNVhibGhSXzZsQ2gxYlZuTk9MQ1VPUzV3ZWNxQ0NkRlZqOE9DUGpCbA%3Foc%3D5"
+        },
+        {
+          "source": "MarketWatch",
+          "title_ko": "이러한 인플레이션 수치는 연준(Fed)의 2027년 금리 인상의 핵심이 될 것입니다. 알아야 할 사항은 다음과 같습니다.",
+          "original_url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNZVdGelVUQkZpS3RxYnh4d1JVMmdwOHhjN214NGNFNFBVcHQySjVVaFpaTHRjUmRiZ19zTThvc1NvaGUtd05nN1FIdm5ETWhCYUhGeUQ5MFpzOHFuN3JOLXFrTnRRTHQ0dnNReFFjUUxGeEoxaWRnWHpOal8xS1FzVXF6VWxQTjNGRGNvUkR4N2V0LUdydW9PTUxmbU54WHZCc0MxQlNKRVE4dnZnT09CNkZPLVFnNHNmRnpkaktydFFvZ1FnOENyZzMwdVVHZlBwT2xV?oc=5",
+          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMi0wFBVV95cUxNZVdGelVUQkZpS3RxYnh4d1JVMmdwOHhjN214NGNFNFBVcHQySjVVaFpaTHRjUmRiZ19zTThvc1NvaGUtd05nN1FIdm5ETWhCYUhGeUQ5MFpzOHFuN3JOLXFrTnRRTHQ0dnNReFFjUUxGeEoxaWRnWHpOal8xS1FzVXF6VWxQTjNGRGNvUkR4N2V0LUdydW9PTUxmbU54WHZCc0MxQlNKRVE4dnZnT09CNkZPLVFnNHNmRnpkaktydFFvZ1FnOENyZzMwdVVHZlBwT2xV%3Foc%3D5"
         }
       ],
-      "crawled_at": "2026-12-08 20:02:33"
+      "crawled_at": "2026-12-09 20:01:21"
     },
     {
       "source": "Bloomberg",
-      "title_ko": "Bessent Hints US Moves Spur Iran Retaliation Risk, Gives Warning",
+      "title_ko": "Watch의 안드로이드는 연준(Fed)이 인플레이션 목표를 달성하는 데 도움이 될 것이라고 Warsh는 말합니다.",
+      "title_en": "Watch Rate Hike Will Help Fed Hit Inflation Goal, Warsh Says",
+      "summary_ko": "Watch의 안드로이드는 연준(Fed)이 인플레이션 목표를 달성하는 데 도움이 될 것이라고 Warsh는 Bloomberg에 말했습니다. 연준(Fed)의 기준금리 경로 및 인플레이션 둔화 속도와 직결되는 사안으로, 향후 글로벌 채권 금리 안정과 주식 밸류에이션 부담 완화 여부에 핵심 변수로 작용합니다. Bloomberg뿐만 아니라 Bloomberg, CNBC 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
+      "original_url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPREQtU2Jiei1GS2RKZnE1aW5WZ3F3R0xHUm9YVnRfOEpSaVNnLTZadENVRXdOVDBDdldGdzdtTHVHWGpfbUxMY1hCem5adE9US0FRU3FvUXVyaVNwRkNmWUlDTlpfU3ZMYzdJZ1hzYnloOFBkSTJzZ3dlYjNaVkVZVVFZTGJZck0yckZmWHBxRkZvaXIzb3hZYnhJamxBcTFPdnNBd21obDEzbjdCclc4UFQ1eThIZnNtUGRTMFBoQVliZlFQc3Mw?oc=5",
+      "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMixwFBVV95cUxPREQtU2Jiei1GS2RKZnE1aW5WZ3F3R0xHUm9YVnRfOEpSaVNnLTZadENVRXdOVDBDdldGdzdtTHVHWGpfbUxMY1hCem5adE9US0FRU3FvUXVyaVNwRkNmWUlDTlpfU3ZMYzdJZ1hzYnloOFBkSTJzZ3dlYjNaVkVZVVFZTGJZck0yckZmWHBxRkZvaXIzb3hZYnhJamxBcTFPdnNBd21obDEzbjdCclc4UFQ1eThIZnNtUGRTMFBoQVliZlFQc3Mw%3Foc%3D5",
+      "category": "fed_liquidity",
+      "section_no": 2,
+      "section_title": "연준 정책 및 유동성 동향",
+      "section_icon": "🏛️",
+      "importance_score": 45,
+      "badge_label": "⭐ 주요 파도",
+      "badge_class": "tier-wave",
+      "pub_date": "Wed, 09 Dec 2026 19:54:25 GMT",
+      "related_articles": [
+        {
+          "source": "Bloomberg",
+          "title_ko": "시계 공개시장 위원회(FOMC) 결정: 연준(Fed)은 금융 조건을 엄격하게 유지해야 한다고 JPM의 Berro는 말합니다.",
+          "original_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOWnEtOF8yM0UwVllOcHFYd3Fpa1NhbHpIZW5GUFV3a2xvSnhoUm5lUnBPVWV4dkcySVh0MzRIY0RqSWpQQ0pTX1hhY3l0VG1rSEtRN1hvOThDb09TajNqbFFIaXpnRExac3YyNmZxeUgyb1lMYUVMUXF4Si1CR1EyekltcFY2cFZYSzg2YU1iYlVjbHhaa3pGc1Zqc3lFMXhfVXpzTFczVGVGdlU?oc=5",
+          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiqwFBVV95cUxOWnEtOF8yM0UwVllOcHFYd3Fpa1NhbHpIZW5GUFV3a2xvSnhoUm5lUnBPVWV4dkcySVh0MzRIY0RqSWpQQ0pTX1hhY3l0VG1rSEtRN1hvOThDb09TajNqbFFIaXpnRExac3YyNmZxeUgyb1lMYUVMUXF4Si1CR1EyekltcFY2cFZYSzg2YU1iYlVjbHhaa3pGc1Zqc3lFMXhfVXpzTFczVGVGdlU%3Foc%3D5"
+        },
+        {
+          "source": "Reuters",
+          "title_ko": "위의 지속성",
+          "original_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQc2NsdTRVR0FOMFZJLVRZeGpaNmZ3SmwyQVdKVEp4a1FEbHc3TjhZaGZjUVRCU3g4Um9xUTNfMUswLWhBa3VYQzNSeGVMNEszS0NyMDdFczUxQkxEQjFLR2hpQ1JCdm9yQ284WGtUYmREQ3dWa2ItRXEzSUJ1aGhlWWdtR2NWeXhvR2pBbkZZWkZVdGJWUHJtWm9qZ2U3TUowM2xqOHUwTVB4bDloMVljNlJRU0FCNFBxOEZHWEZ3?oc=5",
+          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMivgFBVV95cUxQc2NsdTRVR0FOMFZJLVRZeGpaNmZ3SmwyQVdKVEp4a1FEbHc3TjhZaGZjUVRCU3g4Um9xUTNfMUswLWhBa3VYQzNSeGVMNEszS0NyMDdFczUxQkxEQjFLR2hpQ1JCdm9yQ284WGtUYmREQ3dWa2ItRXEzSUJ1aGhlWWdtR2NWeXhvR2pBbkZZWkZVdGJWUHJtWm9qZ2U3TUowM2xqOHUwTVB4bDloMVljNlJRU0FCNFBxOEZHWEZ3%3Foc%3D5"
+        },
+        {
+          "source": "Bloomberg",
+          "title_ko": "연준(Fed)의 Goolsbee, 뜨거운 인플레이션 속에 FOMC 테이블에 모든 옵션 언급",
+          "original_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQNXR0LTlxSDlZclBKRURtajdwUHZPcUhwcHhvNC1zYi1NWVhkamc2QURJYmNjWW1UcjlPSmNCVTBqX2ZXRjc0Z3p4NU5nQWJzYk5CZzd6RGFlOFdQTmxrZDlIOEdIdGNBQVV6R1FTcUgta3ZWakpoMFV2QkVOSHJHYkMtRVAyNjAtT0NMVVhuUDhTcTBQc0FtekRWRTRqVWE4aDlvM09mUDJkR3FDRVhCXzBkaV8ydw?oc=5",
+          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMitgFBVV95cUxQNXR0LTlxSDlZclBKRURtajdwUHZPcUhwcHhvNC1zYi1NWVhkamc2QURJYmNjWW1UcjlPSmNCVTBqX2ZXRjc0Z3p4NU5nQWJzYk5CZzd6RGFlOFdQTmxrZDlIOEdIdGNBQVV6R1FTcUgta3ZWakpoMFV2QkVOSHJHYkMtRVAyNjAtT0NMVVhuUDhTcTBQc0FtekRWRTRqVWE4aDlvM09mUDJkR3FDRVhCXzBkaV8ydw%3Foc%3D5"
+        },
+        {
+          "source": "CNBC",
+          "title_ko": "유로존 인플레이션은 3년래 최고치에서 완화되었으나 여전히 흥미로운 삽입",
+          "original_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE84d1hIVXNDN2MwUDVJWkc0bGdyZFlxT0doc3M2Q1RVRVo5aVhwdFdHVFZQTFJveVBGSUxIdnRDMWhETXlkaUpLYWNiN3JSMjdGRFJHWWlLbWVtVTVjdTUtcDN4dFY0QzFreDB3TTVPSExSM29sY1FvbWlZQdIBgAFBVV95cUxNNnVmaTlRTW5hR0tac01zNFA5VXN6dFl1VmotR0FFNzNJNWRMVjBMMXRCQjd6Y3NhaTJ0SFRXcWp4N3gyekp5RzFUM3VlWlFlTkUwNFZlTS1UWkFhLW9NSlp3THA2Q3V2dl9hbXBUMjQtaFRiRHNGU2RZeGpaVjU1aQ?oc=5",
+          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMie0FVX3lxTE84d1hIVXNDN2MwUDVJWkc0bGdyZFlxT0doc3M2Q1RVRVo5aVhwdFdHVFZQTFJveVBGSUxIdnRDMWhETXlkaUpLYWNiN3JSMjdGRFJHWWlLbWVtVTVjdTUtcDN4dFY0QzFreDB3TTVPSExSM29sY1FvbWlZQdIBgAFBVV95cUxNNnVmaTlRTW5hR0tac01zNFA5VXN6dFl1VmotR0FFNzNJNWRMVjBMMXRCQjd6Y3NhaTJ0SFRXcWp4N3gyekp5RzFUM3VlWlFlTkUwNFZlTS1UWkFhLW9NSlp3THA2Q3V2dl9hbXBUMjQtaFRiRHNGU2RZeGpaVjU1aQ%3Foc%3D5"
+        }
+      ],
+      "crawled_at": "2026-12-09 20:01:28"
+    },
+    {
+      "source": "Bloomberg",
+      "title_ko": "베센트, 미국이 이란의 보복 위험을 자극하고 경고한다고 암시",
       "title_en": "Bessent Hints US Moves Spur Iran Retaliation Risk, Gives Warning",
-      "summary_ko": "Bessent Hints US Moves Spur Iran Retaliation Risk, Gives Warning Bloomberg.com. 미국 실물 경제의 성장세와 재정 부담, 고용 및 소비 지표의 건전성을 평가하는 주요 거시 변수입니다. Bloomberg뿐만 아니라 Reuters, Bloomberg 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
+      "summary_ko": "베센트, 미국이 이란의 보복 위험을 조장하고 경고를 전하다 Bloomberg.com. 미 재무부의 TGA 현금 잔고 방출과 40조 달러 국가부채 조달(QRA) 사이클에 따른 국채 기간 프리미엄 및 글로벌 달러 유동성 환경에 직접적인 영향을 미칠 수 있습니다. Bloomberg뿐만 아니라 Bloomberg, Reuters 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
       "original_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQdFMwcmFZUGdPR1ZZTjl6b3YzQ0MwaDVtN0RDZlRzeG9FQW1lME1Hb2dMTVJmVjNuS25MNWx5WHBmZlB5ZDRTMGZaU1FsUC00Z2pwSk9lR0ZENEozb3F3VTNmYUw1eVNuYTRFMkdIVDRKem5kaG5PRUNpNERwSmVEZWZwVlhEVEJWNExnSm5SV0tCRU8zdVBtaGFUY2VGTWo2a3FWQ2otN3p1eGhpTXp2ekNZZUs?oc=5",
       "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMitAFBVV95cUxQdFMwcmFZUGdPR1ZZTjl6b3YzQ0MwaDVtN0RDZlRzeG9FQW1lME1Hb2dMTVJmVjNuS25MNWx5WHBmZlB5ZDRTMGZaU1FsUC00Z2pwSk9lR0ZENEozb3F3VTNmYUw1eVNuYTRFMkdIVDRKem5kaG5PRUNpNERwSmVEZWZwVlhEVEJWNExnSm5SV0tCRU8zdVBtaGFUY2VGTWo2a3FWQ2otN3p1eGhpTXp2ekNZZUs%3Foc%3D5",
       "category": "us_economy",
@@ -744,36 +738,36 @@
       "related_articles": [
         {
           "source": "Bloomberg",
-          "title_ko": "Watch Bessent Warns Iran of 'Devastating Response' If Tehran Attacks",
+          "title_ko": "Bessent, 이란 공격 시 '파괴적 대응' 경고",
           "original_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNYm5sRlZiRmFRcGhMdkdTWmxGX3dWWEtGVlU2SFhTN1lCRmdDdUlsUXpndDNVbGFiS011UUc1c1NuSFVlNVZSUFVIZUdPY0szQTd3T1R1OF9CaTVQcjMtbXlqSnV1MkNaOWtHQmM3OF9sQ0J0QkJNLUZCcUZ3NTFuaGJXcTlNQWUySmFjMTBzVXBuSkNFbmwyc1BDOGhfM2FFai1lQ1pRYmE3NHlKZGhMMjFfU1NPejlHUnc?oc=5",
           "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiugFBVV95cUxNYm5sRlZiRmFRcGhMdkdTWmxGX3dWWEtGVlU2SFhTN1lCRmdDdUlsUXpndDNVbGFiS011UUc1c1NuSFVlNVZSUFVIZUdPY0szQTd3T1R1OF9CaTVQcjMtbXlqSnV1MkNaOWtHQmM3OF9sQ0J0QkJNLUZCcUZ3NTFuaGJXcTlNQWUySmFjMTBzVXBuSkNFbmwyc1BDOGhfM2FFai1lQ1pRYmE3NHlKZGhMMjFfU1NPejlHUnc%3Foc%3D5"
         },
         {
           "source": "Reuters",
-          "title_ko": "US 미 국채/재무부 chief Bessent moved to military base after Iranian threats, sources say",
+          "title_ko": "미 국채/재무부장관 베센트가 이란의 위협 이후 군사기지로 이동했다고 소식통이 전했습니다.",
           "original_url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPT3lYOEw5X1FaSkpweDhiUmp3d0QybFR3ZU4xRl8wYXRRMS1CbzFFWENqLXNBVDZhOHBvSHdXSFh3NW5oNXEyUjRfWmFMT0g1bkV2NXRWWDc5UUpsaXVWLWxwQ0RLSkRkTW5jSWlkQ1p1dzFRa2pySzFVTklVb0k3TFo1bmZPb0lZTXVId1oyN2hCZGxkRmZua2R1ay1LN3VkNE1zb1FFNHUwNGNwSlBVdE5aMzFocFlGWTNINElWV3BvY21lOWRNTmxaNHB2dw?oc=5",
           "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMizgFBVV95cUxPT3lYOEw5X1FaSkpweDhiUmp3d0QybFR3ZU4xRl8wYXRRMS1CbzFFWENqLXNBVDZhOHBvSHdXSFh3NW5oNXEyUjRfWmFMT0g1bkV2NXRWWDc5UUpsaXVWLWxwQ0RLSkRkTW5jSWlkQ1p1dzFRa2pySzFVTklVb0k3TFo1bmZPb0lZTXVId1oyN2hCZGxkRmZua2R1ay1LN3VkNE1zb1FFNHUwNGNwSlBVdE5aMzFocFlGWTNINElWV3BvY21lOWRNTmxaNHB2dw%3Foc%3D5"
         },
         {
           "source": "Reuters",
-          "title_ko": "Bessent says U.S. likely to announce Iran bank sanctions this week",
+          "title_ko": "베센트 \"미국, 이번 주에 이란 은행 제재 발표할 것\"",
           "original_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZEY5Z1hsMHdwMm1tT1QxU0JvSllPd1V0eFVXWTlTYlRHMHphTDFnbENycVpzeWcxUmFHZ3I3ZUhEdDNaYkJueWotd2h0ZUFySE9GUGthYzlfcFJxVzZiMlhGbXZSSDAwTlJiRlZEQXVCYks4UUUyVFdWSHItUDN0MDZLU1pKZzFFZ2l3X2dBVmVCNVpFRFFKS2lmNUxVeGdIcDBrbk90SDY1ZWNOM1E?oc=5",
           "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMirgFBVV95cUxQZEY5Z1hsMHdwMm1tT1QxU0JvSllPd1V0eFVXWTlTYlRHMHphTDFnbENycVpzeWcxUmFHZ3I3ZUhEdDNaYkJueWotd2h0ZUFySE9GUGthYzlfcFJxVzZiMlhGbXZSSDAwTlJiRlZEQXVCYks4UUUyVFdWSHItUDN0MDZLU1pKZzFFZ2l3X2dBVmVCNVpFRFFKS2lmNUxVeGdIcDBrbk90SDY1ZWNOM1E%3Foc%3D5"
         },
         {
           "source": "Reuters",
-          "title_ko": "Bessent says US to apply measures never seen on Iran",
+          "title_ko": "베센트 \"미국, 이란에 본 적 없는 조치 적용할 것\"",
           "original_url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNT2p2QW55Tk9jcjF5Ti1OZmlpMGpLTEg0RU92RVEtMzFobXY2TmtNWjFJaUVZMl9RaWxWM09uV2xjVlQ0dnFHcGlEVi1Zc3ZnRHpFMkZ5VExoeTdzSVE0cmYzMVRFQUExRHA2RHNhZFpFMFZnNnIySjh3RTBRSXVtX3ZqVTJjVWhGSmdpTHVmY19QRE9ieWNmaDdaM2hmOHZfRFE?oc=5",
           "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiogFBVV95cUxNT2p2QW55Tk9jcjF5Ti1OZmlpMGpLTEg0RU92RVEtMzFobXY2TmtNWjFJaUVZMl9RaWxWM09uV2xjVlQ0dnFHcGlEVi1Zc3ZnRHpFMkZ5VExoeTdzSVE0cmYzMVRFQUExRHA2RHNhZFpFMFZnNnIySjh3RTBRSXVtX3ZqVTJjVWhGSmdpTHVmY19QRE9ieWNmaDdaM2hmOHZfRFE%3Foc%3D5"
         }
       ],
-      "crawled_at": "2026-12-08 20:02:54"
+      "crawled_at": "2026-12-09 20:01:34"
     },
     {
       "source": "Reuters",
-      "title_ko": "Foreign outflows from Asian equities surge on Middle East risks, tech rout",
+      "title_ko": "중동 위험, 기술 대패로 인해 아시아 주식에서 해외 유출 급증",
       "title_en": "Foreign outflows from Asian equities surge on Middle East risks, tech rout",
-      "summary_ko": "Foreign outflows from Asian equities surge on Middle East risks, tech rout Reuters. 미국 실물 경제의 성장세와 재정 부담, 고용 및 소비 지표의 건전성을 평가하는 주요 거시 변수입니다. Reuters뿐만 아니라 CNBC, Reuters 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
+      "summary_ko": "중동 리스크로 인해 아시아 주식에서 해외 자금 유출 급증 Reuters. 중동 및 동유럽 지정학적 긴장 고조에 따른 국제 유가·원자재 공급망 충격과 인플레이션 재점화 가능성에 유의할 필요가 있습니다. Reuters뿐만 아니라 CNBC, Reuters 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
       "original_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNTGJ4TlQ4d0l6VmNkTzh6eWIxbmt1TDhrZy1TMVRmRWRqOGRfb2FRdENoeVUwM1V4bmVMWjc3ZENoV2hDX1hrbTEtVXpibi1zbUJhR3BxRXVwd0JrWjdzSGZoZ21VMkFFeE9kTzJEWjdCRzRtY1hVWE5SeXVMYWZSUVJIcEFKc05LYWY0M21KSktSV2Q3dHVVazd3bWlrT0JQRGdGRWkyX0NtOGhRZi1uZ2UtWQ?oc=5",
       "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiswFBVV95cUxNTGJ4TlQ4d0l6VmNkTzh6eWIxbmt1TDhrZy1TMVRmRWRqOGRfb2FRdENoeVUwM1V4bmVMWjc3ZENoV2hDX1hrbTEtVXpibi1zbUJhR3BxRXVwd0JrWjdzSGZoZ21VMkFFeE9kTzJEWjdCRzRtY1hVWE5SeXVMYWZSUVJIcEFKc05LYWY0M21KSktSV2Q3dHVVazd3bWlrT0JQRGdGRWkyX0NtOGhRZi1uZ2UtWQ%3Foc%3D5",
       "category": "us_economy",
@@ -787,30 +781,30 @@
       "related_articles": [
         {
           "source": "Reuters",
-          "title_ko": "Foreign outflows hit Asian stocks as Iran war drives oil shock fears",
+          "title_ko": "이란 전쟁으로 인한 오일 쇼크 우려로 해외 자금 유출로 아시아 증시 타격",
           "original_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQ0NNSG5uNFRpYXM5SDFrSlFaM1ZhaFdGU1FTbjRmaEZiVmI2NEFEWHZTXzlBX2dtY3g2RmE5WjM1eHdITERKVDEwWTJHQmNpem1sQkZFQnBKMTlFNG15Q2I1Y1E3NEJocWszaXI2b3Rsa1g4T3VSbHp0YzM2ODBrRmpjZDZpOS1NZGIxWTlGXy13bVNGYjNVWjZ2bzVMOXo5dk9OZ3lYVEtWemlKOXhYMnZEOW5waW9R?oc=5",
           "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiuAFBVV95cUxQQ0NNSG5uNFRpYXM5SDFrSlFaM1ZhaFdGU1FTbjRmaEZiVmI2NEFEWHZTXzlBX2dtY3g2RmE5WjM1eHdITERKVDEwWTJHQmNpem1sQkZFQnBKMTlFNG15Q2I1Y1E3NEJocWszaXI2b3Rsa1g4T3VSbHp0YzM2ODBrRmpjZDZpOS1NZGIxWTlGXy13bVNGYjNVWjZ2bzVMOXo5dk9OZ3lYVEtWemlKOXhYMnZEOW5waW9R%3Foc%3D5"
         },
         {
           "source": "CNBC",
-          "title_ko": "미 국채/재무부 수익률(금리) slide as surge to multiyear highs cools",
+          "title_ko": "미국채/재무부수익(금리)이 다년간 최고치로의 급등이 식으면서 하락했습니다.",
           "original_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5JN3hlTGd4VlZhb0g2Y1AzdHJ3ZVZYOHJ3UDI3X1NpekdCemxHTlpsbVl2NUxLTmdUU2dmTFB2QlFWQmJXN2syaVh3OHdMR294SzRUMUhzRktsbk50UG9JMks1dWZqQldIYmllQUpyWjhHRFZERVVhVtIBfkFVX3lxTFBiS2VYTXRVaXVCQXUzd0VTNXZSYXQxRWl5V18xSXVlZVBXeEdjMkIwWGloZlVKalh5SjU2RmF3dGxfNEpzd05SMjczOXNmQTFZTGloaUdOdzAxMVRuWXc1ME9mb0RCYThITTZrQnNKM3NuQ1NKUDBsY1lEVU1PUQ?oc=5",
           "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMieEFVX3lxTE5JN3hlTGd4VlZhb0g2Y1AzdHJ3ZVZYOHJ3UDI3X1NpekdCemxHTlpsbVl2NUxLTmdUU2dmTFB2QlFWQmJXN2syaVh3OHdMR294SzRUMUhzRktsbk50UG9JMks1dWZqQldIYmllQUpyWjhHRFZERVVhVtIBfkFVX3lxTFBiS2VYTXRVaXVCQXUzd0VTNXZSYXQxRWl5V18xSXVlZVBXeEdjMkIwWGloZlVKalh5SjU2RmF3dGxfNEpzd05SMjczOXNmQTFZTGloaUdOdzAxMVRuWXc1ME9mb0RCYThITTZrQnNKM3NuQ1NKUDBsY1lEVU1PUQ%3Foc%3D5"
         },
         {
           "source": "Reuters",
-          "title_ko": "Foreign selling in Asian equities rises as bond 수익률(금리) climb",
-          "original_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNamNqM2EwN3NZZHktOS1DLWZMZ1hUbV9ma05QYzdVem5uQ2tSY0I1VUljV2M1eVpjdWdZT2xCOEJNVzFNZ1dQZFVpLUgzRGI0ZjliUDRDdXhfMVBlTTl3bnRSa2szT1JhWG56LUk5LThTamt6d0hIeF9XTFFCNk0zdFNTSVdJLXVmamIzb0txYm5hbHpweHp5TkFrX0tXUlZkbm4xUFF0LUs?oc=5",
-          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiqAFBVV95cUxNamNqM2EwN3NZZHktOS1DLWZMZ1hUbV9ma05QYzdVem5uQ2tSY0I1VUljV2M1eVpjdWdZT2xCOEJNVzFNZ1dQZFVpLUgzRGI0ZjliUDRDdXhfMVBlTTl3bnRSa2szT1JhWG56LUk5LThTamt6d0hIeF9XTFFCNk0zdFNTSVdJLXVmamIzb0txYm5hbHpweHp5TkFrX0tXUlZkbm4xUFF0LUs%3Foc%3D5"
+          "title_ko": "아시아 채권으로의 외국인 유입이 6건을 기록했습니다.",
+          "original_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOeXJuTERwN0d6Y2tTZG5Ra214UmhVa29SRHRzSG9kdFY3QThsTXlPUWlTT1VyRGgxbVJ2TnpTcWJCa1RMaGZJUDVfUVVlWUJJZUVBYU1Ba0haNFRuUHhqN2d2b0Z6NUdHdDRVcUk5eDRDa0s3WmJxRGF3NmpUN2N5dThKWHdtWTRrazBBeENTM0FNdnhXTm9FeUw0Uzdma2FNYk1oVXhUbzU3bEM5azItNlJZTkxYUQ?oc=5",
+          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMitgFBVV95cUxOeXJuTERwN0d6Y2tTZG5Ra214UmhVa29SRHRzSG9kdFY3QThsTXlPUWlTT1VyRGgxbVJ2TnpTcWJCa1RMaGZJUDVfUVVlWUJJZUVBYU1Ba0haNFRuUHhqN2d2b0Z6NUdHdDRVcUk5eDRDa0s3WmJxRGF3NmpUN2N5dThKWHdtWTRrazBBeENTM0FNdnhXTm9FeUw0Uzdma2FNYk1oVXhUbzU3bEM5azItNlJZTkxYUQ%3Foc%3D5"
         }
       ],
-      "crawled_at": "2026-12-08 20:03:12"
+      "crawled_at": "2026-12-09 20:01:39"
     },
     {
       "source": "Reuters",
-      "title_ko": "Bessent says Iran's economy is collapsing as more sanctions target oil transport",
-      "title_en": "Bessent says Iran's economy is collapsing as more sanctions target oil transport",
-      "summary_ko": "Bessent says Iran's economy is collapsing as more sanctions target oil transport Reuters. 미국 실물 경제의 성장세와 재정 부담, 고용 및 소비 지표의 건전성을 평가하는 주요 거시 변수입니다. Reuters뿐만 아니라 CNBC, Bloomberg 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
+      "title_ko": "베센트는 석유 수송을 겨냥한 새로운 제재로 이란 경제가 붕괴되고 있다고 말했습니다.",
+      "title_en": "Bessent says Iran's economy is collapsing as fresh sanctions target oil transport",
+      "summary_ko": "베센트 \"석유 운송을 겨냥한 새로운 제재로 이란 경제가 붕괴되고 있다\". 미 재무부의 TGA 현금 잔고 방출과 40조 달러 국가부채 조달(QRA) 사이클에 따른 국채 기간 프리미엄 및 글로벌 달러 유동성 환경에 직접적인 영향을 미칠 수 있습니다. Reuters뿐만 아니라 Bloomberg, CNBC 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
       "original_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQUzU1QkpLWmhfNFNMSUl3QXhOdktjNHVWX2ZqZ3BlQmFxM3VzX3FQellUTWpaalJTZFoxcE4tR1Y5M3pGVTNDYmZXbkxOLXE0RUY3cTJLZWNoVHJBYko1dnJvMlBvOVVPWWNWTDlDc2ZlS0lPRXBiQ1o0T2RuQ3JhY1lqSlMwaXBwa2tJUg?oc=5",
       "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMijAFBVV95cUxQUzU1QkpLWmhfNFNMSUl3QXhOdktjNHVWX2ZqZ3BlQmFxM3VzX3FQellUTWpaalJTZFoxcE4tR1Y5M3pGVTNDYmZXbkxOLXE0RUY3cTJLZWNoVHJBYko1dnJvMlBvOVVPWWNWTDlDc2ZlS0lPRXBiQ1o0T2RuQ3JhY1lqSlMwaXBwa2tJUg%3Foc%3D5",
       "category": "us_economy",
@@ -820,34 +814,40 @@
       "importance_score": 50,
       "badge_label": "⭐ 주요 파도",
       "badge_class": "tier-wave",
-      "pub_date": "Tue, 08 Dec 2026 16:48:47 GMT",
+      "pub_date": "Tue, 08 Dec 2026 20:54:29 GMT",
       "related_articles": [
         {
           "source": "Bloomberg",
-          "title_ko": "US Tells Iran’s Trade Partners to Cut Ties or Face Sanctions",
+          "title_ko": "미국, 이란의 무역 파트너들에게 관계를 끊지 않으면 제재를 가하라고 지시",
           "original_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPMDBjUWhER2FqdU1MVFF6MVR6QWZEY194a29CcWRvZUtjQUtzcUM3M1RqRlpDbTFjRXVSTGZ6d3RQb3JZanNieDRMSS1qRHRqQ29PVzk2bUdob1RmX2ZXRXZITnVxb2ktNnA2WXRWVVZWRmthY1lLeWwxOTJobDhXV2pWZ0JvUUNKQkJpUUtjN2NYQXNySi1nSWdtSi1wVDY4SFdNdA?oc=5",
           "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMipAFBVV95cUxPMDBjUWhER2FqdU1MVFF6MVR6QWZEY194a29CcWRvZUtjQUtzcUM3M1RqRlpDbTFjRXVSTGZ6d3RQb3JZanNieDRMSS1qRHRqQ29PVzk2bUdob1RmX2ZXRXZITnVxb2ktNnA2WXRWVVZWRmthY1lLeWwxOTJobDhXV2pWZ0JvUUNKQkJpUUtjN2NYQXNySi1nSWdtSi1wVDY4SFdNdA%3Foc%3D5"
         },
         {
           "source": "CNBC",
-          "title_ko": "Bessent says 'Iran is in a depression' as U.S. ratchets up economic pressure",
+          "title_ko": "베센트 \"미국, 경제적 압박 강화로 이란은 불황\"",
           "original_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBVbEVuWEVVenZLUUU3bE4tQnE0aUdKYkFnTEZuNDFPY0tYVkRMTmJFUjNXbl9jYTFuaTZCQlpYS2ZSbXZQZUVOQzdZOEg0QmNJQ29iRllyUG9sX0pOdkk4ZS1tcExOQzh2eV9lZVU2WXhNTEEzaXJrUnljRzLSAYIBQVVfeXFMUGdvU2VUNTAwV3Q3emlNZnVlVFdPOUxpM2RCdGlmSmxKRTRoaGpzd2RyaWlrTWJyNENwMTU0UHFJbGkxWmJsSjgxTlV2bVVHTE9XU05KZ1F1LUp6bU9TWnVrbzZidkg1SzVyZHplV1RsVXE4TzgycU5qQjBzUGZIcHJTZw?oc=5",
           "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMifEFVX3lxTFBVbEVuWEVVenZLUUU3bE4tQnE0aUdKYkFnTEZuNDFPY0tYVkRMTmJFUjNXbl9jYTFuaTZCQlpYS2ZSbXZQZUVOQzdZOEg0QmNJQ29iRllyUG9sX0pOdkk4ZS1tcExOQzh2eV9lZVU2WXhNTEEzaXJrUnljRzLSAYIBQVVfeXFMUGdvU2VUNTAwV3Q3emlNZnVlVFdPOUxpM2RCdGlmSmxKRTRoaGpzd2RyaWlrTWJyNENwMTU0UHFJbGkxWmJsSjgxTlV2bVVHTE9XU05KZ1F1LUp6bU9TWnVrbzZidkg1SzVyZHplV1RsVXE4TzgycU5qQjBzUGZIcHJTZw%3Foc%3D5"
         },
         {
+          "source": "Reuters",
+          "title_ko": "게이머들이 Grand Theft Auto에 몰려들고 있음에도 불구하고 영국 소비자 지출은 인플레이션보다 뒤처집니다.",
+          "original_url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQUWpvSFpGR2V3SkZPcDdVaVV5QlRYQmtQWDM4Y0lxbk5fLWNIdkZZT2VEN01rclZGbDZ5UFdqWGR4YlkxX2xCY3ZaaUZ4VVdjeE1nOHhoWUh1MF9oaS1DVGdQZzZIQTJ0MzFNSnZ5aU9fVm5abHF3cFhIQUFBR0pMem0xSmQtZjlTa3BlUzVqbGJ5N19mckxsOWM2UHhLZFJGZk5BZkhmVTU2dkJ3SEFla0lwVnltdlR5TnZGWWdDSTZkSmVvN2d0V3JnMA?oc=5",
+          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiywFBVV95cUxQUWpvSFpGR2V3SkZPcDdVaVV5QlRYQmtQWDM4Y0lxbk5fLWNIdkZZT2VEN01rclZGbDZ5UFdqWGR4YlkxX2xCY3ZaaUZ4VVdjeE1nOHhoWUh1MF9oaS1DVGdQZzZIQTJ0MzFNSnZ5aU9fVm5abHF3cFhIQUFBR0pMem0xSmQtZjlTa3BlUzVqbGJ5N19mckxsOWM2UHhLZFJGZk5BZkhmVTU2dkJ3SEFla0lwVnltdlR5TnZGWWdDSTZkSmVvN2d0V3JnMA%3Foc%3D5"
+        },
+        {
           "source": "Bloomberg",
-          "title_ko": "Bessent Becomes Most Interventionist 미 국채/재무부 Chief in Decades",
-          "original_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQQ0dQbnREekdKc3V2UjZiMzF5ZGRmMVhZWU5mdVNoNjNNdDFFLXdxQmFiSTA1YlhEM0ZCWk1wbk5ObjY2TnYzVXluT3RSdG1zWnpjRXZtMW1pSlg3ZTBaZG5WdVNmSEdxREdfeWlNY1p2NGZaUENpMTFPOThNUFp2ZFR6NVFVTHpwV3o4WWhiM1NVa2syZVl1VkdkQTJuaXVJOE5LeEtrbXFuWW1feW1VbG9xTQ?oc=5",
-          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiswFBVV95cUxQQ0dQbnREekdKc3V2UjZiMzF5ZGRmMVhZWU5mdVNoNjNNdDFFLXdxQmFiSTA1YlhEM0ZCWk1wbk5ObjY2TnYzVXluT3RSdG1zWnpjRXZtMW1pSlg3ZTBaZG5WdVNmSEdxREdfeWlNY1p2NGZaUENpMTFPOThNUFp2ZFR6NVFVTHpwV3o4WWhiM1NVa2syZVl1VkdkQTJuaXVJOE5LeEtrbXFuWW1feW1VbG9xTQ%3Foc%3D5"
+          "title_ko": "Bessent는 민주당이 승리하면 트럼프가 적자 감축 계획을 가속화할 수 있다고 말했습니다.",
+          "original_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQYkVHOWtaZ3BxTzZuaERNSGRGYzhheFUtOFQwVjBSbGpaVWhwdnluYTVkb3JNZ1NsWHFCUi1LeG11ejVkUFFhMnhmeEk0TUlZN1pEeG1Qckdib2pYS2dpNFRKNnMxb0tvQU1fWkV0UmpPanlPNXJNQ0FnSlhBS0lMeXFmbExSXzhZcURSU0d1ZGJrWmIwN3FuUW56Qk1wUXhrZGdVWTc5eWlfSHU0eUdMeVlEa3c?oc=5",
+          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMitAFBVV95cUxQYkVHOWtaZ3BxTzZuaERNSGRGYzhheFUtOFQwVjBSbGpaVWhwdnluYTVkb3JNZ1NsWHFCUi1LeG11ejVkUFFhMnhmeEk0TUlZN1pEeG1Qckdib2pYS2dpNFRKNnMxb0tvQU1fWkV0UmpPanlPNXJNQ0FnSlhBS0lMeXFmbExSXzhZcURSU0d1ZGJrWmIwN3FuUW56Qk1wUXhrZGdVWTc5eWlfSHU0eUdMeVlEa3c%3Foc%3D5"
         }
       ],
-      "crawled_at": "2026-12-08 20:03:30"
+      "crawled_at": "2026-12-09 20:01:42"
     },
     {
       "source": "Bloomberg",
-      "title_ko": "Watch Bessent Threatens 'Devastating' Response If Iran Attacks",
+      "title_ko": "Bessent, 이란 공격 시 '파괴적' 대응 위협",
       "title_en": "Watch Bessent Threatens 'Devastating' Response If Iran Attacks",
-      "summary_ko": "Watch Bessent Threatens 'Devastating' Response If Iran Attacks Bloomberg.com. 미국 실물 경제의 성장세와 재정 부담, 고용 및 소비 지표의 건전성을 평가하는 주요 거시 변수입니다. Bloomberg뿐만 아니라 Bloomberg, Reuters 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
+      "summary_ko": "Bessent, 이란이 Bloomberg.com을 공격할 경우 '파괴적인' 대응 위협. 중동 및 동유럽 지정학적 긴장 고조에 따른 국제 유가·원자재 공급망 충격과 인플레이션 재점화 가능성에 유의할 필요가 있습니다. Bloomberg뿐만 아니라 Bloomberg, Reuters 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
       "original_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOc0hRbEF4R2FVQUJRNmY5UXdiYjRCYjRDanBNTFEwalRTRkdyUC14ZmdTY3ltcms1cTFBeUhMRWRnNFduTDNvTjNVU2xsak85YlE0YXNTXzFzcDhCdDduVDFwUWNta2RCME4xTnc1Zi1wRjIwTE12Q1RtVGloMUtYTE92N1ExZHRkakRaY0FOZnRLU2VGRml4WFhYcUxlMGJKc05kTlBKWlVwWUFYckE?oc=5",
       "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMirgFBVV95cUxOc0hRbEF4R2FVQUJRNmY5UXdiYjRCYjRDanBNTFEwalRTRkdyUC14ZmdTY3ltcms1cTFBeUhMRWRnNFduTDNvTjNVU2xsak85YlE0YXNTXzFzcDhCdDduVDFwUWNta2RCME4xTnc1Zi1wRjIwTE12Q1RtVGloMUtYTE92N1ExZHRkakRaY0FOZnRLU2VGRml4WFhYcUxlMGJKc05kTlBKWlVwWUFYckE%3Foc%3D5",
       "category": "us_economy",
@@ -861,55 +861,54 @@
       "related_articles": [
         {
           "source": "Reuters",
-          "title_ko": "Bessent says disorderly yen moves can destabilize global markets",
+          "title_ko": "트럼프, 이민자 막지 않으면 멕시코에 관세 두 배로 부과하겠다고 위협",
+          "original_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNSzJwLS0tdmxjdGp1T3RFY29PR2JyaXRQVkVUREtlUkYzSWVfZ3ZwYlV0anNiTGc2VDlvQ2Y2UC1WZ1ZiTC1zOHJqYjRRcE9rVG0wSXpEUTZlN1E2Q0F3WmZsX1dDdG82NmtHYVpCNXJTTklFd05kMldLRGg0YktvX200bmZxSjJWZWVlUURielBYU0wtTTBRVjBKNEx4dWhrUjRndEQ2eHB0R2xvTmdZZQ?oc=5",
+          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMisAFBVV95cUxNSzJwLS0tdmxjdGp1T3RFY29PR2JyaXRQVkVUREtlUkYzSWVfZ3ZwYlV0anNiTGc2VDlvQ2Y2UC1WZ1ZiTC1zOHJqYjRRcE9rVG0wSXpEUTZlN1E2Q0F3WmZsX1dDdG82NmtHYVpCNXJTTklFd05kMldLRGg0YktvX200bmZxSjJWZWVlUURielBYU0wtTTBRVjBKNEx4dWhrUjRndEQ2eHB0R2xvTmdZZQ%3Foc%3D5"
+        },
+        {
+          "source": "Reuters",
+          "title_ko": "베센트는 무질서한 엔화 움직임이 글로벌 시장을 불안정하게 만들 수 있다고 말했습니다.",
           "original_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZHBpa0Q1ZFFoeUswNkhnRWtLZEdNVmpSNU5Qd19FY2ZseVEtLTJNQ0J4SVNLUU83RDRWa0VyWWlhQlNUdXoxMldCa0VTXzlhZllsbnh6LXVPbDNSYW1rVmFyY0VNRHljVUlPZGR2MTFZTWotZ0drc2hoNHJJTDZzVEpUZW9ieEt2Ny15QmktV0l0MWx1Rnd4Y00xc2pIQ0FLZkxtdzlkUTZXMDYxOVBXX3lrMUtpN0d6?oc=5",
           "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiuAFBVV95cUxNZHBpa0Q1ZFFoeUswNkhnRWtLZEdNVmpSNU5Qd19FY2ZseVEtLTJNQ0J4SVNLUU83RDRWa0VyWWlhQlNUdXoxMldCa0VTXzlhZllsbnh6LXVPbDNSYW1rVmFyY0VNRHljVUlPZGR2MTFZTWotZ0drc2hoNHJJTDZzVEpUZW9ieEt2Ny15QmktV0l0MWx1Rnd4Y00xc2pIQ0FLZkxtdzlkUTZXMDYxOVBXX3lrMUtpN0d6%3Foc%3D5"
         },
         {
           "source": "Bloomberg",
-          "title_ko": "Scott Bessent’s Rosy Forecasts Are Putting His Credibility at Risk",
+          "title_ko": "Scott Bessent의 장밋빛 예측이 그의 신뢰성을 위험에 빠뜨리고 있습니다",
           "original_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNY25CXzVxMHRPX0JJamVGZDRsdUZqNmowMzd1bVcwdVFnUG9TSVV2cDRsMkhPQWN5TVRYUV9WRGZHWDl4ZXdzVGthSWMyUW5tSkpqc2lWd0hReU5EZUtIMmxsNl9NRWpHNnBUOXFMRzBnZFpGRXhWenduVXpkeTlfY0VILUhPUWs5X2hmYWI4WlpFeUF5clhCN2l3MjBFSEJROXk2QWFJcmFYR1k0LTBJQ2RBTQ?oc=5",
           "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiswFBVV95cUxNY25CXzVxMHRPX0JJamVGZDRsdUZqNmowMzd1bVcwdVFnUG9TSVV2cDRsMkhPQWN5TVRYUV9WRGZHWDl4ZXdzVGthSWMyUW5tSkpqc2lWd0hReU5EZUtIMmxsNl9NRWpHNnBUOXFMRzBnZFpGRXhWenduVXpkeTlfY0VILUhPUWs5X2hmYWI4WlpFeUF5clhCN2l3MjBFSEJROXk2QWFJcmFYR1k0LTBJQ2RBTQ%3Foc%3D5"
         },
         {
           "source": "Bloomberg",
-          "title_ko": "Watch Bessent Tells Yen Traders 'I Am the House Now'",
+          "title_ko": "Bessent가 엔화 거래자들에게 '지금은 내가 집이다'라고 말하는 모습을 시청하세요",
           "original_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOZ1B3cFZWOUUwMk13UVpxbldvcXd5WE5STnM0N0NDaF9iZThyRS1xeHFzR0VoQmpYZzhvVGd0ekd6LUM5Vk9qZENFMlNEQzItcHFZblQzMmkwbzVId2RGVVc4MEoxTE5mZHBDRW9oRzdrVko5cEtweDRHM0s5aDVxdHNUaHlvcktfN1gzelVWdTFrRE9PUTZqSFhma3REZHU5?oc=5",
           "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMioAFBVV95cUxOZ1B3cFZWOUUwMk13UVpxbldvcXd5WE5STnM0N0NDaF9iZThyRS1xeHFzR0VoQmpYZzhvVGd0ekd6LUM5Vk9qZENFMlNEQzItcHFZblQzMmkwbzVId2RGVVc4MEoxTE5mZHBDRW9oRzdrVko5cEtweDRHM0s5aDVxdHNUaHlvcktfN1gzelVWdTFrRE9PUTZqSFhma3REZHU5%3Foc%3D5"
         }
       ],
-      "crawled_at": "2026-12-08 20:03:48"
+      "crawled_at": "2026-12-09 20:01:48"
     },
     {
-      "source": "Wall Street Journal",
-      "title_ko": "Eurozone Economy Continues Resilient Streak Despite Headwinds From Iran War",
-      "title_en": "Eurozone Economy Continues Resilient Streak Despite Headwinds From Iran War",
-      "summary_ko": "Eurozone Economy Continues Resilient Streak Despite Headwinds From Iran War WSJ. 미국 실물 경제의 성장세와 재정 부담, 고용 및 소비 지표의 건전성을 평가하는 주요 거시 변수입니다. Wall Street Journal뿐만 아니라 Wall Street Journal 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
-      "original_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOSG5XNGFaX0Z2SHdiT2Z5MW0wLVZMR282NTFFSW1JVmFfSzMteE9pdXFOaFF1aktnczhJTHpIQ3ZEZ0J3WjZObVBrSGhETGw4WUFERF9xWm5tZ1g3clNPc1hlWDByTUw3UDBEa0pVUkotOS0ySWZlcWhMWUQ1QUd3X2NubXlIU1J1Y292YXFQOGpXZUlnNTkxdy04UWFzdGR6cFY1WC15YWxlUkNHRDZnYTV3?oc=5",
-      "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMisgFBVV95cUxOSG5XNGFaX0Z2SHdiT2Z5MW0wLVZMR282NTFFSW1JVmFfSzMteE9pdXFOaFF1aktnczhJTHpIQ3ZEZ0J3WjZObVBrSGhETGw4WUFERF9xWm5tZ1g3clNPc1hlWDByTUw3UDBEa0pVUkotOS0ySWZlcWhMWUQ1QUd3X2NubXlIU1J1Y292YXFQOGpXZUlnNTkxdy04UWFzdGR6cFY1WC15YWxlUkNHRDZnYTV3%3Foc%3D5",
+      "source": "시사저널e",
+      "title_ko": "글로벌 시상 석권 ‘붉은사막·아크 레이더스’···'TGA 최고상'은 언제?",
+      "title_en": "",
+      "summary_ko": "글로벌 시상 석권 ‘붉은사막·아크 레이더스’···'TGA 최고상'은 언제? 시사저널e. 미 재무부의 TGA 현금 잔고 방출과 40조 달러 국가부채 조달(QRA) 사이클에 따른 국채 기간 프리미엄 및 글로벌 달러 유동성 환경에 직접적인 영향을 미칠 수 있습니다. 시사저널e에 따르면 시장 참여자들의 기대치 변화와 향후 정책 발표 일정에 관심이 집중되고 있습니다.",
+      "original_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9VSU9xNERNSDJkWUxaZUJhTUpONUdReHhQU2Y5Skx3UjdqS05WM1RZUkx3WnFnbVRrTDcyNUthQmRxRHhwRHBySWI3MHVPNkQ3cFBrNTdXWTNfU29rN3UyX2d1OVJJRmh4V3E5SVk4ejB4Z9IBdkFVX3lxTFBjTXVYejZPUkY5aDRsLUsxalA5bXJ0Tk9mb044QTBGZk10MmJVQ3JrUjM3bzI1aU5XX0s0SlpHXzY3MTE1cHo1eUc1WW9aS0dLd1A4QWNDNW1zYW9UcmJMLV9CczBhWmkzYTEwc19KVzFWSXNFd0E?oc=5",
+      "translated_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9VSU9xNERNSDJkWUxaZUJhTUpONUdReHhQU2Y5Skx3UjdqS05WM1RZUkx3WnFnbVRrTDcyNUthQmRxRHhwRHBySWI3MHVPNkQ3cFBrNTdXWTNfU29rN3UyX2d1OVJJRmh4V3E5SVk4ejB4Z9IBdkFVX3lxTFBjTXVYejZPUkY5aDRsLUsxalA5bXJ0Tk9mb044QTBGZk10MmJVQ3JrUjM3bzI1aU5XX0s0SlpHXzY3MTE1cHo1eUc1WW9aS0dLd1A4QWNDNW1zYW9UcmJMLV9CczBhWmkzYTEwc19KVzFWSXNFd0E?oc=5",
       "category": "us_economy",
       "section_no": 3,
       "section_title": "미국 경제 관련 주요 뉴스 요약",
       "section_icon": "🇺🇸",
-      "importance_score": 50,
-      "badge_label": "⭐ 주요 파도",
-      "badge_class": "tier-wave",
-      "pub_date": "Mon, 07 Dec 2026 11:38:00 GMT",
-      "related_articles": [
-        {
-          "source": "Wall Street Journal",
-          "title_ko": "U.S. Economy Accelerated This Summer Despite High Gas Prices",
-          "original_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBqZFZmSEdkY01hT3RMQm9xUDZLbWRvanI3M3EwVUFVVzRiZVB6ZGVEdExtWmhzQ2lFd2xER2RtSUU5NE14dWNyVVBxdnNNdnRnM3Rtd1hCTGFERFVnV3VZY3d3Tlo0dzIwSUE?oc=5",
-          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiakFVX3lxTFBqZFZmSEdkY01hT3RMQm9xUDZLbWRvanI3M3EwVUFVVzRiZVB6ZGVEdExtWmhzQ2lFd2xER2RtSUU5NE14dWNyVVBxdnNNdnRnM3Rtd1hCTGFERFVnV3VZY3d3Tlo0dzIwSUE%3Foc%3D5"
-        }
-      ],
-      "crawled_at": "2026-12-08 20:03:59"
+      "importance_score": 35,
+      "badge_label": "📌 체크",
+      "badge_class": "tier-check",
+      "pub_date": "Wed, 09 Dec 2026 05:55:25 GMT",
+      "related_articles": [],
+      "crawled_at": "2026-12-09 20:01:48"
     },
     {
       "source": "Bloomberg",
-      "title_ko": "Korean Stocks, Won Surge After Iran Ceasefire Brings Relief",
+      "title_ko": "이란 휴전으로 안도감을 느낀 한국 증시 급등",
       "title_en": "Korean Stocks, Won Surge After Iran Ceasefire Brings Relief",
-      "summary_ko": "Korean Stocks, Won Surge After Iran Ceasefire Brings Relief Bloomberg. 국내 금융시장에 대한 외국인 자본 유출입 및 환율 안정성에 영향을 주는 주요 요인입니다. Bloomberg뿐만 아니라 Bloomberg 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
+      "summary_ko": "이란 휴전으로 안도감을 느낀 한국 증시 급등 관련 핵심 동향이 발표되었습니다. 중동 및 동유럽 지정학적 긴장 고조에 따른 국제 유가·원자재 공급망 충격과 인플레이션 재점화 가능성에 유의할 필요가 있습니다. Bloomberg뿐만 아니라 Bloomberg 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
       "original_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOY3RHazFvc09TOVE1OVZMM0RoQVY1LWIxRkFwOFVpNHlFUXV3clZNU2MtV25vWS1NRURGYnROaGxETFhlQkNaYjVhR0VUeHZOLVJJS2NabF9yZnVKWDJLMjZDSWJVd1gzTmY0V2R1U1Zrak51dHpwd3doTVYtMlY4cjd4YnlPeExPME1yMW1TZUp0em81dWM1SFF4U3RjM2F2YXpKbTI4WkJqeXlrdEE?oc=5",
       "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMirgFBVV95cUxOY3RHazFvc09TOVE1OVZMM0RoQVY1LWIxRkFwOFVpNHlFUXV3clZNU2MtV25vWS1NRURGYnROaGxETFhlQkNaYjVhR0VUeHZOLVJJS2NabF9yZnVKWDJLMjZDSWJVd1gzTmY0V2R1U1Zrak51dHpwd3doTVYtMlY4cjd4YnlPeExPME1yMW1TZUp0em81dWM1SFF4U3RjM2F2YXpKbTI4WkJqeXlrdEE%3Foc%3D5",
       "category": "foreign_flows_korea",
@@ -923,116 +922,18 @@
       "related_articles": [
         {
           "source": "Bloomberg",
-          "title_ko": "Korean Stocks Drop as 외국인 투자자 Dump Hot Chip Shares",
+          "title_ko": "한국 주식 하락, 작성자 작성자 Dump Hot Chip Shares",
           "original_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOS2pnVzJJVVhkZ2FRUTBDajFLUHdhUFM0aXM2eU5IQTIyaFdVRUJ6UndKc083cy1zcnJUVEo5dzBtQTFsb2s4R09HQVNMYUZuQS1pZkdzSDZOMmpJeFRreHpoMEhkaFE0NWJpYTFnVXJKR1lCTnpwMnVUS1RDb2I2cVU2dHNkZTQxdnNtSWdfUTFubUlabEZKZEpVOWZCVVExS2ZrdU1sZUNGYmQ0aGNKdA?oc=5",
           "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMisAFBVV95cUxOS2pnVzJJVVhkZ2FRUTBDajFLUHdhUFM0aXM2eU5IQTIyaFdVRUJ6UndKc083cy1zcnJUVEo5dzBtQTFsb2s4R09HQVNMYUZuQS1pZkdzSDZOMmpJeFRreHpoMEhkaFE0NWJpYTFnVXJKR1lCTnpwMnVUS1RDb2I2cVU2dHNkZTQxdnNtSWdfUTFubUlabEZKZEpVOWZCVVExS2ZrdU1sZUNGYmQ0aGNKdA%3Foc%3D5"
         }
       ],
-      "crawled_at": "2026-12-08 20:04:09"
-    },
-    {
-      "source": "Reuters",
-      "title_ko": "Jobs report may resurface 연준(Fed) debate over health of US labor market but won't stop 금리 인상",
-      "title_en": "Jobs report may resurface Fed debate over health of US labor market but won't stop rate hike",
-      "summary_ko": "Jobs report may resurface 연준(Fed) debate over health of US labor market but won't stop 금리 인상 Reuters. 연준(Fed)의 기준금리 경로 및 인플레이션 둔화 속도와 직결되는 사안으로, 향후 글로벌 채권 금리 안정과 주식 밸류에이션 부담 완화 여부에 핵심 변수로 작용합니다. Reuters에 따르면 시장 참여자들의 기대치 변화와 향후 정책 발표 일정에 관심이 집중되고 있습니다.",
-      "original_url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOc21jcWhvVTFPWW1Gc0NZbzd0UGQ2c0RLNndJc2VIZ0F5UDI0THIweVVkLXhnTzZaWHktRUEtcjlCdFRpZ0I1ZGV4YU9TWmZOM3BfX185S1R0S1VkVnhRUTBvVFpWeDdzb3FJWUlQVFNnd0liYVBGQ05SaUF4d3RkTDVkSm15cHY2MXZydVdwSlNzT3VIWkwza3NkM1NqWG1PSXpDZEJwT1NiT0RiaEJWR005MDJPQUJsWWIwVmpQa2VSUQ?oc=5",
-      "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiwgFBVV95cUxOc21jcWhvVTFPWW1Gc0NZbzd0UGQ2c0RLNndJc2VIZ0F5UDI0THIweVVkLXhnTzZaWHktRUEtcjlCdFRpZ0I1ZGV4YU9TWmZOM3BfX185S1R0S1VkVnhRUTBvVFpWeDdzb3FJWUlQVFNnd0liYVBGQ05SaUF4d3RkTDVkSm15cHY2MXZydVdwSlNzT3VIWkwza3NkM1NqWG1PSXpDZEJwT1NiT0RiaEJWR005MDJPQUJsWWIwVmpQa2VSUQ%3Foc%3D5",
-      "category": "foreign_flows_korea",
-      "section_no": 4,
-      "section_title": "한국 외국인 투자자 수급 및 국내 증시 영향",
-      "section_icon": "🇰🇷",
-      "importance_score": 45,
-      "badge_label": "⭐ 주요 파도",
-      "badge_class": "tier-wave",
-      "pub_date": "Mon, 07 Dec 2026 12:26:29 GMT",
-      "related_articles": [],
-      "crawled_at": "2026-12-08 20:04:16"
-    },
-    {
-      "source": "매일경제",
-      "title_ko": "원/달러 환율 5.8원 오른 1,320.2원…미국 FOMC 경계감",
-      "title_en": "",
-      "summary_ko": "원/달러 환율 5.8원 오른 1,320.2원…미국 FOMC 경계감 매일경제 마켓. 연준(Fed)의 기준금리 경로 및 인플레이션 둔화 속도와 직결되는 사안으로, 향후 글로벌 채권 금리 안정과 주식 밸류에이션 부담 완화 여부에 핵심 변수로 작용합니다. 매일경제뿐만 아니라 뉴데일리 경제, 서울파이낸스 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
-      "original_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBvdFQzRmhjUHZXUVZyRzNWUTMxOHE5UTFBT2F5QnVXdkh1ZExNX2RKTHBBMXRiQU5NdmxrYzR1LVN1NEY3SmJGVThrUzE3Vm1IOWc?oc=5",
-      "translated_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBvdFQzRmhjUHZXUVZyRzNWUTMxOHE5UTFBT2F5QnVXdkh1ZExNX2RKTHBBMXRiQU5NdmxrYzR1LVN1NEY3SmJGVThrUzE3Vm1IOWc?oc=5",
-      "category": "foreign_flows_korea",
-      "section_no": 4,
-      "section_title": "한국 외국인 투자자 수급 및 국내 증시 영향",
-      "section_icon": "🇰🇷",
-      "importance_score": 45,
-      "badge_label": "⭐ 주요 파도",
-      "badge_class": "tier-wave",
-      "pub_date": "Tue, 08 Dec 2026 07:25:28 GMT",
-      "related_articles": [
-        {
-          "source": "뉴스21 통신",
-          "title_ko": "원·달러 환율, 美 FOMC 경계감에 5.8원 오른 1,320.2원 주간 거래 마감",
-          "original_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9CVXNxTmdqUV80aUMwRm1mOGdHdWpTWFB2d1RfN0hfS2JiVFpSdEdEN2hKNnRzVU9EV0JJSXdKUWhucUh3blR3cGI0NHF0djZJdkkwbkFR?oc=5",
-          "translated_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9CVXNxTmdqUV80aUMwRm1mOGdHdWpTWFB2d1RfN0hfS2JiVFpSdEdEN2hKNnRzVU9EV0JJSXdKUWhucUh3blR3cGI0NHF0djZJdkkwbkFR?oc=5"
-        },
-        {
-          "source": "서울파이낸스",
-          "title_ko": "[외환+] FOMC 경계감 부상에 강달러···환율, 1320원대 마감",
-          "original_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE16eUZFMDZveHl3ME5wRFh4YVlpc3BuZU1FSDZERk16RTBReEdQMDZOMVBBZWpOOWo3T181MC1MMEcxekNTbEtqb1ZiSEVmdlFNUS1FRFREY3hPRlZ6YmZYVFRZbGV2dVNsU0E?oc=5",
-          "translated_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE16eUZFMDZveHl3ME5wRFh4YVlpc3BuZU1FSDZERk16RTBReEdQMDZOMVBBZWpOOWo3T181MC1MMEcxekNTbEtqb1ZiSEVmdlFNUS1FRFREY3hPRlZ6YmZYVFRZbGV2dVNsU0E?oc=5"
-        },
-        {
-          "source": "뉴스1",
-          "title_ko": "외인 코스피 1조 순매도에…달러·원 환율 1320.2원 마감(종합)",
-          "original_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9lVFVya0xnVzEtUXJYTXczQjFac2ZqZWZHeDZVMmxCR2FlODgxMWVOUFhqTjM2RmNGX3ZwWkRSai1PRzYtUV9aYzZoZTRkY01hNGV3cFRzT1REbzQ?oc=5",
-          "translated_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9lVFVya0xnVzEtUXJYTXczQjFac2ZqZWZHeDZVMmxCR2FlODgxMWVOUFhqTjM2RmNGX3ZwWkRSai1PRzYtUV9aYzZoZTRkY01hNGV3cFRzT1REbzQ?oc=5"
-        },
-        {
-          "source": "뉴데일리 경제",
-          "title_ko": "강달러에도 원·달러 환율 하락 … 수출 네고·외국인 매수 맞물려",
-          "original_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE40VmF6ZlptSEtfNEN6SWctTVUtMWRCX2dXZDJGZm00alNvNEt6Y1lDVHFqb0U4bmhvajBSSjEzLTFIX1FDcmNRMHFzN1RDQkwwSE9BVWRGR244R1JwdkZNTzV5TnJaU2ttSENGVTJkMjUtclRWQlFWWXlnNNIBgAFBVV95cUxOTjdyWVVhVFNTSmpQNV9sY25FUWQ1ZVBVSExtUzQzXzU5bmYwMWpEV0xyZEQ4dzFHd3g3eTd1SmsxNE9MSkRfTEliZ1l3RzdJdEhMdXY0MkhIeGZqVG5nUlV0M0hyOHIxVHB5Z2RQa3JBcVhDLXJlR3J1Vk9iWmtrZw?oc=5",
-          "translated_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE40VmF6ZlptSEtfNEN6SWctTVUtMWRCX2dXZDJGZm00alNvNEt6Y1lDVHFqb0U4bmhvajBSSjEzLTFIX1FDcmNRMHFzN1RDQkwwSE9BVWRGR244R1JwdkZNTzV5TnJaU2ttSENGVTJkMjUtclRWQlFWWXlnNNIBgAFBVV95cUxOTjdyWVVhVFNTSmpQNV9sY25FUWQ1ZVBVSExtUzQzXzU5bmYwMWpEV0xyZEQ4dzFHd3g3eTd1SmsxNE9MSkRfTEliZ1l3RzdJdEhMdXY0MkhIeGZqVG5nUlV0M0hyOHIxVHB5Z2RQa3JBcVhDLXJlR3J1Vk9iWmtrZw?oc=5"
-        }
-      ],
-      "crawled_at": "2026-12-08 20:04:16"
-    },
-    {
-      "source": "연합인포맥스",
-      "title_ko": "[외환-마감] FOMC 경계·外人 달러선물 대규모 매수에 1,320원대…5.80원↑",
-      "title_en": "",
-      "summary_ko": "[외환-마감] FOMC 경계·外人 달러선물 대규모 매수에 1,320원대…5.80원↑ 연합인포맥스. 연준(Fed)의 기준금리 경로 및 인플레이션 둔화 속도와 직결되는 사안으로, 향후 글로벌 채권 금리 안정과 주식 밸류에이션 부담 완화 여부에 핵심 변수로 작용합니다. 연합인포맥스뿐만 아니라 연합인포맥스, KB Think 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
-      "original_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE42WXB5aXZOV3ZOcTUxSXRkV1pGSGFIZTZsOWp5YXNic1JGenhyb2hOaURTOUIwTlZWdjYwMFN0NWwzQ1A0ZHh3dHdSOGlkZzlMY0ZtREw0UXhVc09Dek5NSHVsd1dka05lNUl0LXg5QXQ?oc=5",
-      "translated_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE42WXB5aXZOV3ZOcTUxSXRkV1pGSGFIZTZsOWp5YXNic1JGenhyb2hOaURTOUIwTlZWdjYwMFN0NWwzQ1A0ZHh3dHdSOGlkZzlMY0ZtREw0UXhVc09Dek5NSHVsd1dka05lNUl0LXg5QXQ?oc=5",
-      "category": "foreign_flows_korea",
-      "section_no": 4,
-      "section_title": "한국 외국인 투자자 수급 및 국내 증시 영향",
-      "section_icon": "🇰🇷",
-      "importance_score": 45,
-      "badge_label": "⭐ 주요 파도",
-      "badge_class": "tier-wave",
-      "pub_date": "Tue, 08 Dec 2026 09:13:17 GMT",
-      "related_articles": [
-        {
-          "source": "연합인포맥스",
-          "title_ko": "\"네고에 맞서는 외국인 주식 매도…연말 달러-원 하단은 1,300원\"",
-          "original_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9tLWxuUVJtcGpNUXB0WTNJRFp5M2NsakJHMEUxTEhVYVVreTZ0MzA3bi13aENXUEd5V1pWd3QtR090YVN0OGk0Y2t0YlJyY25INk9QQUFqdjJTNDhIOENUZFFQMmQ5V1I2TGk0c3BMRlXSAXRBVV95cUxPekI4YzE4U0RCSWRJRDlya2FHVTB5ZUgySk9ONHo5SDlpVy1KQnhXVWtyYkprRUx4djJlRE1NbHd1LUFUQm5JSVFuU0ljSTVJRTdPTzNxbVRoVF9Pd2txTzA0RUJaVXZGUzhXY3hzUVp1SWRBLQ?oc=5",
-          "translated_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9tLWxuUVJtcGpNUXB0WTNJRFp5M2NsakJHMEUxTEhVYVVreTZ0MzA3bi13aENXUEd5V1pWd3QtR090YVN0OGk0Y2t0YlJyY25INk9QQUFqdjJTNDhIOENUZFFQMmQ5V1I2TGk0c3BMRlXSAXRBVV95cUxPekI4YzE4U0RCSWRJRDlya2FHVTB5ZUgySk9ONHo5SDlpVy1KQnhXVWtyYkprRUx4djJlRE1NbHd1LUFUQm5JSVFuU0ljSTVJRTdPTzNxbVRoVF9Pd2txTzA0RUJaVXZGUzhXY3hzUVp1SWRBLQ?oc=5"
-        },
-        {
-          "source": "KB Think",
-          "title_ko": "매파 FOMC 경계 속, 달러/원 단기 반등 예상",
-          "original_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1tUnVQcURuMmpEbUZyZFVvYm9rbGJpRkdnRHFSb01Kc3ExUzVibU1JQlVOMlVNT1c1Qlpyck5KeUNXRmxhRktSZEE1ZDVsVEtqWGFCWkJUYnYxaERORXhBOE9n?oc=5",
-          "translated_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1tUnVQcURuMmpEbUZyZFVvYm9rbGJpRkdnRHFSb01Kc3ExUzVibU1JQlVOMlVNT1c1Qlpyck5KeUNXRmxhRktSZEE1ZDVsVEtqWGFCWkJUYnYxaERORXhBOE9n?oc=5"
-        },
-        {
-          "source": "청년일보",
-          "title_ko": "코스피, FOMC 앞두고 5,223.94 '약보합'…원·달러 환율은 8.3원↓",
-          "original_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE45cjJ3ajg1Y1E2eEM5T0hEei1RclNBTmNwMDNwN180NEc4WkROMTFzNVhzTG1Za3QwMU11dEVqOHlCZERWWkp0VGdvOWJuYVZZY1dwdDdhNzlZa0p3QTlEZ2UzeEJ4X0E?oc=5",
-          "translated_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE45cjJ3ajg1Y1E2eEM5T0hEei1RclNBTmNwMDNwN180NEc4WkROMTFzNVhzTG1Za3QwMU11dEVqOHlCZERWWkp0VGdvOWJuYVZZY1dwdDdhNzlZa0p3QTlEZ2UzeEJ4X0E?oc=5"
-        }
-      ],
-      "crawled_at": "2026-12-08 20:04:16"
+      "crawled_at": "2026-12-09 20:01:51"
     },
     {
       "source": "Bloomberg",
-      "title_ko": "Scarred by ‘97 Crash, Korea Nervously Opens 24",
+      "title_ko": "97년 참사로 상처 입은 한국, 초조하게 24회 개막",
       "title_en": "Scarred by ‘97 Crash, Korea Nervously Opens 24-Hour Won Trading",
-      "summary_ko": "Scarred by ‘97 Crash, Korea Nervously Opens 24 관련 핵심 동향이 발표되었습니다. 국내 금융시장에 대한 외국인 자본 유출입 및 환율 안정성에 영향을 주는 주요 요인입니다. Bloomberg뿐만 아니라 Bloomberg 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
+      "summary_ko": "97년 참사로 상처 입은 한국, 초조하게 24회 개막 관련 핵심 동향이 발표되었습니다. 국내 금융시장에 대한 외국인 자본 유출입 및 환율 안정성에 영향을 주는 주요 요인입니다. Bloomberg뿐만 아니라 Bloomberg 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
       "original_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPY1RpQVROZFFqTGdqZ0UySERVM3pQUENOanJQRWtvcUxsNUpORVFjTHB1bjhjNVR4MXhJV3E3R1RQazV5NnZ2SXZXdWpQTXVMd1Q3djdfRHhfRWxjMDhJUGZvY3RNR2dzeFJkcVJ4ZEFWVk5zWVpIR3NoUzl4aW9UOU1DTTN2eXoySmVtMGVXRlJrUURnS2h4Y1hpZU1nbGZpbGF6RGZJSXBTVm9V?oc=5",
       "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMirAFBVV95cUxPY1RpQVROZFFqTGdqZ0UySERVM3pQUENOanJQRWtvcUxsNUpORVFjTHB1bjhjNVR4MXhJV3E3R1RQazV5NnZ2SXZXdWpQTXVMd1Q3djdfRHhfRWxjMDhJUGZvY3RNR2dzeFJkcVJ4ZEFWVk5zWVpIR3NoUzl4aW9UOU1DTTN2eXoySmVtMGVXRlJrUURnS2h4Y1hpZU1nbGZpbGF6RGZJSXBTVm9V%3Foc%3D5",
       "category": "foreign_flows_korea",
@@ -1046,110 +947,185 @@
       "related_articles": [
         {
           "source": "Bloomberg",
-          "title_ko": "South Korean Banks Expand Trading Floors for 24",
+          "title_ko": "한국 은행들, 24일까지 거래장 확대",
           "original_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQOWpILWluNWZQd1lMODlsbS1EY1BjMTViZ1N4MGQyTjlEMHMtUWVBRjdlNDRwY1hiTjRhcjM1ZkhwdEhsYnJRU1lib21ORFBBYmpRNm1DUmJWa3N4eTJpWWFjal8wU0tRTWJDS09hMHVLRl9vVmZWMmtoU0NQeE5KbjhUQ01uRE4yZUYtQjhNbE5ST0NrVnV4bGhFSEdQRTR2eEFwMDdPVldxa1lNdDdHeF9rODk?oc=5",
           "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMitAFBVV95cUxQOWpILWluNWZQd1lMODlsbS1EY1BjMTViZ1N4MGQyTjlEMHMtUWVBRjdlNDRwY1hiTjRhcjM1ZkhwdEhsYnJRU1lib21ORFBBYmpRNm1DUmJWa3N4eTJpWWFjal8wU0tRTWJDS09hMHVLRl9vVmZWMmtoU0NQeE5KbjhUQ01uRE4yZUYtQjhNbE5ST0NrVnV4bGhFSEdQRTR2eEFwMDdPVldxa1lNdDdHeF9rODk%3Foc%3D5"
         },
         {
           "source": "Bloomberg",
-          "title_ko": "KRW/USD: Korea Readies On",
+          "title_ko": "KRW/USD: 한국 준비중",
           "original_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNQlNreXZGaGRndzJEbXV0ZXdMVFJ3RTNzbHpsZ3loSVJQQ3B2NjZrYkNfUDNrbE83Y241T1V3WEVfR25PaFZuWDBDdVlWSnhQZjlNalVqX0JobGxFdTk4YUtMWFRya3hKZ1dsRUZ4bE9QUnczUklVV2dFT01pSnU4cTZJclpLWGQteEhlOW1DWXBja3diVWlMN1NUazZiWkpWQnFRSmVUZEJyNVhkcGN4bnhkbzVNVEFXbVhpbg?oc=5",
           "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMivAFBVV95cUxNQlNreXZGaGRndzJEbXV0ZXdMVFJ3RTNzbHpsZ3loSVJQQ3B2NjZrYkNfUDNrbE83Y241T1V3WEVfR25PaFZuWDBDdVlWSnhQZjlNalVqX0JobGxFdTk4YUtMWFRya3hKZ1dsRUZ4bE9QUnczUklVV2dFT01pSnU4cTZJclpLWGQteEhlOW1DWXBja3diVWlMN1NUazZiWkpWQnFRSmVUZEJyNVhkcGN4bnhkbzVNVEFXbVhpbg%3Foc%3D5"
         },
         {
           "source": "Bloomberg",
-          "title_ko": "South Korea Plans 24",
+          "title_ko": "한국 계획 24",
           "original_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPMWVpZE85RGUzVkdGWnJvTjkwbkQxV0VoNUV6Q2lvNFA0emh2WGxJYnJRS0MwOVcyZ2pZUTcxb2Z1MTJkUTR0N1lkQkhEZG5YYmZPUkZzNGNJdTRMWDA3MU9jajR4ZVU5MFhmTllOaFBlRDh2Q3Q0VTcxNk0wcVROa1NrTlNVbUVtbHNKckNkdUpZS0pIa0x5RmFJLVVsTFJrNmhmUDZ3UzhEemRSNml6RWhSSUM?oc=5",
           "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMitAFBVV95cUxPMWVpZE85RGUzVkdGWnJvTjkwbkQxV0VoNUV6Q2lvNFA0emh2WGxJYnJRS0MwOVcyZ2pZUTcxb2Z1MTJkUTR0N1lkQkhEZG5YYmZPUkZzNGNJdTRMWDA3MU9jajR4ZVU5MFhmTllOaFBlRDh2Q3Q0VTcxNk0wcVROa1NrTlNVbUVtbHNKckNkdUpZS0pIa0x5RmFJLVVsTFJrNmhmUDZ3UzhEemRSNml6RWhSSUM%3Foc%3D5"
         },
         {
           "source": "Bloomberg",
-          "title_ko": "Why South Korea’s Making It Easier to Trade the Won Currency",
+          "title_ko": "한국이 원화 거래를 더 쉽게 만드는 이유",
           "original_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPQVRXSXVMVXpWa1hDWHNHQmh0dU5EZkZqRlR4S2FETDhqQVRwcHJvQjd3U01POUZoQ1JqLU5QWFJWTGJndjBxUERNX2tkQlI2djlJakRUVVF2X2cwcnhTQnBCTWgyQzdaWW8tWXdDaDhhVFhXbE1OeC1fV1Z6M2VhTjVlTnhGZmliVEhkYkZnbER1RG5LNk9xREE4Z0VwX1gtcUxtMkxKUWZ1ajRRUzBJTGIyRmxVTDJmMndBaW5Oek5TMWFTMlE?oc=5",
           "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMixgFBVV95cUxPQVRXSXVMVXpWa1hDWHNHQmh0dU5EZkZqRlR4S2FETDhqQVRwcHJvQjd3U01POUZoQ1JqLU5QWFJWTGJndjBxUERNX2tkQlI2djlJakRUVVF2X2cwcnhTQnBCTWgyQzdaWW8tWXdDaDhhVFhXbE1OeC1fV1Z6M2VhTjVlTnhGZmliVEhkYkZnbER1RG5LNk9xREE4Z0VwX1gtcUxtMkxKUWZ1ajRRUzBJTGIyRmxVTDJmMndBaW5Oek5TMWFTMlE%3Foc%3D5"
         }
       ],
-      "crawled_at": "2026-12-08 20:04:38"
+      "crawled_at": "2026-12-09 20:01:56"
     },
     {
-      "source": "기호일보",
-      "title_ko": "[김성웅 돋보기] 기준금리 인상에 대한 적절한 대처 필요",
+      "source": "매일경제",
+      "title_ko": "원/달러 환율 5.8원 오른 1,320.2원…미국 FOMC 경계감",
       "title_en": "",
-      "summary_ko": "[김성웅 돋보기] 기준금리 인상에 대한 적절한 대처 필요 기호일보. 연준(Fed)의 기준금리 경로 및 인플레이션 둔화 속도와 직결되는 사안으로, 향후 글로벌 채권 금리 안정과 주식 밸류에이션 부담 완화 여부에 핵심 변수로 작용합니다. 기호일보에 따르면 시장 참여자들의 기대치 변화와 향후 정책 발표 일정에 관심이 집중되고 있습니다.",
-      "original_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE0yb0RURkI5UE5sdG9kS1I1cmpVZ2E2a1J6Tm14MkpuOFY2VER1WWZqVEV3Y09MMWV5SnRoLXdrYUNPOTJvd0VPXzFXRFVseVRUOFI0dm43TjFVQXVxX3ByQmpVV2t2dTFiYlBIQWZCdw?oc=5",
-      "translated_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE0yb0RURkI5UE5sdG9kS1I1cmpVZ2E2a1J6Tm14MkpuOFY2VER1WWZqVEV3Y09MMWV5SnRoLXdrYUNPOTJvd0VPXzFXRFVseVRUOFI0dm43TjFVQXVxX3ByQmpVV2t2dTFiYlBIQWZCdw?oc=5",
-      "category": "korea_economy",
-      "section_no": 5,
-      "section_title": "국내 경제 관련 주요 뉴스 요약",
-      "section_icon": "📈",
-      "importance_score": 30,
-      "badge_label": "📌 체크",
-      "badge_class": "tier-check",
-      "pub_date": "Tue, 08 Dec 2026 06:28:23 GMT",
-      "related_articles": [],
-      "crawled_at": "2026-12-08 20:04:38"
-    },
-    {
-      "source": "뉴스1",
-      "title_ko": "트럼프 \"연준 기준금리 인상 시 불쾌할 것\"…FOMC 앞두고 또 압박",
-      "title_en": "",
-      "summary_ko": "트럼프 \"연준 기준금리 인상 시 불쾌할 것\"…FOMC 앞두고 또 압박 뉴스1. 연준(Fed)의 기준금리 경로 및 인플레이션 둔화 속도와 직결되는 사안으로, 향후 글로벌 채권 금리 안정과 주식 밸류에이션 부담 완화 여부에 핵심 변수로 작용합니다. 뉴스1에 따르면 시장 참여자들의 기대치 변화와 향후 정책 발표 일정에 관심이 집중되고 있습니다.",
-      "original_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1mS0t2SXVqM0c5TDlseVkwRDNuZnlsV0lZaFBBTXpEOGVXT18zdnNtV3lyYm80Vm5DUjdTTmZleEJITmNVUm1fTWdsVGNDcjVkU09DNUlJQy0?oc=5",
-      "translated_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1mS0t2SXVqM0c5TDlseVkwRDNuZnlsV0lZaFBBTXpEOGVXT18zdnNtV3lyYm80Vm5DUjdTTmZleEJITmNVUm1fTWdsVGNDcjVkU09DNUlJQy0?oc=5",
-      "category": "korea_economy",
-      "section_no": 5,
-      "section_title": "국내 경제 관련 주요 뉴스 요약",
-      "section_icon": "📈",
-      "importance_score": 30,
-      "badge_label": "📌 체크",
-      "badge_class": "tier-check",
-      "pub_date": "Tue, 08 Dec 2026 01:19:05 GMT",
-      "related_articles": [],
-      "crawled_at": "2026-12-08 20:04:38"
-    },
-    {
-      "source": "폴리뉴스 Polinews",
-      "title_ko": "김진일 금통위원 \"금리 결정 회의 축소 필요성 낮아…점도표 유지에 긍정적\"",
-      "title_en": "",
-      "summary_ko": "김진일 금통위원 \"금리 결정 회의 축소 필요성 낮아…점도표 유지에 긍정적\" 폴리뉴스 Polinews. 연준(Fed)의 기준금리 경로 및 인플레이션 둔화 속도와 직결되는 사안으로, 향후 글로벌 채권 금리 안정과 주식 밸류에이션 부담 완화 여부에 핵심 변수로 작용합니다. 폴리뉴스 Polinews에 따르면 시장 참여자들의 기대치 변화와 향후 정책 발표 일정에 관심이 집중되고 있습니다.",
-      "original_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBKdVVzQURrVkxDMWhJQk5FZU9URTJwcTNhZ0xjZFo0RGR3RDZYelNTMmlWb1lySXAxWmZWWWFzU0VvenMtOE9WTllsbGNwNmFUTmFQQXRTNDBuRmtnb19HVHNWRkxiZDJvNTh6ejRn?oc=5",
-      "translated_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBKdVVzQURrVkxDMWhJQk5FZU9URTJwcTNhZ0xjZFo0RGR3RDZYelNTMmlWb1lySXAxWmZWWWFzU0VvenMtOE9WTllsbGNwNmFUTmFQQXRTNDBuRmtnb19HVHNWRkxiZDJvNTh6ejRn?oc=5",
-      "category": "korea_economy",
-      "section_no": 5,
-      "section_title": "국내 경제 관련 주요 뉴스 요약",
-      "section_icon": "📈",
-      "importance_score": 30,
-      "badge_label": "📌 체크",
-      "badge_class": "tier-check",
-      "pub_date": "Tue, 08 Dec 2026 04:25:56 GMT",
-      "related_articles": [],
-      "crawled_at": "2026-12-08 20:04:38"
-    },
-    {
-      "source": "한국경제",
-      "title_ko": "전·월세 치솟는데 소비자물가 2%?…이런 불만 사그라든다",
-      "title_en": "",
-      "summary_ko": "전·월세 치솟는데 소비자물가 2%?…이런 불만 사그라든다 한국경제. 연준(Fed)의 기준금리 경로 및 인플레이션 둔화 속도와 직결되는 사안으로, 향후 글로벌 채권 금리 안정과 주식 밸류에이션 부담 완화 여부에 핵심 변수로 작용합니다. 한국경제에 따르면 시장 참여자들의 기대치 변화와 향후 정책 발표 일정에 관심이 집중되고 있습니다.",
-      "original_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5aVUJjQXZPTGNwc2RESWtVQlVVdGsxc0RrbXlseHVnMWhCbElsTUYxZWp0ZGtkVWVhai1ic2Q1eDc5WmN6cDc5ZHlyZmdvR3F4VXAyUkNhVjBkUQ?oc=5",
-      "translated_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5aVUJjQXZPTGNwc2RESWtVQlVVdGsxc0RrbXlseHVnMWhCbElsTUYxZWp0ZGtkVWVhai1ic2Q1eDc5WmN6cDc5ZHlyZmdvR3F4VXAyUkNhVjBkUQ?oc=5",
-      "category": "korea_economy",
-      "section_no": 5,
-      "section_title": "국내 경제 관련 주요 뉴스 요약",
-      "section_icon": "📈",
-      "importance_score": 25,
-      "badge_label": "📌 체크",
-      "badge_class": "tier-check",
-      "pub_date": "Tue, 08 Dec 2026 08:02:18 GMT",
-      "related_articles": [],
-      "crawled_at": "2026-12-08 20:04:38"
+      "summary_ko": "원/달러 환율 5.8원 오른 1,320.2원…미국 FOMC 경계감 매일경제 마켓. 연준(Fed)의 기준금리 경로 및 인플레이션 둔화 속도와 직결되는 사안으로, 향후 글로벌 채권 금리 안정과 주식 밸류에이션 부담 완화 여부에 핵심 변수로 작용합니다. 매일경제뿐만 아니라 뉴스1, 연합뉴스 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
+      "original_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBvdFQzRmhjUHZXUVZyRzNWUTMxOHE5UTFBT2F5QnVXdkh1ZExNX2RKTHBBMXRiQU5NdmxrYzR1LVN1NEY3SmJGVThrUzE3Vm1IOWc?oc=5",
+      "translated_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBvdFQzRmhjUHZXUVZyRzNWUTMxOHE5UTFBT2F5QnVXdkh1ZExNX2RKTHBBMXRiQU5NdmxrYzR1LVN1NEY3SmJGVThrUzE3Vm1IOWc?oc=5",
+      "category": "foreign_flows_korea",
+      "section_no": 4,
+      "section_title": "한국 외국인 투자자 수급 및 국내 증시 영향",
+      "section_icon": "🇰🇷",
+      "importance_score": 45,
+      "badge_label": "⭐ 주요 파도",
+      "badge_class": "tier-wave",
+      "pub_date": "Tue, 08 Dec 2026 07:25:28 GMT",
+      "related_articles": [
+        {
+          "source": "연합뉴스",
+          "title_ko": "원/달러 환율 1,319.9원…미국 금리 결정 앞두고 소폭 하락",
+          "original_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBEbXNidVMwWUZXVHJPVWt0dTFnYXhjd0ZLRk9aeEs5YTdKR1hWRU14cFNVNDA3d2ZHWXc1c2hPMGlib3VObldNOXFyVHFqY1A2aUlveENFajhxY1nSAWBBVV95cUxQazByNW1YaktGd04xNXJpNi1MaVFTekRRcVZ2Smt2SndMR2JLc09GWWtqRWx5Z3FiSnNpWmVSXzVoY2lMYzZuaU9rRzM0RmZiTGVoSHpqQVVZbTFDNVdaSms?oc=5",
+          "translated_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBEbXNidVMwWUZXVHJPVWt0dTFnYXhjd0ZLRk9aeEs5YTdKR1hWRU14cFNVNDA3d2ZHWXc1c2hPMGlib3VObldNOXFyVHFqY1A2aUlveENFajhxY1nSAWBBVV95cUxQazByNW1YaktGd04xNXJpNi1MaVFTekRRcVZ2Smt2SndMR2JLc09GWWtqRWx5Z3FiSnNpWmVSXzVoY2lMYzZuaU9rRzM0RmZiTGVoSHpqQVVZbTFDNVdaSms?oc=5"
+        },
+        {
+          "source": "뉴스1",
+          "title_ko": "달러·원 환율, FOMC 경계감 속 0.3원 내린 1319.9원(종합)",
+          "original_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5XeXYxdkl3Rng0VE1samdFVndFd1RqNzZkajNUN0ZXbnA2alJURFZfTXJwa2ZiZVhUQWx3Sy1kaVpXdldnNWFLbVVjeEF4Z3dDSnBLdGltSVNlUkU?oc=5",
+          "translated_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5XeXYxdkl3Rng0VE1samdFVndFd1RqNzZkajNUN0ZXbnA2alJURFZfTXJwa2ZiZVhUQWx3Sy1kaVpXdldnNWFLbVVjeEF4Z3dDSnBLdGltSVNlUkU?oc=5"
+        },
+        {
+          "source": "OBC 뉴스",
+          "title_ko": "외환｜달러-원 환율, 연준 FOMC 앞두고 뉴욕장서 1,320원 초반 거래",
+          "original_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5Uem1LRjAxMzZGSG1lNlA4T2xqRklZZnNobldEOU90ZmdoOC1WTl9JVkNLMzg0X1QwWmJwczJsdDJoaUs3Wk9vczltdHBmRmJoU0xsdlRFaHJpeTBSZTdxSWVhU1BSNTMzU3c?oc=5",
+          "translated_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5Uem1LRjAxMzZGSG1lNlA4T2xqRklZZnNobldEOU90ZmdoOC1WTl9JVkNLMzg0X1QwWmJwczJsdDJoaUs3Wk9vczltdHBmRmJoU0xsdlRFaHJpeTBSZTdxSWVhU1BSNTMzU3c?oc=5"
+        },
+        {
+          "source": "조세일보",
+          "title_ko": "원·달러 환율, 1319.0원…달러, 美 FOMC 경계 속 강보합",
+          "original_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBlT3NrZ2M1eFBqRnhDNms2R3JCTFdrMGtRYjhDY1V5b19QdGVORThwX1ZkUXJwWXl3dm45TDFfQkpnaHhaMXNfYW5KT2pva1hJVGhmTFIySVFCOTcyaWlJ?oc=5",
+          "translated_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBlT3NrZ2M1eFBqRnhDNms2R3JCTFdrMGtRYjhDY1V5b19QdGVORThwX1ZkUXJwWXl3dm45TDFfQkpnaHhaMXNfYW5KT2pva1hJVGhmTFIySVFCOTcyaWlJ?oc=5"
+        }
+      ],
+      "crawled_at": "2026-12-09 20:01:56"
     },
     {
       "source": "연합인포맥스",
-      "title_ko": "[노현우의 채권분석] 현미경 든 금통위원 등장…국고실장 발언도 촉각",
+      "title_ko": "\"네고에 맞서는 외국인 주식 매도…연말 달러-원 하단은 1,300원\"",
       "title_en": "",
-      "summary_ko": "[노현우의 채권분석] 현미경 든 금통위원 등장…국고실장 발언도 촉각 연합인포맥스. 한국은행의 금리 결정 및 국내 수출입 펀더멘털, 가계부채와 부동산 경기에 미치는 파급 효과를 주목할 필요가 있습니다. 연합인포맥스에 따르면 시장 참여자들의 기대치 변화와 향후 정책 발표 일정에 관심이 집중되고 있습니다.",
-      "original_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9sc2RIQjlnQy1YOWNrZndYdVBNZ2ZQV01GQUoyWVpmWDJuUzNBcF9STXo2YTEzSUFTQUFhdjg0eFVxUDVlT0N3WHRzTmVPdWtkTWNnS3FOeVpMYzY1blp2UXhxc1h0OWxzWDVia05TY1M?oc=5",
-      "translated_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9sc2RIQjlnQy1YOWNrZndYdVBNZ2ZQV01GQUoyWVpmWDJuUzNBcF9STXo2YTEzSUFTQUFhdjg0eFVxUDVlT0N3WHRzTmVPdWtkTWNnS3FOeVpMYzY1blp2UXhxc1h0OWxzWDVia05TY1M?oc=5",
+      "summary_ko": "\"네고에 맞서는 외국인 주식 매도…연말 달러-원 하단은 1,300원\" 연합인포맥스. 외국인 투자자의 국내 증시(코스피/반도체 대형주) 순매수 유입 및 원/달러 환율 1년·3년 평균선 회복 여부를 가늠하는 핵심 대외 지표입니다. 연합인포맥스뿐만 아니라 인포스탁데일리, www.ebn.co.kr 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
+      "original_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9tLWxuUVJtcGpNUXB0WTNJRFp5M2NsakJHMEUxTEhVYVVreTZ0MzA3bi13aENXUEd5V1pWd3QtR090YVN0OGk0Y2t0YlJyY25INk9QQUFqdjJTNDhIOENUZFFQMmQ5V1I2TGk0c3BMRlXSAXRBVV95cUxPekI4YzE4U0RCSWRJRDlya2FHVTB5ZUgySk9ONHo5SDlpVy1KQnhXVWtyYkprRUx4djJlRE1NbHd1LUFUQm5JSVFuU0ljSTVJRTdPTzNxbVRoVF9Pd2txTzA0RUJaVXZGUzhXY3hzUVp1SWRBLQ?oc=5",
+      "translated_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9tLWxuUVJtcGpNUXB0WTNJRFp5M2NsakJHMEUxTEhVYVVreTZ0MzA3bi13aENXUEd5V1pWd3QtR090YVN0OGk0Y2t0YlJyY25INk9QQUFqdjJTNDhIOENUZFFQMmQ5V1I2TGk0c3BMRlXSAXRBVV95cUxPekI4YzE4U0RCSWRJRDlya2FHVTB5ZUgySk9ONHo5SDlpVy1KQnhXVWtyYkprRUx4djJlRE1NbHd1LUFUQm5JSVFuU0ljSTVJRTdPTzNxbVRoVF9Pd2txTzA0RUJaVXZGUzhXY3hzUVp1SWRBLQ?oc=5",
+      "category": "foreign_flows_korea",
+      "section_no": 4,
+      "section_title": "한국 외국인 투자자 수급 및 국내 증시 영향",
+      "section_icon": "🇰🇷",
+      "importance_score": 45,
+      "badge_label": "⭐ 주요 파도",
+      "badge_class": "tier-wave",
+      "pub_date": "Sat, 05 Dec 2026 00:55:01 GMT",
+      "related_articles": [
+        {
+          "source": "매일경제",
+          "title_ko": "코스피, 외국인·기관 매도에 5300 회복 실패…삼전닉스 1%대 하락",
+          "original_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9BTWszZVRhdG5jQ1dkQTBiVFlXUXZSUE9zMktQS3VGaTdiNm1ONGZROGVwaXoyOWFMd0UxaUc2emZBUkxNVlJMSHZKRmRvMkpQcXc?oc=5",
+          "translated_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9BTWszZVRhdG5jQ1dkQTBiVFlXUXZSUE9zMktQS3VGaTdiNm1ONGZROGVwaXoyOWFMd0UxaUc2emZBUkxNVlJMSHZKRmRvMkpQcXc?oc=5"
+        },
+        {
+          "source": "인더스트리뉴스",
+          "title_ko": "코스피, 외국인·기관 동반 매도에 1.27% 하락…5300선 내줘",
+          "original_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE52ZzN2QVVLd3FQdldxMFN0WllvY3ZoV3JlODRCU295RjJDTXlMRUFjTHRBaGg3T0Q0OGVycFF3SWljOWdEUHhhb1AxcVFrbVJ0OC1MNi1HZHduNzBwMG5pd1dYWjR1dllZVzF0V2lQaG04QQ?oc=5",
+          "translated_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE52ZzN2QVVLd3FQdldxMFN0WllvY3ZoV3JlODRCU295RjJDTXlMRUFjTHRBaGg3T0Q0OGVycFF3SWljOWdEUHhhb1AxcVFrbVJ0OC1MNi1HZHduNzBwMG5pd1dYWjR1dllZVzF0V2lQaG04QQ?oc=5"
+        },
+        {
+          "source": "인포스탁데일리",
+          "title_ko": "[1208마감체크] 코스피, 외국인 1조 매도에도 2% 상승... 5300선 회복",
+          "original_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5GaXFrM1M1YUtQNk9ZV0JaREtiN1RjRzdOcnpTeTZZTGxjalNsckt6M2M0WGZIMjhnZ0RfbEc2STFRT20xSVV3UzVWMFltdFZPY3lkc3NnUWZkZWJBUC1Ud2J5SHNUYmFrVWhUNVBsQjNvX28tMGc?oc=5",
+          "translated_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5GaXFrM1M1YUtQNk9ZV0JaREtiN1RjRzdOcnpTeTZZTGxjalNsckt6M2M0WGZIMjhnZ0RfbEc2STFRT20xSVV3UzVWMFltdFZPY3lkc3NnUWZkZWJBUC1Ud2J5SHNUYmFrVWhUNVBsQjNvX28tMGc?oc=5"
+        },
+        {
+          "source": "www.ebn.co.kr",
+          "title_ko": "코스피, 외국인 1조 매도에도 2% 반등…코스닥 3.15% 상승",
+          "original_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9FV3lDbmlWMmZsa3Z5VFBuZUtQVW5nSW9YeG9aWGZoeUJHaGs3UUdOVE5TMUZmSHRwYlN2aFVDQjgtVnN1aDVJd0JTSllDbmtTdzJkN1QxcW54ZUZJOGVoOE11VUtoSmx2?oc=5",
+          "translated_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9FV3lDbmlWMmZsa3Z5VFBuZUtQVW5nSW9YeG9aWGZoeUJHaGs3UUdOVE5TMUZmSHRwYlN2aFVDQjgtVnN1aDVJd0JTSllDbmtTdzJkN1QxcW54ZUZJOGVoOE11VUtoSmx2?oc=5"
+        }
+      ],
+      "crawled_at": "2026-12-09 20:01:56"
+    },
+    {
+      "source": "연합인포맥스",
+      "title_ko": "국채선물 강보합 출발…美 금리 연동 속 외국인 순매도",
+      "title_en": "",
+      "summary_ko": "국채선물 강보합 출발…美 금리 연동 속 외국인 순매도 연합인포맥스. 미 재무부의 TGA 현금 잔고 방출과 40조 달러 국가부채 조달(QRA) 사이클에 따른 국채 기간 프리미엄 및 글로벌 달러 유동성 환경에 직접적인 영향을 미칠 수 있습니다. 연합인포맥스에 따르면 시장 참여자들의 기대치 변화와 향후 정책 발표 일정에 관심이 집중되고 있습니다.",
+      "original_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE8wa25NNS1pVEVSMDR3VTBLbWotTDhBeDNmZDVQeEJ4dFozSExoTnRxZ0tPTVp3UkF1d1pEVC02cm1rVDhsdHVPU0dfYWJqWG16MW1uYTR2RE9KdHhhZW9WQzdZLS1EMDNnaUxGTWN4SlA?oc=5",
+      "translated_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE8wa25NNS1pVEVSMDR3VTBLbWotTDhBeDNmZDVQeEJ4dFozSExoTnRxZ0tPTVp3UkF1d1pEVC02cm1rVDhsdHVPU0dfYWJqWG16MW1uYTR2RE9KdHhhZW9WQzdZLS1EMDNnaUxGTWN4SlA?oc=5",
+      "category": "foreign_flows_korea",
+      "section_no": 4,
+      "section_title": "한국 외국인 투자자 수급 및 국내 증시 영향",
+      "section_icon": "🇰🇷",
+      "importance_score": 45,
+      "badge_label": "⭐ 주요 파도",
+      "badge_class": "tier-wave",
+      "pub_date": "Mon, 07 Dec 2026 02:09:47 GMT",
+      "related_articles": [],
+      "crawled_at": "2026-12-09 20:01:56"
+    },
+    {
+      "source": "연합뉴스",
+      "title_ko": "미국 내일 기준금리 결정…인상은 기정사실·점도표 주목",
+      "title_en": "",
+      "summary_ko": "미국 내일 기준금리 결정…인상은 기정사실·점도표 주목 연합뉴스. 연준(Fed)의 기준금리 경로 및 인플레이션 둔화 속도와 직결되는 사안으로, 향후 글로벌 채권 금리 안정과 주식 밸류에이션 부담 완화 여부에 핵심 변수로 작용합니다. 연합뉴스뿐만 아니라 KBS 뉴스 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
+      "original_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9tS01ldUlxQVRRSlFTdXhySE9TYm1jeWxVc1FzS0NHLWRhQzQ3X1hoYmREbDBnR05sTmgtbjlYSW5aX2NRM0ZFOFRsZ0hMNTdrY0QwSUFJdzExUnPSAWBBVV95cUxPV1h0MTY2VnZmMktBN3Q4aFBsN2M1UkRIN2l1d0lPRXg0THdiUTd0cEFLSlhSM2N6dkR1LXBKMVVqU2Jsd00yNXVZZzFFaEF5dk1TRGpWZ1E2WFFwOHBBQ04?oc=5",
+      "translated_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9tS01ldUlxQVRRSlFTdXhySE9TYm1jeWxVc1FzS0NHLWRhQzQ3X1hoYmREbDBnR05sTmgtbjlYSW5aX2NRM0ZFOFRsZ0hMNTdrY0QwSUFJdzExUnPSAWBBVV95cUxPV1h0MTY2VnZmMktBN3Q4aFBsN2M1UkRIN2l1d0lPRXg0THdiUTd0cEFLSlhSM2N6dkR1LXBKMVVqU2Jsd00yNXVZZzFFaEF5dk1TRGpWZ1E2WFFwOHBBQ04?oc=5",
+      "category": "korea_economy",
+      "section_no": 5,
+      "section_title": "국내 경제 관련 주요 뉴스 요약",
+      "section_icon": "📈",
+      "importance_score": 30,
+      "badge_label": "📌 체크",
+      "badge_class": "tier-check",
+      "pub_date": "Tue, 08 Dec 2026 23:09:30 GMT",
+      "related_articles": [
+        {
+          "source": "KBS 뉴스",
+          "title_ko": "미국 내일 기준금리 결정…“0.25%p 인상 확률 95.2%”",
+          "original_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBkNjRRS0hqT3ZOS3M4bHFXOS1lczZCRWdMb0tTNjNCeTRTV3habm9nTGI4WXNIaVJCVXRLbm5UeFl3blM4SXBPcGhmemU1TFVuSzNsamFVYXcyTDQzdmp6ZFItT3Q2Zw?oc=5",
+          "translated_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBkNjRRS0hqT3ZOS3M4bHFXOS1lczZCRWdMb0tTNjNCeTRTV3habm9nTGI4WXNIaVJCVXRLbm5UeFl3blM4SXBPcGhmemU1TFVuSzNsamFVYXcyTDQzdmp6ZFItT3Q2Zw?oc=5"
+        }
+      ],
+      "crawled_at": "2026-12-09 20:01:56"
+    },
+    {
+      "source": "Chosunbiz",
+      "title_ko": "뉴욕증시, ‘연준 기준금리 결정’ 앞두고 하락 출발… 나스닥 0.06%↓",
+      "title_en": "",
+      "summary_ko": "뉴욕증시, ‘연준 기준금리 결정’ 앞두고 하락 출발… 나스닥 0.06%↓ Chosunbiz. 연준(Fed)의 기준금리 경로 및 인플레이션 둔화 속도와 직결되는 사안으로, 향후 글로벌 채권 금리 안정과 주식 밸류에이션 부담 완화 여부에 핵심 변수로 작용합니다. Chosunbiz에 따르면 시장 참여자들의 기대치 변화와 향후 정책 발표 일정에 관심이 집중되고 있습니다.",
+      "original_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQeUdSM3FQdkY0YTJoSUxGUm0yODhIT3hmN0x6Wkk5bWlUYlRMcWhoTTNOUVQ2VmxOSUNsSzBXSF82alc0Q3U4bFhLZHdmb1JGaGFUYzZDWnVWY3VxOE9xRG9Ba2h5bm5IOXVJZzd2OC1ZQXl0OFNPQlBTRzR1UG4ydEp3Ym1DdlVKc01wcHhvMS1CWm5vMXpKNVFqYnNtZ9IBsgFBVV95cUxNVUpUcUtid25GaC1kaGV3S3pfbnF0SlR4Y3VtbTh0Z20tUWVFZjhMcVl3MGFxRTFYS2E4akRheHc0aUVVMUZBWGNTaVU2SlVmTHN4d3RoSGlaU3loSzBEckNaaEhpY0Nva0FwUkl0VTNzc3lEZWRmaURobTFpTEF2WXBCM0NiZXhQY2NHaXBSZEtyeVVNY1oxUHBZOGlmS2RvXy1QRlA3a3hEWDgzYlhvNkJn?oc=5",
+      "translated_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQeUdSM3FQdkY0YTJoSUxGUm0yODhIT3hmN0x6Wkk5bWlUYlRMcWhoTTNOUVQ2VmxOSUNsSzBXSF82alc0Q3U4bFhLZHdmb1JGaGFUYzZDWnVWY3VxOE9xRG9Ba2h5bm5IOXVJZzd2OC1ZQXl0OFNPQlBTRzR1UG4ydEp3Ym1DdlVKc01wcHhvMS1CWm5vMXpKNVFqYnNtZ9IBsgFBVV95cUxNVUpUcUtid25GaC1kaGV3S3pfbnF0SlR4Y3VtbTh0Z20tUWVFZjhMcVl3MGFxRTFYS2E4akRheHc0aUVVMUZBWGNTaVU2SlVmTHN4d3RoSGlaU3loSzBEckNaaEhpY0Nva0FwUkl0VTNzc3lEZWRmaURobTFpTEF2WXBCM0NiZXhQY2NHaXBSZEtyeVVNY1oxUHBZOGlmS2RvXy1QRlA3a3hEWDgzYlhvNkJn?oc=5",
+      "category": "korea_economy",
+      "section_no": 5,
+      "section_title": "국내 경제 관련 주요 뉴스 요약",
+      "section_icon": "📈",
+      "importance_score": 30,
+      "badge_label": "📌 체크",
+      "badge_class": "tier-check",
+      "pub_date": "Wed, 09 Dec 2026 15:08:00 GMT",
+      "related_articles": [],
+      "crawled_at": "2026-12-09 20:01:56"
+    },
+    {
+      "source": "매일경제",
+      "title_ko": "[2보] 美연준, 기준금리 0.25%p 인상…3개월만에 추가 긴축",
+      "title_en": "",
+      "summary_ko": "[2보] 美연준, 기준금리 0.25%p 인상…3개월만에 추가 긴축 매일경제 마켓. 연준(Fed)의 기준금리 경로 및 인플레이션 둔화 속도와 직결되는 사안으로, 향후 글로벌 채권 금리 안정과 주식 밸류에이션 부담 완화 여부에 핵심 변수로 작용합니다. 매일경제뿐만 아니라 연합인포맥스, 한국경제 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
+      "original_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5rRXRmN05hWTkyUkpPS1I3NzR3SjFfUklXdEhDMFBlWW43V3BVV1IzUmZMME5pUWNwT2xhZklPdEU2THFVWDRDSWhGbExGZlp5UVE?oc=5",
+      "translated_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5rRXRmN05hWTkyUkpPS1I3NzR3SjFfUklXdEhDMFBlWW43V3BVV1IzUmZMME5pUWNwT2xhZklPdEU2THFVWDRDSWhGbExGZlp5UVE?oc=5",
       "category": "korea_economy",
       "section_no": 5,
       "section_title": "국내 경제 관련 주요 뉴스 요약",
@@ -1157,15 +1133,114 @@
       "importance_score": 25,
       "badge_label": "📌 체크",
       "badge_class": "tier-check",
-      "pub_date": "Tue, 08 Dec 2026 01:01:21 GMT",
+      "pub_date": "Wed, 09 Dec 2026 19:03:28 GMT",
+      "related_articles": [
+        {
+          "source": "한국경제",
+          "title_ko": "[속보] 美 기준금리 연 4~4.25%로 인상…내년 2번 추가인상 전망 [Fed 워치]",
+          "original_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB2OG5tazNpVzdrUFF5YS15ZFZSY0RIc05jWW54QTN4Q1FRVnFQdktqcXVWdkxqYzJPMDJFT1pnX1ZFVmQtTTFIN0d5aDVYZlNTLXhwalBaLWoyZw?oc=5",
+          "translated_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB2OG5tazNpVzdrUFF5YS15ZFZSY0RIc05jWW54QTN4Q1FRVnFQdktqcXVWdkxqYzJPMDJFT1pnX1ZFVmQtTTFIN0d5aDVYZlNTLXhwalBaLWoyZw?oc=5"
+        },
+        {
+          "source": "연합인포맥스",
+          "title_ko": "캐나다 중앙은행, 기준금리 25bp 인상…2회 연속으로 2.75%",
+          "original_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBDcmdOMGpfS3VWVDdwVnpuMklGWWE0aVpzRXBHSHltS21XcklEaGdtdVVJeEVGYjRCc1NuN1pOaE9nOVBudEtuNGdRdWJOc3BZTzJ6SDZIYWozU2ppcFJITHR3ZWFLSEtoUDJGdVFSRETSAXRBVV95cUxQUTFvTGRoZG9ZUWFOVVlOa2RGc1FGMGdxOWNFOUZGamRUM0JIYXdkQTg4eHJZV0lXUVFPR053RzlZWFI0amVDVU5MVFYxSVVwMkdYdXBIQnF3UWlIX0duTHNDc0syYi1rbmRJTy1CSV9Hb3BwVA?oc=5",
+          "translated_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBDcmdOMGpfS3VWVDdwVnpuMklGWWE0aVpzRXBHSHltS21XcklEaGdtdVVJeEVGYjRCc1NuN1pOaE9nOVBudEtuNGdRdWJOc3BZTzJ6SDZIYWozU2ppcFJITHR3ZWFLSEtoUDJGdVFSRETSAXRBVV95cUxQUTFvTGRoZG9ZUWFOVVlOa2RGc1FGMGdxOWNFOUZGamRUM0JIYXdkQTg4eHJZV0lXUVFPR053RzlZWFI0amVDVU5MVFYxSVVwMkdYdXBIQnF3UWlIX0duTHNDc0syYi1rbmRJTy1CSV9Hb3BwVA?oc=5"
+        }
+      ],
+      "crawled_at": "2026-12-09 20:01:56"
+    },
+    {
+      "source": "연합인포맥스",
+      "title_ko": "[2027 가계대출②] 가계부채 비율 70%대 눈앞…GDP 증가 효과 걷어보니",
+      "title_en": "",
+      "summary_ko": "[2027 가계대출②] 가계부채 비율 70%대 눈앞…GDP 증가 효과 걷어보니 연합인포맥스. 미 재무부의 TGA 현금 잔고 방출과 40조 달러 국가부채 조달(QRA) 사이클에 따른 국채 기간 프리미엄 및 글로벌 달러 유동성 환경에 직접적인 영향을 미칠 수 있습니다. 연합인포맥스에 따르면 시장 참여자들의 기대치 변화와 향후 정책 발표 일정에 관심이 집중되고 있습니다.",
+      "original_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5aOXhVOWRmNzJtVU5YbTlucGZtc2NMTEpkN0lQTEZkVzdIV3pZZmxya0EtTUtFS3F5cDJkb3NfdWRNV21SX0NkNVEyZzdFcGtZeGVVX2psREpHMjl1cGNGblRSM3UxMFpCS2cwUnUxMVY?oc=5",
+      "translated_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5aOXhVOWRmNzJtVU5YbTlucGZtc2NMTEpkN0lQTEZkVzdIV3pZZmxya0EtTUtFS3F5cDJkb3NfdWRNV21SX0NkNVEyZzdFcGtZeGVVX2psREpHMjl1cGNGblRSM3UxMFpCS2cwUnUxMVY?oc=5",
+      "category": "korea_economy",
+      "section_no": 5,
+      "section_title": "국내 경제 관련 주요 뉴스 요약",
+      "section_icon": "📈",
+      "importance_score": 25,
+      "badge_label": "📌 체크",
+      "badge_class": "tier-check",
+      "pub_date": "Wed, 09 Dec 2026 00:00:11 GMT",
       "related_articles": [],
-      "crawled_at": "2026-12-08 20:04:38"
+      "crawled_at": "2026-12-09 20:01:56"
+    },
+    {
+      "source": "매일경제",
+      "title_ko": "한은 금통위원 “높은 불확실성 아래 양날의 검”…점도표 개선 필요성 검토",
+      "title_en": "",
+      "summary_ko": "한은 금통위원 “높은 불확실성 아래 양날의 검”…점도표 개선 필요성 검토 매일경제 마켓. 한국은행의 금리 결정 및 국내 수출입 펀더멘털, 가계부채와 부동산 경기에 미치는 파급 효과를 주목할 필요가 있습니다. 매일경제뿐만 아니라 한국경제 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
+      "original_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE04aTc3TnA5WVdYZ3JUaTRZMWRwV09UWFVTZXpvVjZOTlF1ZUd1S1ZVelFHVW81TU9VbVRtOWJQWFpMUkYxcW8weU1HTFBlQ0NHMEE?oc=5",
+      "translated_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE04aTc3TnA5WVdYZ3JUaTRZMWRwV09UWFVTZXpvVjZOTlF1ZUd1S1ZVelFHVW81TU9VbVRtOWJQWFpMUkYxcW8weU1HTFBlQ0NHMEE?oc=5",
+      "category": "korea_economy",
+      "section_no": 5,
+      "section_title": "국내 경제 관련 주요 뉴스 요약",
+      "section_icon": "📈",
+      "importance_score": 25,
+      "badge_label": "📌 체크",
+      "badge_class": "tier-check",
+      "pub_date": "Mon, 07 Dec 2026 06:56:38 GMT",
+      "related_articles": [
+        {
+          "source": "한국경제",
+          "title_ko": "김진일 금통위원 \"포워드 가이던스, 양날의 검...지속적 개선 추진\"",
+          "original_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9JMVVULWhwMXJHb1Z1YURxZzl6V1pnVVRmWDVKR3gxOU1RQ29ZUTNpbXkxTVJhcFFwUTlUZndwZHd2a29JYzZKYnJmcDRxVFZpUnF2a01pRUZxQQ?oc=5",
+          "translated_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9JMVVULWhwMXJHb1Z1YURxZzl6V1pnVVRmWDVKR3gxOU1RQ29ZUTNpbXkxTVJhcFFwUTlUZndwZHd2a29JYzZKYnJmcDRxVFZpUnF2a01pRUZxQQ?oc=5"
+        }
+      ],
+      "crawled_at": "2026-12-09 20:01:56"
     },
     {
       "source": "Bloomberg",
-      "title_ko": "Watch Nvidia's Teter Surprised by CEO Huang's Non",
+      "title_ko": "Nvidia의 두려움이 FOMC(공개시장위원회)를 무색하게 만드는 것을 지켜보세요: 시장 분석",
+      "title_en": "Watch Nvidia Fears Overshadow the FOMC: Market Analysis",
+      "summary_ko": "Nvidia의 우려로 인해 FOMC(공개시장위원회): 시장 분석 Bloomberg.com. 연준(Fed)의 기준금리 경로 및 인플레이션 둔화 속도와 직결되는 사안으로, 향후 글로벌 채권 금리 안정과 주식 밸류에이션 부담 완화 여부에 핵심 변수로 작용합니다. Bloomberg뿐만 아니라 Bloomberg, Reuters 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
+      "original_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPN25MU1FJTGxYUk1tYkZ6eWZ5TkZBbThhUXk5c1BBcDM2OFVzUGZJckMxREZVRURSbnA5Wm1UeVRJR0k1TnlGWUdLQjlNLTNWVExKNVNGZHpuQmltdHJhLTdKbnhzeGZiclczTXVyR0tHeEI3dlZ4SlVMTFNwRFY5TkFTZlBianNQYlplTWVTRkxqZ05rM1dTNnNrY2lZV0ZQamM4Vg?oc=5",
+      "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMipAFBVV95cUxPN25MU1FJTGxYUk1tYkZ6eWZ5TkZBbThhUXk5c1BBcDM2OFVzUGZJckMxREZVRURSbnA5Wm1UeVRJR0k1TnlGWUdLQjlNLTNWVExKNVNGZHpuQmltdHJhLTdKbnhzeGZiclczTXVyR0tHeEI3dlZ4SlVMTFNwRFY5TkFTZlBianNQYlplTWVTRkxqZ05rM1dTNnNrY2lZV0ZQamM4Vg%3Foc%3D5",
+      "category": "ai_hegemony",
+      "section_no": 6,
+      "section_title": "AI 패권 전쟁 & 반도체·전력 인프라 동향",
+      "section_icon": "🤖",
+      "importance_score": 70,
+      "badge_label": "🔥 특급 너울",
+      "badge_class": "tier-swell",
+      "pub_date": "Wed, 09 Dec 2026 08:18:32 GMT",
+      "related_articles": [
+        {
+          "source": "Reuters",
+          "title_ko": "엔비디아, 오픈AI, 마이크로소프트, AI 에이전트 상호운용성을 위한 컨소시엄 구성",
+          "original_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOc3RJUlU5eUV5YkNyVmMxTUVyd2FYOUh4SE1IVXp1bm9RMlB0OHQxRFJjVG1tbU9hbXBLb1JQc3ZseVBzU2p2WThsR2s5bHlIM2xNSEZMeDBYaGhvT0RUV2Q2MTU1elByb1FaWVA2QlExN2hxWU1Fc2pwS0FYLUNCWG5uTHdlUk1nQ1FOT211UTFxYU5YOURMNE94aGp6NjAyZE1xeFM3NFFQck1Fb3d4T1lGUHRKTVVsMENLNktfckM?oc=5",
+          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiwAFBVV95cUxOc3RJUlU5eUV5YkNyVmMxTUVyd2FYOUh4SE1IVXp1bm9RMlB0OHQxRFJjVG1tbU9hbXBLb1JQc3ZseVBzU2p2WThsR2s5bHlIM2xNSEZMeDBYaGhvT0RUV2Q2MTU1elByb1FaWVA2QlExN2hxWU1Fc2pwS0FYLUNCWG5uTHdlUk1nQ1FOT211UTFxYU5YOURMNE94aGp6NjAyZE1xeFM3NFFQck1Fb3d4T1lGUHRKTVVsMENLNktfckM%3Foc%3D5"
+        },
+        {
+          "source": "Bloomberg",
+          "title_ko": "AI 지출 성장이 둔화됨에 따라 Nvidia 투자자가 지분을 줄이는 모습을 시청하세요",
+          "original_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOWXB1MVIwZngzVEpqYjlrQ0VCWDB3QUZsRWN4SjBsSFV1RWhtN1prQ2FDejRPX0Y2VWFWWFh0aDdUNkdoQ1FnWTk4V2cyc1VzbkNoY2E3cGREN3lCci02bWZRbXFUY3pXWEttY1M2dzZKRFZZOHljYzA0cnFqRU5KQTZzeV9tT3BPUDA5S2FnYXRWM0VhX21mMmVoNmc1eGpMS1lPVU5URkF2YW1QZVE?oc=5",
+          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMirgFBVV95cUxOWXB1MVIwZngzVEpqYjlrQ0VCWDB3QUZsRWN4SjBsSFV1RWhtN1prQ2FDejRPX0Y2VWFWWFh0aDdUNkdoQ1FnWTk4V2cyc1VzbkNoY2E3cGREN3lCci02bWZRbXFUY3pXWEttY1M2dzZKRFZZOHljYzA0cnFqRU5KQTZzeV9tT3BPUDA5S2FnYXRWM0VhX21mMmVoNmc1eGpMS1lPVU5URkF2YW1QZVE%3Foc%3D5"
+        },
+        {
+          "source": "Bloomberg",
+          "title_ko": "엔비디아의 중국 칩 스캔들이 심화되는 것을 지켜보세요",
+          "original_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQUV9kZGxaWS1zMC1lR2pud2FXTk1WY1NJM2M3bF84aFh3dzNMcUZmb1A3Z042b1RzQXQtanZkYzRnNm1jOGVCeHZ5SFpGTGx4c1BXSm9DUjRDbFY4VG0zcEFrTE5GN3V5SG9UUkExM0dlbnJ4TVhzV1Z6ZnYyd1BGZHRaRzJDaVk?oc=5",
+          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMihwFBVV95cUxQUV9kZGxaWS1zMC1lR2pud2FXTk1WY1NJM2M3bF84aFh3dzNMcUZmb1A3Z042b1RzQXQtanZkYzRnNm1jOGVCeHZ5SFpGTGx4c1BXSm9DUjRDbFY4VG0zcEFrTE5GN3V5SG9UUkExM0dlbnJ4TVhzV1Z6ZnYyd1BGZHRaRzJDaVk%3Foc%3D5"
+        },
+        {
+          "source": "Bloomberg",
+          "title_ko": "Nvidia Scrutiny가 AI 거래에 성공하고 Bloomberg의 Women, Money & Power가 시작되는 모습을 시청하세요",
+          "original_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNN2MxZ2hXRUdtajlqOGZyNjRBMlRadENuSjdmMHF2UnZqTTkzVjM5MzVpZzN5aWhOb3k0OTE2Y3FRSlNkelA2NEQxSFR4ai04cF9OZXlGNTN2aXBMcmcySEFlaDNyMEFtSnJwdHY2bkUtUy16SkVpTXMxR0tQLWhIZFJJTTNEdDBWUVVn?oc=5",
+          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiiwFBVV95cUxNN2MxZ2hXRUdtajlqOGZyNjRBMlRadENuSjdmMHF2UnZqTTkzVjM5MzVpZzN5aWhOb3k0OTE2Y3FRSlNkelA2NEQxSFR4ai04cF9OZXlGNTN2aXBMcmcySEFlaDNyMEFtSnJwdHY2bkUtUy16SkVpTXMxR0tQLWhIZFJJTTNEdDBWUVVn%3Foc%3D5"
+        }
+      ],
+      "crawled_at": "2026-12-09 20:02:01"
+    },
+    {
+      "source": "Bloomberg",
+      "title_ko": "황 CEO의 논(Non)에 놀란 엔비디아 테터(Teter) 보기",
       "title_en": "Watch Nvidia's Teter Surprised by CEO Huang's Non-Answers",
-      "summary_ko": "Watch Nvidia's Teter Surprised by CEO Huang's Non 관련 핵심 동향이 발표되었습니다. 글로벌 AI 패권 경쟁 및 기술 인프라 공급망의 장기 구조적 변화(너울)를 반영하는 핵심 트렌드입니다. Bloomberg뿐만 아니라 Bloomberg, Reuters 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
+      "summary_ko": "황 CEO의 논(Non)에 놀란 엔비디아 테터(Teter) 보기 관련 핵심 동향이 발표되었습니다. 빅테크 AI 데이터센터 확장 사이클과 HBM 반도체 수요, 그리고 전력망·변압기·구리 등 핵심 인프라 및 원자재 공급 병목 현상과 밀접하게 연계된 이슈입니다. Bloomberg뿐만 아니라 Bloomberg, Reuters 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
       "original_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPTWJxd0dmQzlpSkhiYzBLWGRPcHZLSDU5TWFGNGlJS2Y2bFd2VTk4dXE2VktrZnZXTXYyQXc2d3VBc0NRejJmaW9ZY0JRWTNGVWpobTdoWmxXcTctdWNnc1BzQ3dlazNtTjNMNXBEOTRZaDlTaktnaFdITkRJY3BJQkxjeGlQdXRVd2liVThRUm5jRmJIelVTaEN5Zy1RVWVsdFcxYQ?oc=5",
       "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMipAFBVV95cUxPTWJxd0dmQzlpSkhiYzBLWGRPcHZLSDU5TWFGNGlJS2Y2bFd2VTk4dXE2VktrZnZXTXYyQXc2d3VBc0NRejJmaW9ZY0JRWTNGVWpobTdoWmxXcTctdWNnc1BzQ3dlazNtTjNMNXBEOTRZaDlTaktnaFdITkRJY3BJQkxjeGlQdXRVd2liVThRUm5jRmJIelVTaEN5Zy1RVWVsdFcxYQ%3Foc%3D5",
       "category": "ai_hegemony",
@@ -1179,81 +1254,38 @@
       "related_articles": [
         {
           "source": "Reuters",
-          "title_ko": "Takeaways from Nvidia lawyer's testimony on China chip sales",
+          "title_ko": "미국인들은 Nvidia CEO Huang에 불만을 품고 AI에 회의적이라고 Reuters/Ipsos 여론 조사에서 밝혔습니다.",
+          "original_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOVVVTUmgyMFR6YzFiaW93eElySkg4aWZTVmFmWmhnVzIxUHRtTC05S042NEVSYVpWTzM0cXVTT3E0T3pjRzNtSUxZb1p2ZUFzS1VUV0NPdVZfU2YzUWlRTW5lWmdiQ2tIUXRtT1NCZzNtSG5hMXRobC1rbEJ4dTg1SzYzY2FlZnR5QWRlelRtNkQ0WVI5RXRGSG9uTmRrZUREblFpTHZLUW5qX1RKVEdZ?oc=5",
+          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMirwFBVV95cUxOVVVTUmgyMFR6YzFiaW93eElySkg4aWZTVmFmWmhnVzIxUHRtTC05S042NEVSYVpWTzM0cXVTT3E0T3pjRzNtSUxZb1p2ZUFzS1VUV0NPdVZfU2YzUWlRTW5lWmdiQ2tIUXRtT1NCZzNtSG5hMXRobC1rbEJ4dTg1SzYzY2FlZnR5QWRlelRtNkQ0WVI5RXRGSG9uTmRrZUREblFpTHZLUW5qX1RKVEdZ%3Foc%3D5"
+        },
+        {
+          "source": "Reuters",
+          "title_ko": "중국 칩 판매에 대한 Nvidia 변호사의 증언에서 얻은 교훈",
           "original_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNclNLckZyVHhYbU5rVWVPNjFVNWYtbXA4VW1xUGdDNnRPeGJCTElWWEpvSG1YNHhDRDJLLTk3OWVxRFg5QS1uWDJMUFFFZ0laeGFuVVRyOERRN3cwd0cxU19vaHVBcV9WSWtKZ01mNGhiUEVEVXZORUF1Nmdha0xYRHpPaTBzQi1aVl9Qa01MSzNwbEpSU2VVOFl6MVlTWW5G?oc=5",
           "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMioAFBVV95cUxNclNLckZyVHhYbU5rVWVPNjFVNWYtbXA4VW1xUGdDNnRPeGJCTElWWEpvSG1YNHhDRDJLLTk3OWVxRFg5QS1uWDJMUFFFZ0laeGFuVVRyOERRN3cwd0cxU19vaHVBcV9WSWtKZ01mNGhiUEVEVXZORUF1Nmdha0xYRHpPaTBzQi1aVl9Qa01MSzNwbEpSU2VVOFl6MVlTWW5G%3Foc%3D5"
         },
         {
           "source": "Reuters",
-          "title_ko": "Nvidia investor sues board for damage caused by rehiring Huang",
+          "title_ko": "엔비디아 투자자, 황 다시 고용으로 인한 피해로 이사회 고소",
           "original_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQRlJCd3labkNmMEl0cUU2cXE3OG1Dby1WbE9pVmhBS0VIQ3JIMmQ2eHdMYWNWN2RZdFZfOTFEcGRFaF9JYzd1YUNiNnFFQVVjTVhVd0FIQmZaNFBjSEJxYzJaOVRselVZVERmU1ZVcHUteUVRc3I0dTFBeGw2STBIS1c5d2lfdk9LSko5d29sMzZOVDk0N21GUWlFN1ZmWVF2OGRkR2ItN2gxZw?oc=5",
           "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiqgFBVV95cUxQRlJCd3labkNmMEl0cUU2cXE3OG1Dby1WbE9pVmhBS0VIQ3JIMmQ2eHdMYWNWN2RZdFZfOTFEcGRFaF9JYzd1YUNiNnFFQVVjTVhVd0FIQmZaNFBjSEJxYzJaOVRselVZVERmU1ZVcHUteUVRc3I0dTFBeGw2STBIS1c5d2lfdk9LSko5d29sMzZOVDk0N21GUWlFN1ZmWVF2OGRkR2ItN2gxZw%3Foc%3D5"
         },
         {
           "source": "Bloomberg",
-          "title_ko": "Nvidia Lawyer Contradicts Huang by Praising His ‘Amazing’ Memory",
-          "original_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOYXp1NUl3ZlpkREdTMkZuMGJRa3EtYWVqb3E4QTZGRmlIQk9XYTBHaWtoZUZXUWwyRHNfYV8xUUdiblY0YUFVVkY3UFJZNk5saXpUUV9VVVFNTVFpYnBrak5BWWstSW9Rc21PODUzemlWZ2lZSHJYcG40V09FakNGOEVIQV96M3MtZkVZMW43cFM5OG1QQWJQU0p6MDFwczdnY2dlY3BUbWFoWF90MW5GdQ?oc=5",
-          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMisAFBVV95cUxOYXp1NUl3ZlpkREdTMkZuMGJRa3EtYWVqb3E4QTZGRmlIQk9XYTBHaWtoZUZXUWwyRHNfYV8xUUdiblY0YUFVVkY3UFJZNk5saXpUUV9VVVFNTVFpYnBrak5BWWstSW9Rc21PODUzemlWZ2lZSHJYcG40V09FakNGOEVIQV96M3MtZkVZMW43cFM5OG1QQWJQU0p6MDFwczdnY2dlY3BUbWFoWF90MW5GdQ%3Foc%3D5"
-        },
-        {
-          "source": "Bloomberg",
-          "title_ko": "Watch Nvidia’s Top Lawyer Contradicts Jensen Huang Testimony on Capitol Hill",
-          "original_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOTXBVMy1RblJxaUFsU2ZoNXZzcUFkM2dtUVpnTG5RdUV3TUJ1R1ZBZVJyNkM1NGF5Z0M2cmlfNlpLY1FrMlZocW9PY2VPcWNBUVMxZnNfbUhYMGRhbUhvX1p1TmNld2ZjQW51ZXpka09MbmltS0JESXJKNXZ1a2pLM3o1RFVNTk14WEhDMHgwWXM?oc=5",
-          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMikAFBVV95cUxOTXBVMy1RblJxaUFsU2ZoNXZzcUFkM2dtUVpnTG5RdUV3TUJ1R1ZBZVJyNkM1NGF5Z0M2cmlfNlpLY1FrMlZocW9PY2VPcWNBUVMxZnNfbUhYMGRhbUhvX1p1TmNld2ZjQW51ZXpka09MbmltS0JESXJKNXZ1a2pLM3o1RFVNTk14WEhDMHgwWXM%3Foc%3D5"
+          "title_ko": "황을 다시 고용한 엔비디아 이사회, 투자자로부터 소송을 당하다",
+          "original_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPOUJhNmZ3NWFsZDJFTTg4cEtTWkNyLVBzdTBnSG9RTFRWVUNxVTFYdi1hOUUyVXRJNXh4LVJKaUI1Nk9uQnE5SUFSSWJZS2I4OFhHWG1TY3NRVGtXSUFDNHhGZWtiMEk2NWtYazdkMVMxQzFydmdUSGw4SzJoWkVCLU0wVm5EME13UmFhMjNjWlpYekRCeHljaWdqcFREVmVwRGQzYkJHR3JKdXZrNnNoalpSMA?oc=5",
+          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiswFBVV95cUxPOUJhNmZ3NWFsZDJFTTg4cEtTWkNyLVBzdTBnSG9RTFRWVUNxVTFYdi1hOUUyVXRJNXh4LVJKaUI1Nk9uQnE5SUFSSWJZS2I4OFhHWG1TY3NRVGtXSUFDNHhGZWtiMEk2NWtYazdkMVMxQzFydmdUSGw4SzJoWkVCLU0wVm5EME13UmFhMjNjWlpYekRCeHljaWdqcFREVmVwRGQzYkJHR3JKdXZrNnNoalpSMA%3Foc%3D5"
         }
       ],
-      "crawled_at": "2026-12-08 20:04:59"
+      "crawled_at": "2026-12-09 20:02:04"
     },
     {
-      "source": "Bloomberg",
-      "title_ko": "Watch Lisnard Sustains Surge in Polling, Traders Fear More Nvidia Turmoil",
-      "title_en": "Watch Lisnard Sustains Surge in Polling, Traders Fear More Nvidia Turmoil",
-      "summary_ko": "Watch Lisnard Sustains Surge in Polling, Traders Fear More Nvidia Turmoil Bloomberg.com. 빅테크 AI 데이터센터 확장 사이클과 HBM 반도체 수요, 그리고 전력망·변압기·구리 등 핵심 인프라 및 원자재 공급 병목 현상과 밀접하게 연계된 이슈입니다. Bloomberg뿐만 아니라 Bloomberg, Reuters 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
-      "original_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQdy01bmg2YXFpYVk4SnRoZkI4NHY5SUpKeDUwQTFkTGFIdm1pYlhmVzA2RXNXYlRFaFVmdnJtT1p0eUJkbnFXU2RacDQwOVpwWmd0NUpxc1ZoajdQR2FtYW9iWlV4MFhCQnRUQVJyeWpiWjNFTUk0bU1jT05iRzB4V2JRc2M2NmNDX2Vv?oc=5",
-      "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiiwFBVV95cUxQdy01bmg2YXFpYVk4SnRoZkI4NHY5SUpKeDUwQTFkTGFIdm1pYlhmVzA2RXNXYlRFaFVmdnJtT1p0eUJkbnFXU2RacDQwOVpwWmd0NUpxc1ZoajdQR2FtYW9iWlV4MFhCQnRUQVJyeWpiWjNFTUk0bU1jT05iRzB4V2JRc2M2NmNDX2Vv%3Foc%3D5",
-      "category": "ai_hegemony",
-      "section_no": 6,
-      "section_title": "AI 패권 전쟁 & 반도체·전력 인프라 동향",
-      "section_icon": "🤖",
-      "importance_score": 70,
-      "badge_label": "🔥 특급 너울",
-      "badge_class": "tier-swell",
-      "pub_date": "Mon, 07 Dec 2026 12:42:19 GMT",
-      "related_articles": [
-        {
-          "source": "Reuters",
-          "title_ko": "Kazakhstan's Freedom Holding says chip deal with Nvidia on track",
-          "original_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxONlNVOVFMdlY4cHNDWFgwM0l0dFN5ZEUteGVzRmNLMHFmU3ZUWUtKT1VsZ3p6U3VpMi0zRlhBWmltNzQ3NkZheVh3SjVaNElWWWg1Wjc2c2R3REFLNXNvU2JscTg4OTBSWkcwMUlHVUtienYxN3p0X3ZvaGxEMDNhVjZtLUFfd1JCRkFWSkhyYVdaRHlRT2cwNGd0R19KeWIyYWhmaWNqQW9NMUE2THdkTWU5aXZXQQ?oc=5",
-          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMitgFBVV95cUxONlNVOVFMdlY4cHNDWFgwM0l0dFN5ZEUteGVzRmNLMHFmU3ZUWUtKT1VsZ3p6U3VpMi0zRlhBWmltNzQ3NkZheVh3SjVaNElWWWg1Wjc2c2R3REFLNXNvU2JscTg4OTBSWkcwMUlHVUtienYxN3p0X3ZvaGxEMDNhVjZtLUFfd1JCRkFWSkhyYVdaRHlRT2cwNGd0R19KeWIyYWhmaWNqQW9NMUE2THdkTWU5aXZXQQ%3Foc%3D5"
-        },
-        {
-          "source": "Bloomberg",
-          "title_ko": "Watch AI Trade Steadies After Nvidia Turmoil",
-          "original_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNVTAyalNkOV9HclVybFlTN2dnSWNMczdnQTFTTFd3OC1WSlo5MmFSbFN3bExVLVZWMXU2ai0yOURTd3RXYzhMemJtQTY2QTJHbjJCb003SWE0Y3ZYbjVMc2t5VEt1VHBNd3VoamhjNGpHdU52WUhpbnZUT1k1c0xpNTFyOUR3MnYw?oc=5",
-          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiiAFBVV95cUxNVTAyalNkOV9HclVybFlTN2dnSWNMczdnQTFTTFd3OC1WSlo5MmFSbFN3bExVLVZWMXU2ai0yOURTd3RXYzhMemJtQTY2QTJHbjJCb003SWE0Y3ZYbjVMc2t5VEt1VHBNd3VoamhjNGpHdU52WUhpbnZUT1k1c0xpNTFyOUR3MnYw%3Foc%3D5"
-        },
-        {
-          "source": "Bloomberg",
-          "title_ko": "월가’s New 23",
-          "original_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOSm15c2p1TlFXTU8tQmVuRlVqeUw0X1Awc1UyTGJHUzJPRXNDLVlHalBKblNRazQwemt3bWJZbW9QWmt2UUxYN0gxUUJVNWV1V3I5MWpyakRHNndNSnQ2b0RjdUFEMkpvVXN4ajJ6VVVkYzdKUHJYX0ptZ0t4bVNXd1F6VEI3QUd4ZGQ5ZlpTWjc4TUVudVhjMGtHeG5oMjJvVjl0TXZUQnl6TW1laVRXdTdXZ3loUG9Pam1PREdGelY?oc=5",
-          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiwAFBVV95cUxOSm15c2p1TlFXTU8tQmVuRlVqeUw0X1Awc1UyTGJHUzJPRXNDLVlHalBKblNRazQwemt3bWJZbW9QWmt2UUxYN0gxUUJVNWV1V3I5MWpyakRHNndNSnQ2b0RjdUFEMkpvVXN4ajJ6VVVkYzdKUHJYX0ptZ0t4bVNXd1F6VEI3QUd4ZGQ5ZlpTWjc4TUVudVhjMGtHeG5oMjJvVjl0TXZUQnl6TW1laVRXdTdXZ3loUG9Pam1PREdGelY%3Foc%3D5"
-        },
-        {
-          "source": "Bloomberg",
-          "title_ko": "Watch CIA Director Flags China Risks in Nvidia Scandal",
-          "original_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPZVpDZzJLcU5TclJyRTdNa0FZc3l1OTFnMHZGRm5SVnlBNG5MeDJZMnpqMFQ0c2JOTFBoOXhyRHJRNEFfTlVha1JTTWFLTDczSmpVYnZlSlZndk5HYWU4VE1vbk9VdU1CVWtURm9OclBnajRYbWlkNjduTlBGYUxIUWEwaGp1MEpsLWJUcWttZFRFSUVNT0NJcHBoRmZIM3B0Z0pwN3lR?oc=5",
-          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMipgFBVV95cUxPZVpDZzJLcU5TclJyRTdNa0FZc3l1OTFnMHZGRm5SVnlBNG5MeDJZMnpqMFQ0c2JOTFBoOXhyRHJRNEFfTlVha1JTTWFLTDczSmpVYnZlSlZndk5HYWU4VE1vbk9VdU1CVWtURm9OclBnajRYbWlkNjduTlBGYUxIUWEwaGp1MEpsLWJUcWttZFRFSUVNT0NJcHBoRmZIM3B0Z0pwN3lR%3Foc%3D5"
-        }
-      ],
-      "crawled_at": "2026-12-08 20:05:21"
-    },
-    {
-      "source": "중앙일보",
-      "title_ko": "엔비디아 반등에 美 주가지수 선물 상승…연준 금리 결정 주목｜Global Money Club",
+      "source": "머니투데이",
+      "title_ko": "내일 새벽 FOMC·엔비디아·브로드컴 '빅데이'…내년 금리 인상 2번이면 매파적[오미주]",
       "title_en": "",
-      "summary_ko": "엔비디아 반등에 美 주가지수 선물 상승…연준 금리 결정 주목｜Global Money Club 중앙일보. 연준(Fed)의 기준금리 경로 및 인플레이션 둔화 속도와 직결되는 사안으로, 향후 글로벌 채권 금리 안정과 주식 밸류에이션 부담 완화 여부에 핵심 변수로 작용합니다. 중앙일보뿐만 아니라 Investing.com, 제민일보 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
-      "original_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1YcFJlcmhQS3NBc3kyOW5UNE5pYmFSa25UWnRfMFlHaHdteW5aWUZCOVFndTJKNm01OENjTm1HZzc0YS01VVhyTTJLLW0yZDdyT3Zma3VnM0ZyYjQ?oc=5",
-      "translated_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1YcFJlcmhQS3NBc3kyOW5UNE5pYmFSa25UWnRfMFlHaHdteW5aWUZCOVFndTJKNm01OENjTm1HZzc0YS01VVhyTTJLLW0yZDdyT3Zma3VnM0ZyYjQ?oc=5",
+      "summary_ko": "내일 새벽 FOMC·엔비디아·브로드컴 '빅데이'…내년 금리 인상 2번이면 매파적[오미주] 머니투데이. 연준(Fed)의 기준금리 경로 및 인플레이션 둔화 속도와 직결되는 사안으로, 향후 글로벌 채권 금리 안정과 주식 밸류에이션 부담 완화 여부에 핵심 변수로 작용합니다. 머니투데이뿐만 아니라 머니투데이, 녹색경제신문 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
+      "original_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5YRXo4TTVtbGxnOTdPWjVPaHVndFdhTEZTMGtseHc5OWFzcFhWcXZUQW8xWWhyZ1h1dWwyXy10ZHd5d2ljMUV3eGFpN2dpaWc5bVVZYXBaLXFBLUFFSVJENWtuN0gzUE9j0gFuQVVfeXFMT3BvVmhkQ01BdnlOM1IzcXkxSjBsTHRWaE9famg5MV8ydE03aG5lM2hfbjZRQmwwUkd0VW9GdTRfVmZsVVhOVzVLVWdDcVhmSVVJbzJJOFhuZXhTVXk3Tm9hdmlwVE1VVUNhTzJRYlE?oc=5",
+      "translated_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5YRXo4TTVtbGxnOTdPWjVPaHVndFdhTEZTMGtseHc5OWFzcFhWcXZUQW8xWWhyZ1h1dWwyXy10ZHd5d2ljMUV3eGFpN2dpaWc5bVVZYXBaLXFBLUFFSVJENWtuN0gzUE9j0gFuQVVfeXFMT3BvVmhkQ01BdnlOM1IzcXkxSjBsTHRWaE9famg5MV8ydE03aG5lM2hfbjZRQmwwUkd0VW9GdTRfVmZsVVhOVzVLVWdDcVhmSVVJbzJJOFhuZXhTVXk3Tm9hdmlwVE1VVUNhTzJRYlE?oc=5",
       "category": "ai_hegemony",
       "section_no": 6,
       "section_title": "AI 패권 전쟁 & 반도체·전력 인프라 동향",
@@ -1261,53 +1293,28 @@
       "importance_score": 55,
       "badge_label": "⭐ 주요 파도",
       "badge_class": "tier-wave",
-      "pub_date": "Tue, 08 Dec 2026 13:49:03 GMT",
+      "pub_date": "Wed, 09 Dec 2026 17:04:55 GMT",
       "related_articles": [
         {
-          "source": "제민일보",
-          "title_ko": "뉴욕증시 선물 일제히 반등…엔비디아·AI 반도체주 회복 속 연준 금리 결정 촉각",
-          "original_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5ybG83dEhoSkFLNlB1SDZUemdwMDNtX0NZbzFtZ1RWdEVFamp4Rl9tbnBVeTd6SkoteVZDdFlpSHFPR1QzYVpySFAxWWE0cU1FVGFHS3B5U3NmcHpocW9QTnBNUE1oZw?oc=5",
-          "translated_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5ybG83dEhoSkFLNlB1SDZUemdwMDNtX0NZbzFtZ1RWdEVFamp4Rl9tbnBVeTd6SkoteVZDdFlpSHFPR1QzYVpySFAxWWE0cU1FVGFHS3B5U3NmcHpocW9QTnBNUE1oZw?oc=5"
+          "source": "머니투데이",
+          "title_ko": "슈퍼위크는 오늘밤부터…FOMC·엔비디아 분기보고서가 가를 증시 향방",
+          "original_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE13bHJKWjV3NEhLaDBuS1EzVldfUjVOb0xTdDBFNl9GbmIwRlJlT241cXdRUDlKWjVuQWtjYkZLLXZYbm1iTEt0bVZtblBfT1A1RUhsSkpRWlJhQ2hhZmpCV3dCSDZhOUM10gFuQVVfeXFMUHVVZ0lzTVA4Qm9FZWw4Q1NoY2JxcHhLTVlTbkJmNFRZNlhUYzhZRXdIeWpvelJPWlpLZmVOVGs3bGpBR245Z1M1MXhjTDc3SE9vUzdtM0p4WEVqUnAtY2Y2N1BZb3NKM0xqQV9jNFE?oc=5",
+          "translated_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE13bHJKWjV3NEhLaDBuS1EzVldfUjVOb0xTdDBFNl9GbmIwRlJlT241cXdRUDlKWjVuQWtjYkZLLXZYbm1iTEt0bVZtblBfT1A1RUhsSkpRWlJhQ2hhZmpCV3dCSDZhOUM10gFuQVVfeXFMUHVVZ0lzTVA4Qm9FZWw4Q1NoY2JxcHhLTVlTbkJmNFRZNlhUYzhZRXdIeWpvelJPWlpLZmVOVGs3bGpBR245Z1M1MXhjTDc3SE9vUzdtM0p4WEVqUnAtY2Y2N1BZb3NKM0xqQV9jNFE?oc=5"
         },
         {
-          "source": "Investing.com",
-          "title_ko": "출시 이후 68% 상승…연준 금리 인상 전망에도 AI 헬스케어 전략 강세",
-          "original_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1tNVZpNGhtcHMwdXJEa1ZYa2RjVXRwVzM3SmFGeGhIN2t3amVHOGs2WEVoSjFnNDlQSVVxMHhYeGxEeG5CcFhMZXZZdnV5QjdaZXVlMXRxTmk1RHR5Rmw5U1d6MUdZVWNDalAtQWlCWk8?oc=5",
-          "translated_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1tNVZpNGhtcHMwdXJEa1ZYa2RjVXRwVzM3SmFGeGhIN2t3amVHOGs2WEVoSjFnNDlQSVVxMHhYeGxEeG5CcFhMZXZZdnV5QjdaZXVlMXRxTmk1RHR5Rmw5U1d6MUdZVWNDalAtQWlCWk8?oc=5"
+          "source": "녹색경제신문",
+          "title_ko": "엔비디아 반등에도 외국인 나흘째 '팔자'…코스피, FOMC·네 마녀의 날 시험대",
+          "original_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE15blNZUWpsYVJKdVZKQUl6UmIxT0JucW13NTc4eGpQb0MwYTN0dVpObS1ZVi15MHZ0Y0J3LS1mcXFCNVRaUm1XbUNWOWhXZDFoaF9HdVQ4c29CZjJnWFZEd3k4ZThrakhY?oc=5",
+          "translated_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE15blNZUWpsYVJKdVZKQUl6UmIxT0JucW13NTc4eGpQb0MwYTN0dVpObS1ZVi15MHZ0Y0J3LS1mcXFCNVRaUm1XbUNWOWhXZDFoaF9HdVQ4c29CZjJnWFZEd3k4ZThrakhY?oc=5"
         }
       ],
-      "crawled_at": "2026-12-08 20:05:21"
-    },
-    {
-      "source": "TradingView",
-      "title_ko": "Why are Samsung and SK Hynix crashing after Nvidia and AMD's sharp losses?",
-      "title_en": "Why are Samsung and SK Hynix crashing after Nvidia and AMD's sharp losses?",
-      "summary_ko": "Why are Samsung and SK Hynix crashing after Nvidia and AMD's sharp losses? TradingView. 글로벌 AI 패권 경쟁 및 기술 인프라 공급망의 장기 구조적 변화(너울)를 반영하는 핵심 트렌드입니다. TradingView뿐만 아니라 Reuters 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
-      "original_url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQTXZlLUpsSmMtU2NJa3FGWFFoZmpnRjhpQ0lhS1g2STMwLXcycC1UOXp6Qmdaa0FjVm1wQWpfcXp2VDZOeXBLVnY3VVh3WWllVDF4cm40Y0FiZ0tjTlNaMlhaS29iMXJXVFpvNnlyX0ZVUUJXVzUwS3ozQjk5eE55MkdGaUttQTNka2RCa3l3alBiLUdjSzNyZGZsWG94Nk1pb1FqdXg5c1Y1OXI5XzNkbUpINHJ6c2FObzl5Qnp2RktSLVJMZWcxV0hn?oc=5",
-      "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiygFBVV95cUxQTXZlLUpsSmMtU2NJa3FGWFFoZmpnRjhpQ0lhS1g2STMwLXcycC1UOXp6Qmdaa0FjVm1wQWpfcXp2VDZOeXBLVnY3VVh3WWllVDF4cm40Y0FiZ0tjTlNaMlhaS29iMXJXVFpvNnlyX0ZVUUJXVzUwS3ozQjk5eE55MkdGaUttQTNka2RCa3l3alBiLUdjSzNyZGZsWG94Nk1pb1FqdXg5c1Y1OXI5XzNkbUpINHJ6c2FObzl5Qnp2RktSLVJMZWcxV0hn%3Foc%3D5",
-      "category": "ai_hegemony",
-      "section_no": 6,
-      "section_title": "AI 패권 전쟁 & 반도체·전력 인프라 동향",
-      "section_icon": "🤖",
-      "importance_score": 55,
-      "badge_label": "⭐ 주요 파도",
-      "badge_class": "tier-wave",
-      "pub_date": "Thu, 19 Nov 2026 08:00:00 GMT",
-      "related_articles": [
-        {
-          "source": "Reuters",
-          "title_ko": "Tech Weekly: SpaceX and Tesla call it off; Nvidia misses a deadline",
-          "original_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1nTVVEdVBDNGc3UVU1VTczb1djQ2tiZEdVMGoxdjFQNTFNWDEwMVVjM2pSd1JJMkwxM1lVdXBjQnp2ZXhKR1oteUNneDhLX3VyemJiX2N6VjJKYXFndUpyOUlMem92Ums?oc=5",
-          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiZ0FVX3lxTE1nTVVEdVBDNGc3UVU1VTczb1djQ2tiZEdVMGoxdjFQNTFNWDEwMVVjM2pSd1JJMkwxM1lVdXBjQnp2ZXhKR1oteUNneDhLX3VyemJiX2N6VjJKYXFndUpyOUlMem92Ums%3Foc%3D5"
-        }
-      ],
-      "crawled_at": "2026-12-08 20:05:32"
+      "crawled_at": "2026-12-09 20:02:04"
     },
     {
       "source": "비즈워치",
       "title_ko": "엔비디아에 또 발목 잡힌 코스피…외국인 반도체 팔자에 하락",
       "title_en": "",
-      "summary_ko": "엔비디아에 또 발목 잡힌 코스피…외국인 반도체 팔자에 하락 비즈워치. 빅테크 AI 데이터센터 확장 사이클과 HBM 반도체 수요, 그리고 전력망·변압기·구리 등 핵심 인프라 및 원자재 공급 병목 현상과 밀접하게 연계된 이슈입니다. 비즈워치뿐만 아니라 www.twig24.com, 산경투데이 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
+      "summary_ko": "엔비디아에 또 발목 잡힌 코스피…외국인 반도체 팔자에 하락 비즈워치. 빅테크 AI 데이터센터 확장 사이클과 HBM 반도체 수요, 그리고 전력망·변압기·구리 등 핵심 인프라 및 원자재 공급 병목 현상과 밀접하게 연계된 이슈입니다. 비즈워치뿐만 아니라 산경투데이, www.ebn.co.kr 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
       "original_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE90ZVdCY0M5Y1l3eGpPYkVNX21RZHBPTjNjenlCc0VVLU91RjBvMlJiUnYycWxWODN2c1FYZDVWbXl2V3Q1cVgyb3VUZnFodkctZTZDYjFJclBXdDR0Z2NyTFg3dUVHcUJqU3c?oc=5",
       "translated_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE90ZVdCY0M5Y1l3eGpPYkVNX21RZHBPTjNjenlCc0VVLU91RjBvMlJiUnYycWxWODN2c1FYZDVWbXl2V3Q1cVgyb3VUZnFodkctZTZDYjFJclBXdDR0Z2NyTFg3dUVHcUJqU3c?oc=5",
       "category": "ai_hegemony",
@@ -1320,31 +1327,74 @@
       "pub_date": "Mon, 07 Dec 2026 01:23:02 GMT",
       "related_articles": [
         {
+          "source": "대전일보",
+          "title_ko": "코스피, 외국인·기관 매도에 1.8% 하락 출발… 삼성전자·SK하이닉스 약세",
+          "original_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1KM2h5MG1HRWttUFVFWGZGZFM1REdPRUdmY0ZBUjZLZlFqdU1odVBWNEgyLVNwT0Q2UEFJVV9GYW50X0gxaWlIcE8zWi1TX2NIck1HN3VVWkdDc25LeHdsMlVoQmpGRnpxcWVKNWlBWdIBc0FVX3lxTE80Q0RydUN0ZjNjSmlyMEhCbWFJTEMzZEpFT2hqbkU0YndER2RlX1BlZGdDYWpEeTdYS0s3RHM3TzRlR0s5MnBkVWptc3I5N1JOajU4MzZLajZxN2ZPQ1MxZExkQ0xLQzYydkpKVmJUOXdGRWs?oc=5",
+          "translated_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1KM2h5MG1HRWttUFVFWGZGZFM1REdPRUdmY0ZBUjZLZlFqdU1odVBWNEgyLVNwT0Q2UEFJVV9GYW50X0gxaWlIcE8zWi1TX2NIck1HN3VVWkdDc25LeHdsMlVoQmpGRnpxcWVKNWlBWdIBc0FVX3lxTE80Q0RydUN0ZjNjSmlyMEhCbWFJTEMzZEpFT2hqbkU0YndER2RlX1BlZGdDYWpEeTdYS0s3RHM3TzRlR0s5MnBkVWptc3I5N1JOajU4MzZLajZxN2ZPQ1MxZExkQ0xLQzYydkpKVmJUOXdGRWs?oc=5"
+        },
+        {
           "source": "뉴스핌",
           "title_ko": "[마감시황] AI 공포 이겨낸 코스피…외국인 1조 매도에도 2% 반등",
           "original_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE91Nnl3SW15Y3lRT1JWdkc5LWx5dzZQWFlmSC02UjhqYnhENEhlOWl5UFByZ2RWR3VJSDFDSjdLMmV5cXVXYmkyeTBKWVdHT3A4MDdUY2swcUdhSjhW?oc=5",
           "translated_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE91Nnl3SW15Y3lRT1JWdkc5LWx5dzZQWFlmSC02UjhqYnhENEhlOWl5UFByZ2RWR3VJSDFDSjdLMmV5cXVXYmkyeTBKWVdHT3A4MDdUY2swcUdhSjhW?oc=5"
         },
         {
+          "source": "www.ebn.co.kr",
+          "title_ko": "코스피, 외국인 9200억 순매도에 1.27% 하락…반도체주 약세",
+          "original_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9VME1hZEdDOTg1UDl6UU16bjgzWkczQURsUm9YTmRzMWJkcHloenBrZ01wLWFNN21wRkR2dldLM2QwM3JMNWM4OUFFakJjaENsdW43ZDRrSlBTNVdaQkcyb29CaG5LT29T?oc=5",
+          "translated_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9VME1hZEdDOTg1UDl6UU16bjgzWkczQURsUm9YTmRzMWJkcHloenBrZ01wLWFNN21wRkR2dldLM2QwM3JMNWM4OUFFakJjaENsdW43ZDRrSlBTNVdaQkcyb29CaG5LT29T?oc=5"
+        },
+        {
           "source": "산경투데이",
           "title_ko": "코스피, 외국인 매도에 5200선 붕괴…삼성전자·SK하이닉스 동반 약세",
           "original_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBybzFBQTd0S3Z1SFh3RDJwNThfZmhPNHRoRERSelNCcmhlNjIxa3RVanIwaUxzNmpBcnMtN2FFNUtMX0xvYTNYWW9NNkFBc0pPV3kwREx0Nl9PeWxWbzcySktveTRXbE5yNzNwNWVlN3XSAXRBVV95cUxNcmw0YmtYUW9DaHZKOU9mdVo4SkJQeVdvQnllU3Q2VjlzZDdiS3hYM3VHQktGU2NLb1VxS1ZqcE5VLVZjNVJWRmkxamM5blFSem4zNDQ5OHBTLVBnOGc3VnVoVVlkTGhrdzlxX3lQaDU2Yzl4eg?oc=5",
           "translated_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBybzFBQTd0S3Z1SFh3RDJwNThfZmhPNHRoRERSelNCcmhlNjIxa3RVanIwaUxzNmpBcnMtN2FFNUtMX0xvYTNYWW9NNkFBc0pPV3kwREx0Nl9PeWxWbzcySktveTRXbE5yNzNwNWVlN3XSAXRBVV95cUxNcmw0YmtYUW9DaHZKOU9mdVo4SkJQeVdvQnllU3Q2VjlzZDdiS3hYM3VHQktGU2NLb1VxS1ZqcE5VLVZjNVJWRmkxamM5blFSem4zNDQ5OHBTLVBnOGc3VnVoVVlkTGhrdzlxX3lQaDU2Yzl4eg?oc=5"
-        },
-        {
-          "source": "뉴스인",
-          "title_ko": "상승 출발한 코스피, 외국인·개인 매도에 하락 전환…AI 불안에 투자심리 흔들",
-          "original_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE14UUNOZDFPbDlicDZrUU1UakFrZGJtQ1BVdWtuVURpckcwR0htQTlPNUo5REVHQV96WUprS2gyRlU2aTZ2ejJ5MWkwdDRTOENhNUdYNDhhUmhZQVN0LTBvQ21WSElZVThnU05n?oc=5",
-          "translated_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE14UUNOZDFPbDlicDZrUU1UakFrZGJtQ1BVdWtuVURpckcwR0htQTlPNUo5REVHQV96WUprS2gyRlU2aTZ2ejJ5MWkwdDRTOENhNUdYNDhhUmhZQVN0LTBvQ21WSElZVThnU05n?oc=5"
-        },
-        {
-          "source": "www.twig24.com",
-          "title_ko": "[서울데이터랩]코스피, 외국인 순매도에 1% 넘게 하락 출발…반도체 약세에 시총 상위주 혼조",
-          "original_url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9wcVVYd0dNRVNxNk1xMTNlWk84TUtzUWhwNzFOQWNJaGZmc0NIQ3hfcjVjMU1VdFFLbXNIeldQZGpRWkNhWm5iMExYa3NmZ3B3SDh3Z3pyMG9fYm1NLUQ2cnhMSQ?oc=5",
-          "translated_url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9wcVVYd0dNRVNxNk1xMTNlWk84TUtzUWhwNzFOQWNJaGZmc0NIQ3hfcjVjMU1VdFFLbXNIeldQZGpRWkNhWm5iMExYa3NmZ3B3SDh3Z3pyMG9fYm1NLUQ2cnhMSQ?oc=5"
         }
       ],
-      "crawled_at": "2026-12-08 20:05:32"
+      "crawled_at": "2026-12-09 20:02:04"
+    },
+    {
+      "source": "Reuters",
+      "title_ko": "Bessent는 Nvidia가 새로운 CEO를 찾으려면 '회사 밖으로 나가야' 한다고 말합니다.",
+      "title_en": "Bessent says Nvidia must 'go outside the company' to find new CEO",
+      "summary_ko": "Bessent는 Nvidia가 새로운 CEO를 찾으려면 '회사 밖으로 나가야' 한다고 말합니다. 관련 핵심 동향이 발표되었습니다. 글로벌 AI 패권 경쟁 및 기술 인프라 공급망의 장기 구조적 변화(너울)를 반영하는 핵심 트렌드입니다. Reuters뿐만 아니라 Bloomberg, Reuters 등 주요 외신에서도 시장 파급력을 집중 분석하고 있습니다.",
+      "original_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNVGladEJOQmtqRldzTHdlQ25Fb3pCREJuYmthQTgzclB5Snl6WWFmaXdtWU1KU1NqVGhTZzIyakttSVpxR0p3MVlGU1pBcjhjRjVkVl9wNGU5OS1kOUJkeXRobzlOSjlMUkVPTWkxbmdib3Bna3ZoRVRoM1RybkQ2NE92ZWZTMjBuNF80a1lhVENxQUhTU2hkY0QzaTU0NGc?oc=5",
+      "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMinwFBVV95cUxNVGladEJOQmtqRldzTHdlQ25Fb3pCREJuYmthQTgzclB5Snl6WWFmaXdtWU1KU1NqVGhTZzIyakttSVpxR0p3MVlGU1pBcjhjRjVkVl9wNGU5OS1kOUJkeXRobzlOSjlMUkVPTWkxbmdib3Bna3ZoRVRoM1RybkQ2NE92ZWZTMjBuNF80a1lhVENxQUhTU2hkY0QzaTU0NGc%3Foc%3D5",
+      "category": "ai_hegemony",
+      "section_no": 6,
+      "section_title": "AI 패권 전쟁 & 반도체·전력 인프라 동향",
+      "section_icon": "🤖",
+      "importance_score": 50,
+      "badge_label": "⭐ 주요 파도",
+      "badge_class": "tier-wave",
+      "pub_date": "Sun, 15 Nov 2026 08:00:00 GMT",
+      "related_articles": [
+        {
+          "source": "Bloomberg",
+          "title_ko": "Nvidia는 Bessent가 개편을 요구함에 따라 CEO 검색에 대한 열기를 느낍니다.",
+          "original_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNS1ZOWlF3ZUlxWGYyZm9kX3NnZUsyNEpjYXhKaWMxY3hPbnRvSlJYeHc3ak9lejRYcHdmWjB2dk54cmMweklHdXdpVDdmRm9yNE91LWJKV2VoUC16bF9sdzRTM2NhWk5MMnBROXJ2UHA2SU0tSDNpeEZLZkxJZGg4T1laVHUyU1Fid0dtYjQ3c0tHMFRsOVp3TndoeEUzaElUSkxVT3hlOGQyZTVPZDF3emxB?oc=5",
+          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMisgFBVV95cUxNS1ZOWlF3ZUlxWGYyZm9kX3NnZUsyNEpjYXhKaWMxY3hPbnRvSlJYeHc3ak9lejRYcHdmWjB2dk54cmMweklHdXdpVDdmRm9yNE91LWJKV2VoUC16bF9sdzRTM2NhWk5MMnBROXJ2UHA2SU0tSDNpeEZLZkxJZGg4T1laVHUyU1Fid0dtYjQ3c0tHMFRsOVp3TndoeEUzaElUSkxVT3hlOGQyZTVPZDF3emxB%3Foc%3D5"
+        },
+        {
+          "source": "Reuters",
+          "title_ko": "미국, 중국 CEO가 Megaspeed와 협력하여 Nvidia 기술을 중국으로 이전했다고 주장",
+          "original_url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQTzhqakNycFR5ZUptM08yMXhSS001andsNzZfeDJ4ZmhFcllVQ0ljUlJFTzNqdU5kVk9HelZ1enVPdHVfLXc3UU9MdW9GY1ZqX3diTngzd2kxZmRMR2RicTU1ajltMmlBLUx2VVByWXZDV0JWUUxwS2pVdUs4WkFRYUdTVURjQWIyZHZETW12SFNSbHRNaUVrVEswak9JMTVUV0lvalNXMV9xZXpvRFlwcmlZSlpnQmFVSThjX3hFdw?oc=5",
+          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMivwFBVV95cUxQTzhqakNycFR5ZUptM08yMXhSS001andsNzZfeDJ4ZmhFcllVQ0ljUlJFTzNqdU5kVk9HelZ1enVPdHVfLXc3UU9MdW9GY1ZqX3diTngzd2kxZmRMR2RicTU1ajltMmlBLUx2VVByWXZDV0JWUUxwS2pVdUs4WkFRYUdTVURjQWIyZHZETW12SFNSbHRNaUVrVEswak9JMTVUV0lvalNXMV9xZXpvRFlwcmlZSlpnQmFVSThjX3hFdw%3Foc%3D5"
+        },
+        {
+          "source": "Reuters",
+          "title_ko": "엔비디아 스캔들 속에 미국 하원, 새로운 중국 기술 규제 법안 고려",
+          "original_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNdTlmVWN6MFZYQnpsb2pfSGlnd3phbi1wWXdRa3laYmYzV0dCZVg1dEZvdHZwMG1kMUtWZ05jMjhJa2dhVzJxS2xMalJ5SUFkZUVCcHNKNjBUZlhfeGk4cUU2LUl5Rl9OV214d2RncDBXSDAwdDE4OE5Kc2haN0Iya3d0RkVhU3VIQzA5N08yeGZXM2p3VWJsM3JyOHVCN1V1ZUJUZGZUSENKekZ1N3c?oc=5",
+          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMirgFBVV95cUxNdTlmVWN6MFZYQnpsb2pfSGlnd3phbi1wWXdRa3laYmYzV0dCZVg1dEZvdHZwMG1kMUtWZ05jMjhJa2dhVzJxS2xMalJ5SUFkZUVCcHNKNjBUZlhfeGk4cUU2LUl5Rl9OV214d2RncDBXSDAwdDE4OE5Kc2haN0Iya3d0RkVhU3VIQzA5N08yeGZXM2p3VWJsM3JyOHVCN1V1ZUJUZGZUSENKekZ1N3c%3Foc%3D5"
+        },
+        {
+          "source": "Bloomberg",
+          "title_ko": "프랭클린의 존슨은 엔비디아 스캔들이 '여성에 대한 걱정'을 만든다고 말했습니다",
+          "original_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOd1pybjNGUkx0SlctbGxMWWFwcHNzUVU4UUxtZGpOS2tEQ0VCRXRBVldQLTdaOHpMYzczRXY3U19Dd3hIcjJfWWFzLXJfTVNQd2R0R21GTVNCU1V0VFloOEJKMkRnanhWOWtteUFNaGcwR1REYU1uS215X3R4VW1NQXlfRFRZM05kMm5rRVBuVElYMzE3UHBpYXhjeXgtY3pyYnc2SEMyMWlDTWtZXzZCdEZOZw?oc=5",
+          "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiswFBVV95cUxOd1pybjNGUkx0SlctbGxMWWFwcHNzUVU4UUxtZGpOS2tEQ0VCRXRBVldQLTdaOHpMYzczRXY3U19Dd3hIcjJfWWFzLXJfTVNQd2R0R21GTVNCU1V0VFloOEJKMkRnanhWOWtteUFNaGcwR1REYU1uS215X3R4VW1NQXlfRFRZM05kMm5rRVBuVElYMzE3UHBpYXhjeXgtY3pyYnc2SEMyMWlDTWtZXzZCdEZOZw%3Foc%3D5"
+        }
+      ],
+      "crawled_at": "2026-12-09 20:02:08"
     }
   ]
 }
