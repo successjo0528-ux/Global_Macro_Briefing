@@ -1,5 +1,4 @@
 @echo off
-chcp 65001 > nul
 cd /d "%~dp0"
 title GitHub Push - Global Macro Briefing
 
@@ -21,7 +20,7 @@ echo [*] Staging all files...
 git add .
 
 echo [*] Committing...
-git commit -m "Deploy Global Macro Briefing full release with Heart Favorites and 6-Section Pipeline" >nul 2>&1
+git commit -m "Deploy Global Macro Briefing v3.0" >nul 2>&1
 
 echo.
 echo [*] Pushing to GitHub...
@@ -30,13 +29,12 @@ git push -u origin main
 if %errorlevel% equ 0 (
     echo.
     echo ========================================================
-    echo   [성공] GitHub 업로드가 완료되었습니다!
+    echo   [OK] GitHub upload completed!
     echo ========================================================
 ) else (
     echo.
     echo ========================================================
-    echo   [안내] GitHub 웹사이트에서 'Global_Macro_Briefing' 
-    echo   저장소를 생성한 후 다시 실행해주세요.
+    echo   [INFO] Please check repository permissions or remote status.
     echo ========================================================
 )
 

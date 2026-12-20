@@ -1,43 +1,68 @@
 /**
- * Global Macro Briefing - 6-Stage Sectional Application Logic
- * with Park Jong-hoon's Framework & Dedicated Keywords/Sources/Bookmarks Modals
+ * Global Macro Briefing v3.0 ("1분 모닝 브리핑")
+ * - Ultra-slim header + Search Drawer + Settings Popover
+ * - Top 3 Headlines quick jump
+ * - Core 9 (3x3 incl. Gold) / Full 19 Indicator Board with integrated Yield Gauges & FX Reference Bar
+ * - Scannable 2-line News Feed with category filter, importance filter, inline expand & clustering
+ * - Keywords / Sources / Bookmarks Modals & Dark Mode
  */
 
-// State
 let briefingData = null;
+let tickerMode = 'core'; // 'core' | 'all'
+let activeCat = 'all';
+let importantOnly = false;
+let feedViewMode = 'list'; // 'list' | 'summary'
 let searchQuery = '';
 let bookmarkedArticles = [];
 
+const CORE_IDS = ['us10y', 'kr_bond10y', 'usdkrw', 'tga', 'gold', 'usdjpy', 'sp500', 'sox', 'kospi'];
+
+const GROUP_META = {
+  macro: '🌐 글로벌 거시 & 유동성 (9종)',
+  us_market: '🇺🇸 미국 증시 & 변동성 (4종)',
+  korea_market: '🇰🇷 한국 증시 & 채권 (6종)'
+};
+
+const SECTION_SHORT_LABELS = {
+  fed_liquidity: '연준/유동성',
+  us_economy: '미국경제',
+  foreign_flows_korea: '외인/환율',
+  korea_economy: '국내경제',
+  ai_hegemony: 'AI/반도체'
+};
+
 // DOM Elements
 const tickerGrid = document.getElementById('tickerGrid');
-const gridFed = document.getElementById('gridFed');
-const gridUS = document.getElementById('gridUS');
-const gridForeign = document.getElementById('gridForeign');
-const gridKorea = document.getElementById('gridKorea');
-const gridAI = document.getElementById('gridAI');
-
-const countFed = document.getElementById('countFed');
-const countUS = document.getElementById('countUS');
-const countForeign = document.getElementById('countForeign');
-const countKorea = document.getElementById('countKorea');
-const countAI = document.getElementById('countAI');
-
+const topHeadlinesBox = document.getElementById('topHeadlinesBox');
+const newsFeedContainer = document.getElementById('newsFeedContainer');
+const hiddenMoverHint = document.getElementById('hiddenMoverHint');
 const marketDateBadge = document.getElementById('marketDateBadge');
 const lastUpdatedText = document.getElementById('lastUpdatedText');
+
+const searchToggleBtn = document.getElementById('searchToggleBtn');
+const searchDrawer = document.getElementById('searchDrawer');
 const searchInput = document.getElementById('searchInput');
 const clearSearchBtn = document.getElementById('clearSearchBtn');
 const themeToggleBtn = document.getElementById('themeToggleBtn');
+const settingsBtn = document.getElementById('settingsBtn');
+const settingsPopover = document.getElementById('settingsPopover');
 const refreshBtn = document.getElementById('refreshBtn');
-const navContainer = document.querySelector('.nav-container');
 
-// 1. Keywords Modal Elements
+const modeCoreBtn = document.getElementById('modeCoreBtn');
+const modeAllBtn = document.getElementById('modeAllBtn');
+const categoryPills = document.getElementById('categoryPills');
+const catCountAll = document.getElementById('catCountAll');
+const importantOnlyBtn = document.getElementById('importantOnlyBtn');
+const viewListBtn = document.getElementById('viewListBtn');
+const viewSummaryBtn = document.getElementById('viewSummaryBtn');
+
+// Modals
 const keywordsBtn = document.getElementById('keywordsBtn');
 const keywordsModal = document.getElementById('keywordsModal');
 const closeKeywordsModalBtn = document.getElementById('closeKeywordsModalBtn');
 const cancelKeywordsModalBtn = document.getElementById('cancelKeywordsModalBtn');
 const saveKeywordsBtn = document.getElementById('saveKeywordsBtn');
 const resetKeywordsBtn = document.getElementById('resetKeywordsBtn');
-
 const swellTagsContainer = document.getElementById('swellTags');
 const impactTagsContainer = document.getElementById('impactTags');
 const swellCountElem = document.getElementById('swellCount');
@@ -48,21 +73,18 @@ const addSwellBtn = document.getElementById('addSwellBtn');
 const addImpactBtn = document.getElementById('addImpactBtn');
 const thresholdInput = document.getElementById('thresholdInput');
 
-// 2. Sources Modal Elements
 const sourcesBtn = document.getElementById('sourcesBtn');
 const sourcesModal = document.getElementById('sourcesModal');
 const closeSourcesModalBtn = document.getElementById('closeSourcesModalBtn');
 const cancelSourcesModalBtn = document.getElementById('cancelSourcesModalBtn');
 const saveSourcesBtn = document.getElementById('saveSourcesBtn');
 const resetSourcesBtn = document.getElementById('resetSourcesBtn');
-
 const sourcesListContainer = document.getElementById('sourcesList');
 const sourcesCountElem = document.getElementById('sourcesCount');
 const newSourceNameInput = document.getElementById('newSourceName');
 const newSourceUrlInput = document.getElementById('newSourceUrl');
 const addSourceBtn = document.getElementById('addSourceBtn');
 
-// 3. Bookmarks Modal Elements
 const bookmarksBtn = document.getElementById('bookmarksBtn');
 const bookmarksModal = document.getElementById('bookmarksModal');
 const closeBookmarksModalBtn = document.getElementById('closeBookmarksModalBtn');
@@ -77,523 +99,477 @@ const clearAllBookmarksBtn = document.getElementById('clearAllBookmarksBtn');
 const DEFAULT_KEYWORDS_CONFIG = {
   score_threshold: 20,
   swell_keywords: [
-    "tga", "재무부 일반계정", "현금 잔고", "스콧 베센트", "베센트", "40조", "40 trillion",
-    "국가부채", "national debt", "부채 한도", "debt ceiling", "스테이블코인", "stablecoin",
-    "테더", "서클", "단기국채", "t-bills", "hbm", "엔비디아", "nvidia", "tsmc", "딥시크",
-    "deepseek", "전력망", "power grid", "변압기", "transformer", "smr", "원전",
-    "구리", "copper", "닥터 코퍼", "전력", "전력난", "전력 부족", "power shortage", "electricity",
-    "희토류", "히토류", "rare earth", "rare earths", "핵심광물", "critical minerals",
-    "그린란드", "greenland", "1500원", "1600원", "패권",
-    "이란", "iran", "호르무즈", "hormuz", "strait of hormuz", "중동", "middle east",
-    "우크라이나", "ukraine", "러시아 우크라이나", "russia ukraine", "지정학"
+    'tga', '재무부 일반계정', '현금 잔고', '스콧 베센트', '베센트', '40조', '40 trillion',
+    '국가부채', 'national debt', '부채 한도', 'debt ceiling', '스테이블코인', 'stablecoin',
+    '테더', '서클', '단기국채', 't-bills', 'hbm', '엔비디아', 'nvidia', 'tsmc', '딥시크',
+    'deepseek', '전력망', 'power grid', '변압기', 'transformer', 'smr', '원전',
+    '구리', 'copper', '닥터 코퍼', '전력', '전력난', '전력 부족', 'power shortage', 'electricity',
+    '희토류', '히토류', 'rare earth', 'rare earths', '핵심광물', 'critical minerals',
+    '그린란드', 'greenland', '1500원', '1600원', '패권',
+    '이란', 'iran', '호르무즈', 'hormuz', 'strait of hormuz', '중동', 'middle east',
+    '우크라이나', 'ukraine', '러시아 우크라이나', 'russia ukraine', '지정학'
   ],
   impact_keywords: [
-    "fomc", "금리 결정", "금리 인하", "금리 인상", "rate cut", "rate hike", "파월",
-    "powell", "긴급", "shock", "쇼크", "surprise", "서프라이즈", "사상 최대", "record high",
-    "경고", "warning", "폭등", "폭락", "crash", "surge", "순매도", "순매수", "외국인"
+    'fomc', '금리 결정', '금리 인하', '금리 인상', 'rate cut', 'rate hike', '파월',
+    'powell', '긴급', 'shock', '쇼크', 'surprise', '서프라이즈', '사상 최대', 'record high',
+    '경고', 'warning', '폭등', '폭락', 'crash', 'surge', '순매도', '순매수', '외국인'
   ]
 };
 
 const DEFAULT_SOURCES_CONFIG = [
-  {
-    "id": "fed_official",
-    "name": "🏛️ 미국 연방준비제도 (Federal Reserve)",
-    "website": "https://www.federalreserve.gov",
-    "domain": "federalreserve.gov",
-    "description": "연준 공식 성명서, 통화정책 결정문, 파월 의장 연설문 및 베이지북",
-    "enabled": true
-  },
-  {
-    "id": "ny_fed",
-    "name": "📑 뉴욕 연방준비은행 (NY Fed Liberty Street)",
-    "website": "https://libertystreeteconomics.newyorkfed.org",
-    "domain": "libertystreeteconomics.newyorkfed.org",
-    "description": "뉴욕 연은 유동성, 재정적자, 국채 시장 심층 연구 리포트",
-    "enabled": true
-  },
-  {
-    "id": "bloomberg",
-    "name": "🌐 Bloomberg (블룸버그)",
-    "website": "https://www.bloomberg.com",
-    "domain": "bloomberg.com",
-    "description": "글로벌 1티어 경제 매체 (거시경제, 연준 금리, 채권, 원자재, 빅테크)",
-    "enabled": true
-  },
-  {
-    "id": "reuters",
-    "name": "🌐 Reuters (로이터 통신)",
-    "website": "https://www.reuters.com",
-    "domain": "reuters.com",
-    "description": "글로벌 통화정책, 중앙은행 금리 결정, 지정학 긴급 속보",
-    "enabled": true
-  },
-  {
-    "id": "wsj",
-    "name": "🇺🇸 Wall Street Journal (월스트리트저널)",
-    "website": "https://www.wsj.com",
-    "domain": "wsj.com",
-    "description": "미국 실물 경제, 40조 달러 국가부채, 재무부 국채 발행(QRA), 기업 동향",
-    "enabled": true
-  },
-  {
-    "id": "cnbc",
-    "name": "📺 CNBC (미국 CNBC)",
-    "website": "https://www.cnbc.com",
-    "domain": "cnbc.com",
-    "description": "미국 금융시장 실시간 거시, 채권수익률, 환율, 고용/소비자물가(CPI)",
-    "enabled": true
-  },
-  {
-    "id": "ft",
-    "name": "🇬🇧 Financial Times (파이낸셜타임스)",
-    "website": "https://www.ft.com",
-    "domain": "ft.com",
-    "description": "영국/유럽 및 글로벌 매크로 경제, 국제 금융시장 심층 분석",
-    "enabled": true
-  },
-  {
-    "id": "economist",
-    "name": "🇬🇧 The Economist (이코노미스트)",
-    "website": "https://www.economist.com",
-    "domain": "economist.com",
-    "description": "글로벌 매크로 메가트렌드, 지정학 구조 분석 및 경제 전망",
-    "enabled": true
-  },
-  {
-    "id": "nytimes_biz",
-    "name": "📰 New York Times Business (뉴욕타임스)",
-    "website": "https://www.nytimes.com/section/business",
-    "domain": "nytimes.com",
-    "description": "미국 경제정책, 무역 갈등, 테크 산업 규제 및 거시 트렌드",
-    "enabled": true
-  },
-  {
-    "id": "ecb",
-    "name": "🇪🇺 ECB (유럽중앙은행)",
-    "website": "https://www.ecb.europa.eu",
-    "domain": "ecb.europa.eu",
-    "description": "유로존 기준금리 결정, 유럽 물가 및 통화정책 공식 발표",
-    "enabled": true
-  },
-  {
-    "id": "boj",
-    "name": "🇯🇵 BOJ (일본은행)",
-    "website": "https://www.boj.or.jp",
-    "domain": "boj.or.jp",
-    "description": "일본은행 금리 결정, 엔화 정책, 엔캐리 트레이드 관련 공식 발표",
-    "enabled": true
-  },
-  {
-    "id": "nikkei",
-    "name": "🇯🇵 Nikkei Asia (닛케이 아시아)",
-    "website": "https://asia.nikkei.com",
-    "domain": "asia.nikkei.com",
-    "description": "아시아 경제, 글로벌 반도체/HBM 공급망, 아시아 환율 동향",
-    "enabled": true
-  },
-  {
-    "id": "caixin",
-    "name": "🇨🇳 Caixin Global (중국 차이신)",
-    "website": "https://www.caixinglobal.com",
-    "domain": "caixinglobal.com",
-    "description": "중국 실물 경제지표, 부동산 부채, 통화정책 및 금융시장 전문",
-    "enabled": true
-  },
-  {
-    "id": "scmp",
-    "name": "🇨🇳 SCMP (사우스차이나모닝포스트)",
-    "website": "https://www.scmp.com",
-    "domain": "scmp.com",
-    "description": "중국 거시경제, 미중 기술/원자재 패권 갈등, 위안화 환율",
-    "enabled": true
-  },
-  {
-    "id": "goldman_sachs",
-    "name": "📊 Goldman Sachs Research (골드만삭스)",
-    "website": "https://www.goldmansachs.com/insights",
-    "domain": "goldmansachs.com",
-    "description": "월가 대표 투자은행 글로벌 거시 전망 및 섹터별 인사이트 리포트",
-    "enabled": true
-  },
-  {
-    "id": "imf",
-    "name": "🌐 IMF (국제통화기금)",
-    "website": "https://www.imf.org",
-    "domain": "imf.org",
-    "description": "글로벌 금융안정 보고서(GFSR), 세계 경제성장률 전망(WEO)",
-    "enabled": true
-  },
-  {
-    "id": "bis",
-    "name": "🌐 BIS (국제결제은행)",
-    "website": "https://www.bis.org",
-    "domain": "bis.org",
-    "description": "중앙은행들의 중앙은행, 글로벌 잉여 유동성 및 은행 건전성 분석",
-    "enabled": true
-  },
-  {
-    "id": "bok",
-    "name": "🏛️ 한국은행 (Bank of Korea)",
-    "website": "https://www.bok.or.kr",
-    "domain": "bok.or.kr",
-    "description": "금융통화위원회 기준금리 결정, 국내 경제전망 및 통화신용정책 보고서",
-    "enabled": true
-  },
-  {
-    "id": "einfomax",
-    "name": "🇰🇷 연합인포맥스",
-    "website": "https://news.einfomax.co.kr",
-    "domain": "einfomax.co.kr",
-    "description": "외환(달러/원), 채권 금리, 외국인 순매수/선물 수급 실시간 전문",
-    "enabled": true
-  },
-  {
-    "id": "hankyung",
-    "name": "🇰🇷 한국경제신문 (한경)",
-    "website": "https://www.hankyung.com",
-    "domain": "hankyung.com",
-    "description": "국내외 증시, 반도체/수출입, 거시경제 및 부동산/가계부채 동향",
-    "enabled": true
-  },
-  {
-    "id": "mk",
-    "name": "🇰🇷 매일경제신문 (매경)",
-    "website": "https://www.mk.co.kr",
-    "domain": "mk.co.kr",
-    "description": "국내외 거시경제, 외환 및 증시, 기업 투자 사이클 심층 보도",
-    "enabled": true
-  },
-  {
-    "id": "yna",
-    "name": "🇰🇷 연합뉴스 (경제/금융)",
-    "website": "https://www.yna.co.kr",
-    "domain": "yna.co.kr",
-    "description": "국내 수출입 펀더멘털, 소비자물가(CPI), 정부 경제재정 정책 속보",
-    "enabled": true
-  },
-  {
-    "id": "chosunbiz",
-    "name": "🇰🇷 조선비즈",
-    "website": "https://biz.chosun.com",
-    "domain": "chosunbiz.com",
-    "description": "국내외 거시경제, IT/반도체 산업, 금융 및 글로벌 공급망",
-    "enabled": true
-  },
-  {
-    "id": "the_information",
-    "name": "🤖 The Information / Tech (실리콘밸리 테크)",
-    "website": "https://www.theinformation.com",
-    "domain": "theinformation.com",
-    "description": "글로벌 AI 빅테크, AI 칩(GPU/HBM), 데이터센터 전력 인프라 특종 보도",
-    "enabled": true
-  }
+  { id: 'fed_official', name: '🏛️ 미국 연방준비제도 (Fed)', website: 'https://www.federalreserve.gov', domain: 'federalreserve.gov', description: '연준 공식 성명서·연설문', enabled: true },
+  { id: 'bloomberg', name: '🌐 Bloomberg (블룸버그)', website: 'https://www.bloomberg.com', domain: 'bloomberg.com', description: '글로벌 거시·채권·원자재·빅테크', enabled: true },
+  { id: 'reuters', name: '🌐 Reuters (로이터)', website: 'https://www.reuters.com', domain: 'reuters.com', description: '중앙은행·통화정책·지정학 속보', enabled: true },
+  { id: 'wsj', name: '🇺🇸 Wall Street Journal (WSJ)', website: 'https://www.wsj.com', domain: 'wsj.com', description: '미국 실물경제·국가부채·재무부', enabled: true },
+  { id: 'cnbc', name: '📺 CNBC', website: 'https://www.cnbc.com', domain: 'cnbc.com', description: '미국 금융시장·물가·고용 공식 RSS', enabled: true },
+  { id: 'ft', name: '🇬🇧 Financial Times (FT)', website: 'https://www.ft.com', domain: 'ft.com', description: '글로벌 매크로·국제 금융 심층 분석', enabled: true },
+  { id: 'marketwatch', name: '📊 MarketWatch', website: 'https://www.marketwatch.com', domain: 'marketwatch.com', description: '미국 증시·채권 실시간 동향', enabled: true },
+  { id: 'einfomax', name: '🇰🇷 연합인포맥스', website: 'https://news.einfomax.co.kr', domain: 'einfomax.co.kr', description: '외환·채권·외국인 수급 전문', enabled: true },
+  { id: 'hankyung', name: '🇰🇷 한국경제', website: 'https://www.hankyung.com', domain: 'hankyung.com', description: '국내외 증시·반도체·거시경제', enabled: true },
+  { id: 'mk', name: '🇰🇷 매일경제', website: 'https://www.mk.co.kr', domain: 'mk.co.kr', description: '국내외 경제·증권 공식 RSS', enabled: true },
+  { id: 'yna', name: '🇰🇷 연합뉴스 경제', website: 'https://www.yna.co.kr', domain: 'yna.co.kr', description: '수출입·물가·정책 공식 RSS', enabled: true },
+  { id: 'chosunbiz', name: '🇰🇷 조선비즈', website: 'https://biz.chosun.com', domain: 'chosunbiz.com', description: '국내외 거시·IT/반도체 산업', enabled: true }
 ];
 
 let currentKeywordsConfig = JSON.parse(JSON.stringify(DEFAULT_KEYWORDS_CONFIG));
 let currentSourcesConfig = JSON.parse(JSON.stringify(DEFAULT_SOURCES_CONFIG));
 
-// SVG Sparkline Generator
-function generateSparklineSVG(history, status) {
-  if (!history || history.length < 2) return '';
+// Helpers
+function escapeHtml(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
-  const min = Math.min(...history);
-  const max = Math.max(...history);
-  const range = max - min === 0 ? 1 : max - min;
-  const width = 240;
-  const height = 28;
-  const padding = 2;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
 
-  const points = history.map((val, idx) => {
-    const x = padding + (idx / (history.length - 1)) * (width - padding * 2);
-    const y = height - padding - ((val - min) / range) * (height - padding * 2);
-    return `${x.toFixed(1)},${y.toFixed(1)}`;
-  }).join(' ');
+function formatUpdatedPill(updatedAt, dateStr) {
+  if (!updatedAt) return '갱신 정보 없음';
+  const m = updatedAt.match(/^(\d{4})-(\d{2})-(\d{2})\s+(\d{2}:\d{2})/);
+  if (!m) return updatedAt;
+  const weekdayMatch = (dateStr || '').match(/\(([월화수목금토일])\)/);
+  const wd = weekdayMatch ? ` ${weekdayMatch[1]}` : '';
+  return `${m[2]}.${m[3]}${wd} · ${m[4]} 갱신`;
+}
 
-  let strokeColor = '#64748b';
-  if (status === 'up') strokeColor = '#dc2626';
-  if (status === 'down') strokeColor = '#2563eb';
+function formatRelativeTime(item) {
+  if (item.pub_ts) {
+    const diffSec = Math.max(0, Math.floor(Date.now() / 1000) - item.pub_ts);
+    const diffMin = Math.floor(diffSec / 60);
+    if (diffMin < 5) return '방금 전';
+    if (diffMin < 60) return `${diffMin}분 전`;
+    const diffHr = Math.floor(diffMin / 60);
+    if (diffHr < 24) return `${diffHr}시간 전`;
+    if (item.pub_kst) {
+      const m = item.pub_kst.match(/^\d{4}-(\d{2})-(\d{2})\s+(\d{2}:\d{2})/);
+      if (m) return `${m[1]}.${m[2]} ${m[3]}`;
+    }
+    return `${Math.floor(diffHr / 24)}일 전`;
+  }
+  if (item.pub_kst) return item.pub_kst.slice(5);
+  return item.pub_date ? item.pub_date.slice(0, 16) : '';
+}
+
+function isDomesticKorean(item) {
+  const src = (item.source || '').toLowerCase();
+  const domesticKeywords = [
+    '한국경제', '매일경제', '연합뉴스', '연합인포맥스', '조선비즈', '조선일보',
+    '한국은행', '한경', '매경', '인포맥스', '뉴스핌', '머니투데이', '경향신문', '한겨레', '서울경제'
+  ];
+  if (domesticKeywords.some(k => src.includes(k))) return true;
+  if ((item.original_url || '').includes('.kr')) return true;
+  if (!item.title_en || item.translated_url === item.original_url) return true;
+  return false;
+}
+
+// =========================================================================
+// 1. Indicators Rendering (Core 9 in 3x3 / Full 19 Grouped)
+// =========================================================================
+function renderYieldGauge(price, isKorea) {
+  const min = isKorea ? 3.0 : 3.5;
+  const max = 5.5;
+  const zones = isKorea ? [4.0, 4.5, 5.0] : [4.2, 4.5, 5.0];
+  const span = max - min;
+  const toPct = v => Math.max(0, Math.min(100, ((v - min) / span) * 100));
+  const p1 = toPct(zones[0]);
+  const p2 = toPct(zones[1]);
+  const p3 = toPct(zones[2]);
+  const dotPos = toPct(price);
+
+  let label = '';
+  let rangeText = '';
+  if (isKorea) {
+    if (price < 4.0) label = '안정 <4.0%';
+    else if (price < 4.5) label = '경계 4.0~4.5%';
+    else if (price < 5.0) label = '대피 4.5~5.0%';
+    else label = '위기 5.0%+';
+    rangeText = '경계 4.0%';
+  } else {
+    if (price < 4.2) label = '안정 <4.2%';
+    else if (price < 4.5) label = '적정 4.2~4.5%';
+    else if (price < 5.0) label = '주의 4.5~5.0%';
+    else label = '경계 5.0%+';
+    rangeText = '경계 5.0%';
+  }
 
   return `
-    <div class="sparkline-wrap">
-      <svg class="sparkline-svg" viewBox="0 0 ${width} ${height}">
-        <polyline
-          fill="none"
-          stroke="${strokeColor}"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          points="${points}"
-        />
-      </svg>
+    <div class="yield-gauge-wrap">
+      <div class="yield-gauge-bar" aria-hidden="true">
+        <div class="gauge-seg safe" style="width:${p1.toFixed(1)}%"></div>
+        <div class="gauge-seg normal" style="width:${(p2 - p1).toFixed(1)}%"></div>
+        <div class="gauge-seg warn" style="width:${(p3 - p2).toFixed(1)}%"></div>
+        <div class="gauge-seg alert" style="width:${(100 - p3).toFixed(1)}%"></div>
+        <span class="gauge-dot" style="left:${dotPos.toFixed(1)}%"></span>
+      </div>
+      <div class="yield-gauge-caption">
+        <span>${escapeHtml(label)}</span>
+        <span>${escapeHtml(rangeText)}</span>
+      </div>
     </div>
   `;
 }
 
-// 1. Render Section 1: Financial Indicators (Grouped)
-const GROUP_META = {
-  macro: {
-    title: "🌐 1-1. 글로벌 거시 & 유동성 핵심 지표",
-    desc: "미국 단기국채, 10년물(신호등), 30년물, 달러인덱스, 달러/엔 환율, 금, 유가, 비트코인, TGA 잔고 (9종)"
-  },
-  us_market: {
-    title: "🇺🇸 1-2. 미국 증시 & 반도체 / 변동성",
-    desc: "S&P 500, 나스닥 100, 필라델피아 반도체, VIX 공포지수 (4종)"
-  },
-  korea_market: {
-    title: "🇰🇷 1-3. 한국 증시 & 금융 지표 (외국인 수급)",
-    desc: "원/달러 환율(신호등), 코스피, 코스닥, 국고채 3년물, 국고채 10년물, MSCI 한국 ETF (6종)"
-  }
-};
+function renderFxRef(price, fxAvg) {
+  const avg1y = fxAvg.avg_1y || price;
+  const avg3y = fxAvg.avg_3y || price;
+  const min = Math.min(price, avg3y, avg1y) - 40;
+  const max = Math.max(price, avg3y, avg1y) + 40;
+  const span = Math.max(1, max - min);
+  const toPct = v => Math.max(2, Math.min(98, ((v - min) / span) * 100));
 
-function renderSingleTickerCard(ind) {
-  let statusClass = 'flat';
-  let statusIcon = '─';
-  let changeSign = '';
-
-  if (ind.status === 'up') {
-    statusClass = 'up';
-    statusIcon = '▲';
-    changeSign = '+';
-  } else if (ind.status === 'down') {
-    statusClass = 'down';
-    statusIcon = '▼';
-    changeSign = '';
-  }
-
-  const sparkline = generateSparklineSVG(ind.history, ind.status);
-  const chartUrl = ind.chart_url || `https://finance.yahoo.com/quote/${encodeURIComponent(ind.symbol)}/`;
-
-  let extraBadgeHTML = '';
-  if (ind.fx_averages) {
-    extraBadgeHTML = `
-      <div class="fx-avg-row" title="박종훈 환전 기준선 (1년 평균: ${ind.fx_averages.avg_1y.toFixed(1)}원 / 3년 평균: ${ind.fx_averages.avg_3y.toFixed(1)}원)">
-        <span class="avg-tag">1년 평균 <strong>${ind.fx_averages.avg_1y.toFixed(1)}원</strong></span>
-        <span class="avg-tag">3년 평균 <strong>${ind.fx_averages.avg_3y.toFixed(1)}원</strong></span>
-      </div>
-    `;
-  } else if (ind.yield_signal) {
-    extraBadgeHTML = `
-      <div class="fx-signal-badge level-${ind.yield_signal.level}" title="${ind.yield_signal.desc}">
-        ${ind.yield_signal.tag}
-      </div>
-    `;
-  }
+  const diff3y = price - avg3y;
+  const diffSign = diff3y >= 0 ? '+' : '';
+  const text = `3년선 ${avg3y.toFixed(0)}원 (${diffSign}${diff3y.toFixed(1)}) · 1년선 ${avg1y.toFixed(0)}원`;
 
   return `
-    <a href="${chartUrl}" target="_blank" rel="noopener noreferrer" class="ticker-card" title="클릭 시 일봉·주봉·월봉·연봉 인터랙티브 상세 차트 열기">
-      <div>
-        <div class="ticker-top">
-          <span class="ticker-name">${ind.name_ko}</span>
-          <div class="ticker-symbol-wrap">
-            <span class="ticker-symbol">${ind.symbol}</span>
-            <span class="external-icon">↗</span>
-          </div>
-        </div>
-        <div class="ticker-price-row">
-          <span class="ticker-price">${ind.display_price}</span>
-          <div class="price-change-col">
-            <span class="period-tag">전일대비</span>
-            <span class="change-pill ${statusClass}">
-              ${statusIcon} ${changeSign}${ind.change_percent.toFixed(2)}%
-            </span>
-          </div>
-        </div>
-        ${extraBadgeHTML}
-        <div class="sparkline-header">
-          <span>최근 7일 추세</span>
-          <span class="chart-link-hint">상세 차트 열기 ↗</span>
-        </div>
-        ${sparkline}
+    <div class="yield-gauge-wrap">
+      <div class="fx-ref-bar" aria-hidden="true">
+        <span class="fx-ref-tick" style="left:${toPct(avg3y).toFixed(1)}%" title="3년 평균선"></span>
+        <span class="fx-ref-tick" style="left:${toPct(avg1y).toFixed(1)}%" title="1년 평균선"></span>
+        <span class="fx-ref-dot" style="left:${toPct(price).toFixed(1)}%"></span>
       </div>
-      <div class="ticker-desc">${ind.description}</div>
+      <span class="tile-sub">${escapeHtml(text)}</span>
+    </div>
+  `;
+}
+
+function renderSingleTickerTile(ind) {
+  const dataOk = ind.data_ok !== false && ind.display_price && ind.display_price !== '--';
+  const pct = Number(ind.change_percent || 0);
+  const status = ind.status || 'flat';
+  const arrow = status === 'up' ? '▲' : (status === 'down' ? '▼' : '─');
+  const sign = status === 'up' && pct > 0 ? '+' : '';
+  const isSharp = dataOk && Math.abs(pct) >= 2.0;
+
+  let alertClass = '';
+  let badgeHTML = `<span class="tile-symbol-muted">${escapeHtml(ind.symbol)}</span>`;
+
+  if (dataOk && ind.yield_signal) {
+    const lvl = ind.yield_signal.level;
+    if (lvl === 'warn' || lvl === 'normal') alertClass = ind.id === 'kr_bond10y' ? 'alert-caution' : (lvl === 'warn' ? 'alert-warn' : 'alert-caution');
+    if (lvl === 'alert' || lvl === 'emergency') alertClass = 'alert-emergency';
+    const badgeCls = lvl === 'alert' || lvl === 'emergency' ? 'alert' : lvl;
+    badgeHTML = `<span class="tile-badge ${badgeCls}">${escapeHtml(ind.yield_signal.tag)}</span>`;
+  } else if (dataOk && ind.fx_averages && ind.price) {
+    const { avg_1y, avg_3y } = ind.fx_averages;
+    if (avg_3y && ind.price < avg_3y) {
+      alertClass = 'alert-info';
+      badgeHTML = `<span class="tile-badge info">🔵 3년선 하회</span>`;
+    } else if (avg_1y && ind.price > avg_1y) {
+      alertClass = 'alert-warn';
+      badgeHTML = `<span class="tile-badge warn">🟠 1년선 상회</span>`;
+    }
+  } else if (isSharp) {
+    alertClass = status === 'down' ? 'alert-move-down' : 'alert-move-up';
+    const sCls = status === 'down' ? 'sharp-down' : 'sharp-up';
+    const sLbl = status === 'down' ? '▼ 급락' : '▲ 급등';
+    badgeHTML = `<span class="tile-badge ${sCls}">${sLbl}</span>`;
+  }
+
+  let bottomHTML = '';
+  if (!dataOk) {
+    bottomHTML = `<span class="tile-sub">데이터 수집 실패 (클릭해 확인)</span>`;
+  } else if (ind.has_yield_signal || ind.has_kr_yield_signal) {
+    bottomHTML = renderYieldGauge(Number(ind.price), Boolean(ind.has_kr_yield_signal));
+  } else if (ind.fx_averages && ind.price) {
+    bottomHTML = renderFxRef(Number(ind.price), ind.fx_averages);
+  } else if (ind.prev_display && ind.prev_display !== '--') {
+    const chgVal = Number(ind.change || 0);
+    const chgPrefix = chgVal > 0 ? '+' : '';
+    const suffix = ind.record_date ? ` · ${ind.record_date.slice(5)}` : '';
+    bottomHTML = `<span class="tile-sub">전일 ${escapeHtml(ind.prev_display)} (${chgPrefix}${chgVal.toFixed(ind.id === 'tga' ? 1 : 2)}${escapeHtml(suffix)})</span>`;
+  } else {
+    bottomHTML = `<span class="tile-sub">${escapeHtml(ind.description || '')}</span>`;
+  }
+
+  const nameLabel = ind.name_short || ind.name_ko;
+  const chartUrl = ind.chart_url || `https://finance.yahoo.com/quote/${encodeURIComponent(ind.symbol)}/`;
+
+  return `
+    <a href="${escapeHtml(chartUrl)}" target="_blank" rel="noopener noreferrer" class="ticker-tile ${alertClass}" title="${escapeHtml(ind.description || '')}">
+      <div class="tile-top">
+        <span class="tile-name">${escapeHtml(nameLabel)}</span>
+        ${badgeHTML}
+      </div>
+      <div class="tile-mid">
+        <span class="tile-price">${dataOk ? escapeHtml(ind.display_price) : '--'}</span>
+        <span class="tile-delta ${status}">${dataOk ? `${arrow} ${sign}${pct.toFixed(2)}%` : '─'}</span>
+      </div>
+      <div class="tile-bottom">
+        ${bottomHTML}
+      </div>
     </a>
   `;
 }
 
 function renderIndicators(indicators) {
   if (!indicators || indicators.length === 0) {
-    tickerGrid.innerHTML = '<div class="empty-state">표시할 지표 데이터가 없습니다.</div>';
+    tickerGrid.innerHTML = '<div class="empty-msg">표시할 지표 데이터가 없습니다.</div>';
     return;
   }
 
-  const groups = ['macro', 'us_market', 'korea_market'];
-  
-  tickerGrid.innerHTML = groups.map(grpKey => {
-    const groupItems = indicators.filter(ind => ind.group === grpKey || (!ind.group && grpKey === 'macro'));
-    if (groupItems.length === 0) return '';
+  if (tickerMode === 'core') {
+    const coreList = CORE_IDS.map(id => indicators.find(i => i.id === id)).filter(Boolean);
+    const hiddenAlerts = indicators.filter(i => {
+      if (CORE_IDS.includes(i.id) || i.data_ok === false) return false;
+      return Math.abs(Number(i.change_percent || 0)) >= 2.0;
+    });
 
-    const meta = GROUP_META[grpKey] || { title: grpKey, desc: '' };
+    if (hiddenMoverHint) {
+      if (hiddenAlerts.length > 0) {
+        const text = hiddenAlerts.map(i => {
+          const pct = Number(i.change_percent || 0);
+          return `${i.name_short || i.name_ko} ${pct > 0 ? '+' : ''}${pct.toFixed(2)}%`;
+        }).join(' · ');
+        hiddenMoverHint.textContent = `나머지 중 ${text}`;
+        hiddenMoverHint.style.display = 'inline-flex';
+      } else {
+        hiddenMoverHint.style.display = 'none';
+      }
+    }
 
-    return `
-      <div class="ticker-subgroup">
-        <div class="subgroup-header">
-          <h3 class="subgroup-title">${meta.title}</h3>
-          <span class="subgroup-desc">${meta.desc}</span>
+    tickerGrid.innerHTML = `<div class="ticker-compact-grid">${coreList.map(renderSingleTickerTile).join('')}</div>`;
+  } else {
+    if (hiddenMoverHint) hiddenMoverHint.style.display = 'none';
+    const groups = ['macro', 'us_market', 'korea_market'];
+    tickerGrid.innerHTML = groups.map(grpKey => {
+      const items = indicators.filter(ind => (ind.group || 'macro') === grpKey);
+      if (items.length === 0) return '';
+      return `
+        <div class="ticker-group-block">
+          <div class="ticker-group-label">${escapeHtml(GROUP_META[grpKey] || grpKey)}</div>
+          <div class="ticker-compact-grid">${items.map(renderSingleTickerTile).join('')}</div>
         </div>
-        <div class="ticker-cards-grid">
-          ${groupItems.map(renderSingleTickerCard).join('')}
-        </div>
-      </div>
-    `;
-  }).join('');
+      `;
+    }).join('');
+  }
 }
 
-// Check if source or article is domestic Korean
-function isDomesticKorean(item) {
-  const src = (item.source || '').toLowerCase();
-  const domesticKeywords = [
-    '한국경제', '매일경제', '연합뉴스', '연합인포맥스', '조선비즈', '조선일보',
-    '한국은행', '국내', '한경', '매경', '인포맥스', '뉴스핌', 'ls증권', '증권', '하이닉스', '삼성'
-  ];
-  if (domesticKeywords.some(k => src.includes(k))) return true;
-  // If original URL is from .kr domain
-  if ((item.original_url || '').includes('.kr') || (item.original_url || '').includes('co.kr')) return true;
-  // If no English title exists or translated_url equals original_url
-  if (!item.title_en || item.translated_url === item.original_url) return true;
-  return false;
-}
-
-// Render News Card HTML
-function createNewsCardHTML(item) {
-  const isDirectKo = isDomesticKorean(item);
-  const hasEnTitle = !isDirectKo && item.title_en && item.title_en !== item.title_ko;
-  const badgeClass = item.badge_class || 'tier-check';
-  const badgeLabel = item.badge_label || '📌 체크';
-
-  const isBookmarked = bookmarkedArticles.some(b => b.original_url === item.original_url);
-
-  // Related combined articles from other publishers (Collapsed by default)
-  let relatedBoxHTML = '';
-  if (item.related_articles && item.related_articles.length > 0) {
-    relatedBoxHTML = `
-      <div class="related-articles-box">
-        <button class="related-toggle-btn" onclick="toggleRelatedArticles(this)" type="button">
-          <div class="related-btn-left">
-            <span class="related-icon">📰</span>
-            <span class="related-btn-title">함께 묶인 타 언론사 보도</span>
-            <span class="related-count-badge">+${item.related_articles.length}개 매체</span>
-          </div>
-          <span class="toggle-arrow">▾ 펼쳐보기</span>
-        </button>
-        <div class="related-items-list" style="display: none;">
-          ${item.related_articles.map(rel => {
-            const isRelKo = (rel.translated_url === rel.original_url) || isDomesticKorean(rel);
-            const targetUrl = isRelKo ? rel.original_url : rel.translated_url;
-            return `
-              <div class="related-item-row">
-                <span class="related-item-source">${rel.source}</span>
-                <a href="${targetUrl}" target="_blank" rel="noopener noreferrer" class="related-item-link" title="클릭 시 기사 열기">
-                  ${rel.title_ko} <span style="font-size:0.7rem; color:var(--text-muted);">↗</span>
-                </a>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      </div>
-    `;
+// =========================================================================
+// 2. Top 3 Headlines & Scannable 2-Line News Feed
+// =========================================================================
+function renderTop3(newsList) {
+  if (!topHeadlinesBox) return;
+  if (!newsList || newsList.length === 0) {
+    topHeadlinesBox.innerHTML = '<div class="empty-msg" style="padding:10px;">오늘 수집된 핵심 뉴스가 없습니다.</div>';
+    return;
   }
 
+  const sorted = [...newsList].sort((a, b) => (b.rank_score || b.importance_score || 0) - (a.rank_score || a.importance_score || 0));
+  const top3 = sorted.slice(0, 3);
+
+  topHeadlinesBox.innerHTML = top3.map((item, idx) => `
+    <button class="top-headline-btn" onclick="jumpToNews('${encodeURIComponent(item.original_url)}')" type="button">
+      <span class="rank-num">${idx + 1}</span>
+      <span class="top-headline-text">${escapeHtml(item.title_ko)}</span>
+      <span class="top-headline-src">${escapeHtml(item.source)} · ${escapeHtml(formatRelativeTime(item))}</span>
+    </button>
+  `).join('');
+}
+
+window.jumpToNews = function(encodedUrl) {
+  const url = decodeURIComponent(encodedUrl);
+  activeCat = 'all';
+  importantOnly = false;
+  syncFilterUI();
+  renderNewsSections();
+
+  const rows = newsFeedContainer.querySelectorAll('.news-row');
+  for (const row of rows) {
+    if (row.dataset.url === url) {
+      row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      row.classList.add('flash-highlight');
+      setTimeout(() => row.classList.remove('flash-highlight'), 1400);
+      break;
+    }
+  }
+};
+
+function createNewsRowHTML(item, idx) {
+  const isDirectKo = isDomesticKorean(item);
+  const hasEnTitle = !isDirectKo && item.title_en && item.title_en !== item.title_ko;
+  const hasSummary = Boolean(item.summary_ko && item.summary_ko.trim().length > 0);
+  const badgeClass = item.badge_class || 'tier-check';
+  const badgeLabel = (item.badge_label || '체크').replace('특급 너울', '너울').replace('주요 파도', '파도').replace('📌 ', '');
+  const isBookmarked = bookmarkedArticles.some(b => b.original_url === item.original_url);
+  const relList = Array.isArray(item.related_articles) ? item.related_articles : [];
+  const secLabel = SECTION_SHORT_LABELS[item.category] || item.section_title || '';
+  const tagsHTML = Array.isArray(item.tags) && item.tags.length > 0
+    ? item.tags.slice(0, 2).map(t => `<span class="topic-tag">${escapeHtml(t)}</span>`).join('')
+    : '';
+
+  const relatedBtn = relList.length > 0
+    ? `<button class="related-expand-btn" onclick="toggleRelatedDrawer(${idx}, this)" type="button">타 매체 +${relList.length} ▾</button>`
+    : '';
+
+  const relatedDrawer = relList.length > 0
+    ? `<div class="related-drawer" id="relDrawer-${idx}">
+        ${relList.map(rel => {
+          const isRelKo = (rel.translated_url === rel.original_url) || isDomesticKorean(rel);
+          const targetUrl = isRelKo ? rel.original_url : rel.translated_url;
+          return `
+            <div class="related-link-row">
+              <span class="related-pub">${escapeHtml(rel.source)}</span>
+              <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="related-anchor">
+                ${escapeHtml(rel.title_ko)} ↗
+              </a>
+            </div>
+          `;
+        }).join('')}
+      </div>`
+    : '';
+
+  const canExpand = hasSummary || hasEnTitle;
+  const showDetailNow = feedViewMode === 'summary' && canExpand;
+
+  const detailBox = canExpand
+    ? `<div class="row-takeaway" id="detailBox-${idx}" style="display:${showDetailNow ? 'block' : 'none'};">
+        ${hasSummary ? `<div>💡 ${escapeHtml(item.summary_ko)}</div>` : ''}
+        ${hasEnTitle ? `<div class="row-title-en">${escapeHtml(item.title_en)}</div>` : ''}
+      </div>`
+    : '';
+
   return `
-    <article class="news-card">
-      <div>
-        <div class="news-meta">
-          <div class="news-meta-left">
-            <span class="importance-pill ${badgeClass}">${badgeLabel}</span>
-            <span class="news-source-tag">${item.source} (대표)</span>
-            <button class="card-bookmark-btn ${isBookmarked ? 'active' : ''}" onclick="toggleBookmark('${encodeURIComponent(item.original_url)}')" title="${isBookmarked ? '즐겨찾기에서 제거' : '즐겨찾기에 저장'}">
-              ${isBookmarked ? '❤️ 즐겨찾기' : '🤍 즐겨찾기'}
-            </button>
-          </div>
-          <span class="news-date-tag">${item.pub_date ? item.pub_date.slice(0, 16) : ''}</span>
+    <article class="news-row" data-url="${escapeHtml(item.original_url)}">
+      <div class="row-line1">
+        <span class="tier-badge ${escapeHtml(badgeClass)}">${escapeHtml(badgeLabel)}</span>
+        <div class="row-title-ko" ${canExpand ? `onclick="toggleRowDetail(${idx})" title="클릭해 요약/원제목 펼치기"` : ''}>
+          ${escapeHtml(item.title_ko)}
         </div>
-        <h3 class="news-title-ko">${item.title_ko}</h3>
-        ${hasEnTitle ? `<p class="news-title-en">${item.title_en}</p>` : ''}
-        <div class="news-summary-ko">
-          💡 ${item.summary_ko}
+      </div>
+
+      <div class="row-line2">
+        <div class="row-meta-info">
+          <span class="meta-source">${escapeHtml(item.source)}</span>
+          <span>· ${escapeHtml(formatRelativeTime(item))}</span>
+          <span class="meta-sec-tag">${escapeHtml(secLabel)}</span>
+          ${tagsHTML}
+          ${relatedBtn}
         </div>
-        ${relatedBoxHTML}
+
+        <div class="row-actions">
+          ${isDirectKo
+            ? `<a href="${escapeHtml(item.original_url)}" target="_blank" rel="noopener noreferrer" class="mini-link-btn primary">📰 원문</a>`
+            : `<a href="${escapeHtml(item.translated_url)}" target="_blank" rel="noopener noreferrer" class="mini-link-btn primary">🌐 번역</a>
+               <a href="${escapeHtml(item.original_url)}" target="_blank" rel="noopener noreferrer" class="mini-link-btn">🔗 원문</a>`
+          }
+          <button class="mini-fav-btn ${isBookmarked ? 'active' : ''}" onclick="toggleBookmark('${encodeURIComponent(item.original_url)}')" title="${isBookmarked ? '즐겨찾기 해제' : '즐겨찾기 저장'}" type="button">
+            ${isBookmarked ? '❤️' : '🤍'}
+          </button>
+        </div>
       </div>
-      <div class="news-actions">
-        ${isDirectKo ? `
-          <a href="${item.original_url}" target="_blank" rel="noopener noreferrer" class="link-btn translated" title="원문 기사 바로가기">
-            📰 ${item.source} 기사 원문 바로가기
-          </a>
-        ` : `
-          <a href="${item.translated_url}" target="_blank" rel="noopener noreferrer" class="link-btn translated" title="클릭 즉시 한국어로 번역된 ${item.source} 원문 열기">
-            🌐 ${item.source} 한글 번역본 보기
-          </a>
-          <a href="${item.original_url}" target="_blank" rel="noopener noreferrer" class="link-btn original" title="원문 기사 바로가기">
-            🔗 ${item.source} 영문 원문 보기
-          </a>
-        `}
-      </div>
+
+      ${detailBox}
+      ${relatedDrawer}
     </article>
   `;
 }
 
-// Accordion Toggle for Related Articles
-window.toggleRelatedArticles = function(btnElem) {
-  const list = btnElem.nextElementSibling;
-  if (!list) return;
-  const isHidden = list.style.display === 'none' || !list.style.display;
-  list.style.display = isHidden ? 'flex' : 'none';
-  const arrow = btnElem.querySelector('.toggle-arrow');
-  if (arrow) {
-    arrow.textContent = isHidden ? '▴ 접기' : '▾ 펼쳐보기';
-  }
+window.toggleRowDetail = function(idx) {
+  const el = document.getElementById(`detailBox-${idx}`);
+  if (!el) return;
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
 };
 
-// 2~6. Render News Sections (전수 노출)
+window.toggleRelatedDrawer = function(idx, btn) {
+  const drawer = document.getElementById(`relDrawer-${idx}`);
+  if (!drawer) return;
+  const isOpen = drawer.classList.toggle('open');
+  const count = drawer.querySelectorAll('.related-link-row').length;
+  btn.textContent = isOpen ? `타 매체 +${count} ▴` : `타 매체 +${count} ▾`;
+};
+
 function renderNewsSections() {
   if (!briefingData || !briefingData.news) return;
 
   const q = searchQuery.toLowerCase().trim();
+  const filtered = briefingData.news.filter(item => {
+    if (activeCat !== 'all' && item.category !== activeCat) return false;
+    if (importantOnly && item.badge_class === 'tier-check') return false;
+    if (q) {
+      const hay = `${item.title_ko || ''} ${item.title_en || ''} ${item.summary_ko || ''} ${item.source || ''} ${(item.tags || []).join(' ')}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
 
-  const filterFn = (item) => {
-    if (!q) return true;
-    return (
-      (item.title_ko && item.title_ko.toLowerCase().includes(q)) ||
-      (item.title_en && item.title_en.toLowerCase().includes(q)) ||
-      (item.summary_ko && item.summary_ko.toLowerCase().includes(q)) ||
-      (item.source && item.source.toLowerCase().includes(q))
-    );
-  };
-
-  const listFed = briefingData.news.filter(n => n.category === 'fed_liquidity' && filterFn(n));
-  const listUS = briefingData.news.filter(n => n.category === 'us_economy' && filterFn(n));
-  const listForeign = briefingData.news.filter(n => n.category === 'foreign_flows_korea' && filterFn(n));
-  const listKorea = briefingData.news.filter(n => n.category === 'korea_economy' && filterFn(n));
-  const listAI = briefingData.news.filter(n => n.category === 'ai_hegemony' && filterFn(n));
-
-  if (countFed) countFed.textContent = `${listFed.length}건`;
-  if (countUS) countUS.textContent = `${listUS.length}건`;
-  if (countForeign) countForeign.textContent = `${listForeign.length}건`;
-  if (countKorea) countKorea.textContent = `${listKorea.length}건`;
-  if (countAI) countAI.textContent = `${listAI.length}건`;
-
-  gridFed.innerHTML = listFed.length ? listFed.map(createNewsCardHTML).join('') : '<div class="empty-state">해당 조건의 뉴스가 없습니다.</div>';
-  gridUS.innerHTML = listUS.length ? listUS.map(createNewsCardHTML).join('') : '<div class="empty-state">해당 조건의 뉴스가 없습니다.</div>';
-  gridForeign.innerHTML = listForeign.length ? listForeign.map(createNewsCardHTML).join('') : '<div class="empty-state">해당 조건의 뉴스가 없습니다.</div>';
-  gridKorea.innerHTML = listKorea.length ? listKorea.map(createNewsCardHTML).join('') : '<div class="empty-state">해당 조건의 뉴스가 없습니다.</div>';
-  if (gridAI) {
-    gridAI.innerHTML = listAI.length ? listAI.map(createNewsCardHTML).join('') : '<div class="empty-state">해당 조건의 뉴스가 없습니다.</div>';
+  if (catCountAll) {
+    catCountAll.textContent = `(${briefingData.news.length})`;
   }
+
+  if (filtered.length === 0) {
+    newsFeedContainer.innerHTML = '<div class="empty-msg">해당 조건에 맞는 뉴스가 없습니다.</div>';
+    return;
+  }
+
+  newsFeedContainer.innerHTML = filtered.map((item, idx) => createNewsRowHTML(item, idx)).join('');
 }
 
-// Apply Data
+function syncFilterUI() {
+  if (categoryPills) {
+    categoryPills.querySelectorAll('.cat-pill').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.cat === activeCat);
+    });
+  }
+  if (importantOnlyBtn) importantOnlyBtn.classList.toggle('active', importantOnly);
+  if (viewListBtn) viewListBtn.classList.toggle('active', feedViewMode === 'list');
+  if (viewSummaryBtn) viewSummaryBtn.classList.toggle('active', feedViewMode === 'summary');
+}
+
+// =========================================================================
+// 3. Data Loading
+// =========================================================================
 function applyData(data) {
   briefingData = data;
   if (briefingData.metadata) {
-    marketDateBadge.textContent = briefingData.metadata.date_str || '오늘의 매크로 브리핑';
-    lastUpdatedText.textContent = `${briefingData.metadata.updated_at} 갱신`;
+    if (marketDateBadge) {
+      marketDateBadge.textContent = briefingData.metadata.date_str || '오늘의 매크로 브리핑';
+    }
+    if (lastUpdatedText) {
+      lastUpdatedText.textContent = formatUpdatedPill(
+        briefingData.metadata.updated_at,
+        briefingData.metadata.date_str
+      );
+    }
   }
+  renderTop3(briefingData.news);
   renderIndicators(briefingData.indicators);
   renderNewsSections();
 }
 
-// Load Data
-async function loadData() {
-  if (window.__BRIEFING_DATA__) {
+async function loadData(showFeedback = false) {
+  if (window.__BRIEFING_DATA__ && !briefingData) {
     applyData(window.__BRIEFING_DATA__);
   }
 
@@ -602,17 +578,18 @@ async function loadData() {
     if (response.ok) {
       const freshData = await response.json();
       applyData(freshData);
+      if (showFeedback) showToast('최신 브리핑 데이터를 불러왔습니다.');
     }
   } catch (err) {
     if (!window.__BRIEFING_DATA__) {
       console.error('Failed to load briefing data:', err);
-      lastUpdatedText.textContent = '데이터 로드 실패';
+      if (lastUpdatedText) lastUpdatedText.textContent = '데이터 로드 실패';
     }
   }
 }
 
 // =========================================================================
-// 1. KEYWORDS MANAGEMENT MODAL LOGIC (키워드 전용)
+// 4. Keywords Management Modal
 // =========================================================================
 async function loadKeywordsConfig() {
   try {
@@ -627,7 +604,7 @@ async function loadKeywordsConfig() {
   } catch (e) {}
 
   if (window.__KEYWORDS_CONFIG__ && window.__KEYWORDS_CONFIG__.swell_keywords) {
-    currentKeywordsConfig = window.__KEYWORDS_CONFIG__;
+    currentKeywordsConfig = JSON.parse(JSON.stringify(window.__KEYWORDS_CONFIG__));
     return;
   }
 
@@ -635,7 +612,7 @@ async function loadKeywordsConfig() {
   if (saved) {
     try {
       const parsed = JSON.parse(saved);
-      if (parsed && parsed.swell_keywords && parsed.swell_keywords.length > 0) {
+      if (parsed && parsed.swell_keywords) {
         currentKeywordsConfig = parsed;
         return;
       }
@@ -650,7 +627,7 @@ function renderKeywordsTags() {
 
   swellTagsContainer.innerHTML = currentKeywordsConfig.swell_keywords.map((kw, idx) => `
     <span class="tag-chip">
-      ${kw}
+      ${escapeHtml(kw)}
       <span class="delete-tag" onclick="deleteKeyword('swell', ${idx})">✕</span>
     </span>
   `).join('');
@@ -658,7 +635,7 @@ function renderKeywordsTags() {
 
   impactTagsContainer.innerHTML = currentKeywordsConfig.impact_keywords.map((kw, idx) => `
     <span class="tag-chip">
-      ${kw}
+      ${escapeHtml(kw)}
       <span class="delete-tag" onclick="deleteKeyword('impact', ${idx})">✕</span>
     </span>
   `).join('');
@@ -668,16 +645,13 @@ function renderKeywordsTags() {
 }
 
 window.deleteKeyword = function(type, idx) {
-  if (type === 'swell') {
-    currentKeywordsConfig.swell_keywords.splice(idx, 1);
-  } else if (type === 'impact') {
-    currentKeywordsConfig.impact_keywords.splice(idx, 1);
-  }
+  if (type === 'swell') currentKeywordsConfig.swell_keywords.splice(idx, 1);
+  else if (type === 'impact') currentKeywordsConfig.impact_keywords.splice(idx, 1);
   renderKeywordsTags();
 };
 
 function addKeyword(type, val) {
-  const cleanVal = val.trim();
+  const cleanVal = (val || '').trim();
   if (!cleanVal) return;
 
   if (type === 'swell') {
@@ -694,49 +668,29 @@ function addKeyword(type, val) {
   renderKeywordsTags();
 }
 
-function openKeywordsModal() {
-  loadKeywordsConfig();
+async function openKeywordsModal() {
+  await loadKeywordsConfig();
   renderKeywordsTags();
-  keywordsModal.style.display = 'flex';
+  if (keywordsModal) keywordsModal.style.display = 'flex';
 }
 
 function closeKeywordsModal() {
-  keywordsModal.style.display = 'none';
+  if (keywordsModal) keywordsModal.style.display = 'none';
 }
 
-if (keywordsBtn) keywordsBtn.addEventListener('click', openKeywordsModal);
+if (keywordsBtn) keywordsBtn.addEventListener('click', () => { settingsPopover.classList.remove('open'); openKeywordsModal(); });
 if (closeKeywordsModalBtn) closeKeywordsModalBtn.addEventListener('click', closeKeywordsModal);
 if (cancelKeywordsModalBtn) cancelKeywordsModalBtn.addEventListener('click', closeKeywordsModal);
-
-if (keywordsModal) {
-  keywordsModal.addEventListener('click', (e) => {
-    if (e.target === keywordsModal) closeKeywordsModal();
-  });
-}
+if (keywordsModal) keywordsModal.addEventListener('click', e => { if (e.target === keywordsModal) closeKeywordsModal(); });
 
 if (addSwellBtn) addSwellBtn.addEventListener('click', () => addKeyword('swell', newSwellInput.value));
-if (newSwellInput) {
-  newSwellInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      addKeyword('swell', newSwellInput.value);
-    }
-  });
-}
-
+if (newSwellInput) newSwellInput.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addKeyword('swell', newSwellInput.value); } });
 if (addImpactBtn) addImpactBtn.addEventListener('click', () => addKeyword('impact', newImpactInput.value));
-if (newImpactInput) {
-  newImpactInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      addKeyword('impact', newImpactInput.value);
-    }
-  });
-}
+if (newImpactInput) newImpactInput.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addKeyword('impact', newImpactInput.value); } });
 
 if (resetKeywordsBtn) {
   resetKeywordsBtn.addEventListener('click', () => {
-    if (confirm('키워드를 박종훈 소장의 초기 기본값으로 복원하시겠습니까?')) {
+    if (confirm('키워드를 기본값으로 복원하시겠습니까?')) {
       currentKeywordsConfig = JSON.parse(JSON.stringify(DEFAULT_KEYWORDS_CONFIG));
       renderKeywordsTags();
     }
@@ -749,22 +703,25 @@ if (saveKeywordsBtn) {
     localStorage.setItem('gmb_keywords_config', JSON.stringify(currentKeywordsConfig));
 
     try {
-      await fetch('/api/save_keywords', {
+      const res = await fetch('/api/save_keywords', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(currentKeywordsConfig)
       });
-      alert('✅ 키워드 설정이 성공적으로 저장되었습니다!\n새 키워드가 다음 크롤링에 자동 반영됩니다.');
+      if (res.ok) {
+        showToast('키워드 설정이 서버 파일에 저장되었습니다.');
+      } else {
+        showToast('브라우저에만 저장됨 (GitHub 정적 페이지 환경)');
+      }
     } catch (e) {
-      alert('✅ 키워드 설정이 브라우저에 저장되었습니다.');
+      showToast('키워드 설정이 브라우저에 저장되었습니다.');
     }
-
     closeKeywordsModal();
   });
 }
 
 // =========================================================================
-// 2. SOURCES MANAGEMENT MODAL LOGIC (출처 전용)
+// 5. Sources Management Modal
 // =========================================================================
 async function loadSourcesConfig() {
   try {
@@ -779,7 +736,7 @@ async function loadSourcesConfig() {
   } catch (e) {}
 
   if (window.__SOURCES_CONFIG__ && Array.isArray(window.__SOURCES_CONFIG__)) {
-    currentSourcesConfig = window.__SOURCES_CONFIG__;
+    currentSourcesConfig = JSON.parse(JSON.stringify(window.__SOURCES_CONFIG__));
     return;
   }
 
@@ -787,7 +744,7 @@ async function loadSourcesConfig() {
   if (saved) {
     try {
       const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed) && parsed.length >= 15) {
+      if (Array.isArray(parsed) && parsed.length > 0) {
         currentSourcesConfig = parsed;
         return;
       }
@@ -802,25 +759,25 @@ function renderSourcesList() {
 
   sourcesListContainer.innerHTML = currentSourcesConfig.map((src, idx) => {
     const isEnabled = src.enabled !== false;
-    const websiteUrl = src.website || (src.url && src.url.startsWith('http') ? src.url : `https://${src.domain || src.url}`);
+    const websiteUrl = src.website || `https://${src.domain || ''}`;
     const domainLabel = src.domain || (src.website ? src.website.replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0] : '웹사이트');
 
     return `
       <div class="source-item-card">
         <div class="source-item-info">
           <div class="source-item-top">
-            <span class="source-item-name">${src.name}</span>
-            <a href="${websiteUrl}" target="_blank" rel="noopener noreferrer" class="source-web-link" title="공식 웹사이트 바로가기">
-              ${domainLabel} ↗
+            <span class="source-item-name">${escapeHtml(src.name)}</span>
+            <a href="${escapeHtml(websiteUrl)}" target="_blank" rel="noopener noreferrer" class="source-web-link">
+              ${escapeHtml(domainLabel)} ↗
             </a>
           </div>
-          <span class="source-item-desc">${src.description || '글로벌 경제 및 금융 심층 보도'}</span>
+          <span class="source-item-desc">${escapeHtml(src.description || '글로벌 경제·금융 보도')}</span>
         </div>
         <div class="source-item-actions">
-          <button class="source-toggle-btn ${isEnabled ? 'enabled' : ''}" onclick="toggleSource(${idx})">
-            ${isEnabled ? '✓ 수집 활성' : '✕ 수집 해제'}
+          <button class="source-toggle-btn ${isEnabled ? 'enabled' : ''}" onclick="toggleSource(${idx})" type="button">
+            ${isEnabled ? '✓ 활성' : '✕ 해제'}
           </button>
-          <button class="source-delete-btn" onclick="deleteSource(${idx})" title="출처 삭제">🗑️</button>
+          <button class="source-delete-btn" onclick="deleteSource(${idx})" title="삭제" type="button">🗑️</button>
         </div>
       </div>
     `;
@@ -830,7 +787,7 @@ function renderSourcesList() {
 }
 
 window.toggleSource = function(idx) {
-  currentSourcesConfig[idx].enabled = !currentSourcesConfig[idx].enabled;
+  currentSourcesConfig[idx].enabled = !(currentSourcesConfig[idx].enabled !== false);
   renderSourcesList();
 };
 
@@ -842,11 +799,10 @@ window.deleteSource = function(idx) {
 };
 
 function addSource() {
-  const name = newSourceNameInput.value.trim();
-  const rawUrl = newSourceUrlInput.value.trim();
-
+  const name = (newSourceNameInput.value || '').trim();
+  const rawUrl = (newSourceUrlInput.value || '').trim();
   if (!name || !rawUrl) {
-    alert('언론사/기관명과 대표 홈페이지 주소를 모두 입력해주세요.');
+    alert('언론사/기관명과 대표 주소를 모두 입력해주세요.');
     return;
   }
 
@@ -858,10 +814,10 @@ function addSource() {
 
   currentSourcesConfig.push({
     id: `custom_${Date.now()}`,
-    name: name,
+    name,
     website: websiteUrl,
-    domain: domain,
-    description: `${name} 공식 홈페이지 기반 자동 경제 뉴스 수집`,
+    domain,
+    description: `${name} 홈페이지 기반 자동 뉴스 수집`,
     enabled: true
   });
 
@@ -870,30 +826,25 @@ function addSource() {
   renderSourcesList();
 }
 
-function openSourcesModal() {
-  loadSourcesConfig();
+async function openSourcesModal() {
+  await loadSourcesConfig();
   renderSourcesList();
-  sourcesModal.style.display = 'flex';
+  if (sourcesModal) sourcesModal.style.display = 'flex';
 }
 
 function closeSourcesModal() {
-  sourcesModal.style.display = 'none';
+  if (sourcesModal) sourcesModal.style.display = 'none';
 }
 
 if (addSourceBtn) addSourceBtn.addEventListener('click', addSource);
-if (sourcesBtn) sourcesBtn.addEventListener('click', openSourcesModal);
+if (sourcesBtn) sourcesBtn.addEventListener('click', () => { settingsPopover.classList.remove('open'); openSourcesModal(); });
 if (closeSourcesModalBtn) closeSourcesModalBtn.addEventListener('click', closeSourcesModal);
 if (cancelSourcesModalBtn) cancelSourcesModalBtn.addEventListener('click', closeSourcesModal);
-
-if (sourcesModal) {
-  sourcesModal.addEventListener('click', (e) => {
-    if (e.target === sourcesModal) closeSourcesModal();
-  });
-}
+if (sourcesModal) sourcesModal.addEventListener('click', e => { if (e.target === sourcesModal) closeSourcesModal(); });
 
 if (resetSourcesBtn) {
   resetSourcesBtn.addEventListener('click', () => {
-    if (confirm('출처 목록을 초기 기본값으로 복원하시겠습니까?')) {
+    if (confirm('출처 목록을 기본값으로 복원하시겠습니까?')) {
       currentSourcesConfig = JSON.parse(JSON.stringify(DEFAULT_SOURCES_CONFIG));
       renderSourcesList();
     }
@@ -905,29 +856,30 @@ if (saveSourcesBtn) {
     localStorage.setItem('gmb_sources_config', JSON.stringify(currentSourcesConfig));
 
     try {
-      await fetch('/api/save_sources', {
+      const res = await fetch('/api/save_sources', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(currentSourcesConfig)
       });
-      alert('✅ 크롤링 출처 설정이 성공적으로 저장되었습니다!\n등록된 출처들로 기사를 수집합니다.');
+      if (res.ok) {
+        showToast('출처 설정이 서버 파일에 저장되었습니다.');
+      } else {
+        showToast('브라우저에만 저장됨 (GitHub 정적 페이지 환경)');
+      }
     } catch (e) {
-      alert('✅ 출처 설정이 브라우저에 저장되었습니다.');
+      showToast('출처 설정이 브라우저에 저장되었습니다.');
     }
-
     closeSourcesModal();
   });
 }
 
 // =========================================================================
-// 3. BOOKMARKS (SCRAP ARCHIVE) LOGIC (영구 기사 요약 보관함)
+// 6. Bookmarks Modal
 // =========================================================================
 function loadBookmarks() {
   try {
     const saved = localStorage.getItem('gmb_bookmarked_articles');
-    if (saved) {
-      bookmarkedArticles = JSON.parse(saved);
-    }
+    bookmarkedArticles = saved ? JSON.parse(saved) : [];
   } catch (e) {
     bookmarkedArticles = [];
   }
@@ -940,94 +892,65 @@ function saveBookmarks() {
 }
 
 function updateBookmarkCounter() {
-  if (bookmarkCounter) {
-    bookmarkCounter.textContent = bookmarkedArticles.length;
-  }
-  if (savedArticlesCount) {
-    savedArticlesCount.textContent = bookmarkedArticles.length;
-  }
+  if (bookmarkCounter) bookmarkCounter.textContent = bookmarkedArticles.length;
+  if (savedArticlesCount) savedArticlesCount.textContent = bookmarkedArticles.length;
 }
 
 window.toggleBookmark = function(encodedUrl) {
   const url = decodeURIComponent(encodedUrl);
-  
-  // Find article in briefingData
-  let targetArticle = null;
-  if (briefingData && briefingData.news) {
-    targetArticle = briefingData.news.find(n => n.original_url === url);
-  }
-
   const existingIdx = bookmarkedArticles.findIndex(b => b.original_url === url);
 
   if (existingIdx >= 0) {
     bookmarkedArticles.splice(existingIdx, 1);
-  } else if (targetArticle) {
-    const copy = JSON.parse(JSON.stringify(targetArticle));
-    copy.saved_at = new Date().toLocaleString();
-    bookmarkedArticles.unshift(copy);
+    showToast('즐겨찾기에서 제거했습니다.');
+  } else if (briefingData && briefingData.news) {
+    const target = briefingData.news.find(n => n.original_url === url);
+    if (target) {
+      const copy = JSON.parse(JSON.stringify(target));
+      copy.saved_at = new Date().toLocaleString();
+      bookmarkedArticles.unshift(copy);
+      showToast('즐겨찾기에 저장했습니다.');
+    }
   }
 
   saveBookmarks();
-  renderNewsSections(); // Refresh button states on cards
-  if (bookmarksModal && bookmarksModal.style.display === 'flex') {
-    renderBookmarksList();
-  }
+  renderNewsSections();
+  if (bookmarksModal && bookmarksModal.style.display === 'flex') renderBookmarksList();
 };
 
 function renderBookmarksList() {
   if (!bookmarksListContainer) return;
 
   if (bookmarkedArticles.length === 0) {
-    bookmarksListContainer.innerHTML = `
-      <div class="empty-state" style="padding: 2.5rem 1rem;">
-        ❤️ 아직 즐겨찾기한 기사 요약이 없습니다.<br>
-        <span style="font-size:0.8rem; color:var(--text-muted); margin-top:0.4rem; display:inline-block;">
-          마음에 드는 기사 카드의 <strong>[🤍 즐겨찾기]</strong> 하트 버튼을 누르면 이곳에 영구 보관됩니다.
-        </span>
-      </div>
-    `;
+    bookmarksListContainer.innerHTML = '<div class="empty-msg">🤍 저장한 기사가 없습니다. 뉴스 행의 🤍 버튼을 눌러 보관하세요.</div>';
     return;
   }
 
   bookmarksListContainer.innerHTML = bookmarkedArticles.map((item, idx) => {
     const isDirectKo = isDomesticKorean(item);
-    const badgeClass = item.badge_class || 'tier-check';
-    const badgeLabel = item.badge_label || '📌 체크';
+    const hasSummary = Boolean(item.summary_ko && item.summary_ko.trim());
 
     return `
       <div class="bookmark-item-card">
         <div class="bookmark-item-top">
           <div class="bookmark-item-meta">
-            <span class="importance-pill ${badgeClass}">${badgeLabel}</span>
-            <span class="news-source-tag">${item.source}</span>
-            <span class="bookmark-saved-date">⏱️ 저장: ${item.saved_at || '최근'}</span>
+            <span class="tier-badge ${escapeHtml(item.badge_class || 'tier-check')}">${escapeHtml(item.badge_label || '체크')}</span>
+            <span class="meta-source">${escapeHtml(item.source)}</span>
+            <span>· 저장 ${escapeHtml(item.saved_at || '최근')}</span>
           </div>
-          <button class="source-delete-btn" onclick="deleteBookmark(${idx})" title="즐겨찾기에서 제거">🗑️ 삭제</button>
+          <button class="source-delete-btn" onclick="deleteBookmark(${idx})" type="button">🗑️ 삭제</button>
         </div>
-        <h4 class="bookmark-item-title">${item.title_ko}</h4>
-        <div class="bookmark-item-summary">
-          💡 ${item.summary_ko}
-        </div>
+        <h4 class="bookmark-item-title">${escapeHtml(item.title_ko)}</h4>
+        ${hasSummary ? `<div class="bookmark-item-summary">💡 ${escapeHtml(item.summary_ko)}</div>` : ''}
         <div class="bookmark-item-actions">
           <div class="bookmark-links">
-            ${isDirectKo ? `
-              <a href="${item.original_url}" target="_blank" rel="noopener noreferrer" class="link-btn translated" style="padding:0.3rem 0.7rem; font-size:0.75rem;">
-                📰 ${item.source} 원문 바로가기 ↗
-              </a>
-            ` : `
-              <a href="${item.translated_url}" target="_blank" rel="noopener noreferrer" class="link-btn translated" style="padding:0.3rem 0.7rem; font-size:0.75rem;">
-                🌐 한글 번역본 ↗
-              </a>
-              <a href="${item.original_url}" target="_blank" rel="noopener noreferrer" class="link-btn original" style="padding:0.3rem 0.7rem; font-size:0.75rem;">
-                🔗 원문 ↗
-              </a>
-            `}
+            ${isDirectKo
+              ? `<a href="${escapeHtml(item.original_url)}" target="_blank" rel="noopener noreferrer" class="mini-link-btn primary">📰 원문 ↗</a>`
+              : `<a href="${escapeHtml(item.translated_url)}" target="_blank" rel="noopener noreferrer" class="mini-link-btn primary">🌐 번역본 ↗</a>
+                 <a href="${escapeHtml(item.original_url)}" target="_blank" rel="noopener noreferrer" class="mini-link-btn">🔗 원문 ↗</a>`
+            }
           </div>
-          <div class="bookmark-quick-tools">
-            <button class="action-btn" onclick="copySingleBookmark(${idx})" style="padding:0.3rem 0.7rem; font-size:0.75rem;" title="클립보드에 요약 복사">
-              📋 요약 복사
-            </button>
-          </div>
+          <button class="mini-link-btn" onclick="copySingleBookmark(${idx})" type="button">📋 복사</button>
         </div>
       </div>
     `;
@@ -1044,47 +967,27 @@ window.deleteBookmark = function(idx) {
 window.copySingleBookmark = function(idx) {
   const item = bookmarkedArticles[idx];
   if (!item) return;
-
-  const text = `[글로벌 매크로 요약 즐겨찾기]\n📌 ${item.title_ko}\n출처: ${item.source}\n\n💡 핵심 요약:\n${item.summary_ko}\n\n🔗 원문 링크: ${item.original_url}`;
-  navigator.clipboard.writeText(text).then(() => {
-    alert('📋 선택한 기사 요약이 클립보드에 복사되었습니다!\n원하는 메모장이나 메신저에 붙여넣기(Ctrl+V)하세요.');
-  }).catch(() => {
-    alert('복사에 실패했습니다.');
-  });
+  const lines = [`[${item.source}] ${item.title_ko}`];
+  if (item.summary_ko) lines.push(`요약: ${item.summary_ko}`);
+  lines.push(`링크: ${item.original_url}`);
+  navigator.clipboard.writeText(lines.join('\n')).then(() => showToast('클립보드에 복사했습니다.'));
 };
 
 function copyAllBookmarks() {
   if (bookmarkedArticles.length === 0) {
-    alert('즐겨찾기에 저장된 기사가 없습니다.');
+    showToast('복사할 즐겨찾기가 없습니다.');
     return;
   }
-
-  let fullText = `═══════════════════════════════════════════\n`;
-  fullText += `❤️ 글로벌 매크로 브리핑 - 나만의 즐겨찾기 모음\n`;
-  fullText += `총 ${bookmarkedArticles.length}건 | 생성일: ${new Date().toLocaleString()}\n`;
-  fullText += `═══════════════════════════════════════════\n\n`;
-
-  bookmarkedArticles.forEach((item, idx) => {
-    fullText += `[#${idx + 1}] ${item.title_ko} (${item.source})\n`;
-    fullText += `💡 ${item.summary_ko}\n`;
-    fullText += `🔗 링크: ${item.original_url}\n\n`;
-    fullText += `───────────────────────────────────────────\n\n`;
-  });
-
-  navigator.clipboard.writeText(fullText).then(() => {
-    alert(`📋 즐겨찾기한 ${bookmarkedArticles.length}개 전체 기사 요약이 클립보드에 복사되었습니다!`);
-  }).catch(() => {
-    alert('전체 복사에 실패했습니다.');
-  });
+  const text = bookmarkedArticles.map((item, i) => {
+    const body = item.summary_ko ? `\n💡 ${item.summary_ko}` : '';
+    return `[${i + 1}] ${item.title_ko} (${item.source})${body}\n🔗 ${item.original_url}`;
+  }).join('\n\n');
+  navigator.clipboard.writeText(text).then(() => showToast(`${bookmarkedArticles.length}건 요약을 복사했습니다.`));
 }
 
 function clearAllBookmarks() {
-  if (bookmarkedArticles.length === 0) {
-    alert('즐겨찾기 목록이 이미 비어있습니다.');
-    return;
-  }
-
-  if (confirm(`즐겨찾기에 저장된 ${bookmarkedArticles.length}개의 기사를 모두 삭제하시겠습니까?`)) {
+  if (bookmarkedArticles.length === 0) return;
+  if (confirm(`저장된 ${bookmarkedArticles.length}건을 모두 비우시겠습니까?`)) {
     bookmarkedArticles = [];
     saveBookmarks();
     renderBookmarksList();
@@ -1095,11 +998,11 @@ function clearAllBookmarks() {
 function openBookmarksModal() {
   loadBookmarks();
   renderBookmarksList();
-  bookmarksModal.style.display = 'flex';
+  if (bookmarksModal) bookmarksModal.style.display = 'flex';
 }
 
 function closeBookmarksModal() {
-  bookmarksModal.style.display = 'none';
+  if (bookmarksModal) bookmarksModal.style.display = 'none';
 }
 
 if (bookmarksBtn) bookmarksBtn.addEventListener('click', openBookmarksModal);
@@ -1107,82 +1010,128 @@ if (closeBookmarksModalBtn) closeBookmarksModalBtn.addEventListener('click', clo
 if (closeBookmarksFooterBtn) closeBookmarksFooterBtn.addEventListener('click', closeBookmarksModal);
 if (copyAllBookmarksBtn) copyAllBookmarksBtn.addEventListener('click', copyAllBookmarks);
 if (clearAllBookmarksBtn) clearAllBookmarksBtn.addEventListener('click', clearAllBookmarks);
+if (bookmarksModal) bookmarksModal.addEventListener('click', e => { if (e.target === bookmarksModal) closeBookmarksModal(); });
 
-if (bookmarksModal) {
-  bookmarksModal.addEventListener('click', (e) => {
-    if (e.target === bookmarksModal) closeBookmarksModal();
+// =========================================================================
+// 7. Header Controls, Filters & Theme
+// =========================================================================
+if (modeCoreBtn) {
+  modeCoreBtn.addEventListener('click', () => {
+    tickerMode = 'core';
+    modeCoreBtn.classList.add('active');
+    modeAllBtn.classList.remove('active');
+    if (briefingData) renderIndicators(briefingData.indicators);
   });
 }
 
-// Navigation Bar Interaction
-if (navContainer) {
-  navContainer.addEventListener('click', (e) => {
-    const btn = e.target.closest('.nav-item');
+if (modeAllBtn) {
+  modeAllBtn.addEventListener('click', () => {
+    tickerMode = 'all';
+    modeAllBtn.classList.add('active');
+    modeCoreBtn.classList.remove('active');
+    if (briefingData) renderIndicators(briefingData.indicators);
+  });
+}
+
+if (categoryPills) {
+  categoryPills.addEventListener('click', e => {
+    const btn = e.target.closest('.cat-pill');
     if (!btn) return;
-
-    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-
-    const targetId = btn.dataset.target;
-    if (targetId === 'all') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      const targetElem = document.getElementById(targetId);
-      if (targetElem) {
-        targetElem.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
+    activeCat = btn.dataset.cat;
+    syncFilterUI();
+    renderNewsSections();
   });
 }
 
-// Search
-searchInput.addEventListener('input', (e) => {
-  searchQuery = e.target.value;
-  clearSearchBtn.style.display = searchQuery ? 'block' : 'none';
-  renderNewsSections();
-});
+if (importantOnlyBtn) {
+  importantOnlyBtn.addEventListener('click', () => {
+    importantOnly = !importantOnly;
+    syncFilterUI();
+    renderNewsSections();
+  });
+}
 
-clearSearchBtn.addEventListener('click', () => {
-  searchInput.value = '';
-  searchQuery = '';
-  clearSearchBtn.style.display = 'none';
-  renderNewsSections();
-});
+if (viewListBtn) {
+  viewListBtn.addEventListener('click', () => {
+    feedViewMode = 'list';
+    syncFilterUI();
+    renderNewsSections();
+  });
+}
 
-refreshBtn.addEventListener('click', () => {
-  loadData();
-});
+if (viewSummaryBtn) {
+  viewSummaryBtn.addEventListener('click', () => {
+    feedViewMode = 'summary';
+    syncFilterUI();
+    renderNewsSections();
+  });
+}
 
-// Theme Management
+if (searchToggleBtn && searchDrawer) {
+  searchToggleBtn.addEventListener('click', () => {
+    const open = searchDrawer.classList.toggle('open');
+    searchToggleBtn.classList.toggle('active', open);
+    if (open && searchInput) searchInput.focus();
+  });
+}
+
+if (searchInput) {
+  searchInput.addEventListener('input', e => {
+    searchQuery = e.target.value;
+    if (clearSearchBtn) clearSearchBtn.style.display = searchQuery ? 'block' : 'none';
+    renderNewsSections();
+  });
+}
+
+if (clearSearchBtn) {
+  clearSearchBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    searchQuery = '';
+    clearSearchBtn.style.display = 'none';
+    renderNewsSections();
+  });
+}
+
+if (settingsBtn && settingsPopover) {
+  settingsBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    settingsPopover.classList.toggle('open');
+  });
+  document.addEventListener('click', () => settingsPopover.classList.remove('open'));
+  settingsPopover.addEventListener('click', e => e.stopPropagation());
+}
+
+if (refreshBtn) {
+  refreshBtn.addEventListener('click', () => {
+    settingsPopover.classList.remove('open');
+    loadData(true);
+  });
+}
+
 function initTheme() {
   const savedTheme = localStorage.getItem('gmb_theme') || 'light';
   if (savedTheme === 'dark') {
     document.body.classList.add('dark-mode');
-    themeToggleBtn.textContent = '☀️';
+    if (themeToggleBtn) themeToggleBtn.textContent = '☀️';
   } else {
     document.body.classList.remove('dark-mode');
-    themeToggleBtn.textContent = '🌙';
+    if (themeToggleBtn) themeToggleBtn.textContent = '🌙';
   }
 }
 
-themeToggleBtn.addEventListener('click', () => {
-  const isDark = document.body.classList.contains('dark-mode');
-  if (isDark) {
-    document.body.classList.remove('dark-mode');
-    themeToggleBtn.textContent = '🌙';
-    localStorage.setItem('gmb_theme', 'light');
-  } else {
-    document.body.classList.add('dark-mode');
-    themeToggleBtn.textContent = '☀️';
-    localStorage.setItem('gmb_theme', 'dark');
-  }
-});
+if (themeToggleBtn) {
+  themeToggleBtn.addEventListener('click', () => {
+    const isDark = document.body.classList.toggle('dark-mode');
+    themeToggleBtn.textContent = isDark ? '☀️' : '🌙';
+    localStorage.setItem('gmb_theme', isDark ? 'dark' : 'light');
+  });
+}
 
-// Initial Load
+// Init
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   loadBookmarks();
-  loadData();
+  loadData(false);
   loadKeywordsConfig();
   loadSourcesConfig();
 });

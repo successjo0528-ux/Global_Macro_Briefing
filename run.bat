@@ -1,18 +1,17 @@
 @echo off
-chcp 65001 > nul
 cd /d "%~dp0"
 title Global Macro Briefing Launcher
 
 echo ========================================================
-echo   [Global Macro Briefing] 글로벌 매크로 모닝 브리핑
+echo   [Global Macro Briefing] Morning Briefing v3.0
 echo ========================================================
 echo.
-echo 1. 최신 데이터 크롤링 및 웹 대시보드 실행 (로컬 직접 크롤링)
-echo 2. 기존 데이터로 바로 웹 대시보드 열기
-echo 3. 최신 데이터 크롤링만 실행
-echo 4. GitHub 원격 최신 데이터 동기화 (git pull) 후 대시보드 열기 (추천)
+echo 1. Crawl latest data and launch local dashboard
+echo 2. Open dashboard with existing data
+echo 3. Crawl latest data only
+echo 4. Sync latest data from GitHub (git pull) and launch (Recommended)
 echo.
-set /p opt="실행할 번호를 입력하세요 (기본값: 4): "
+set /p opt="Select option (default: 4): "
 if "%opt%"=="" set opt=4
 
 if "%opt%"=="1" goto opt1
@@ -23,31 +22,31 @@ goto opt4
 
 :opt4
 echo.
-echo [1/2] GitHub에서 최신 브리핑 데이터를 동기화합니다 (git pull)...
+echo [1/2] Syncing latest briefing data from GitHub...
 git pull origin main
 echo.
-echo [2/2] 로컬 웹 브리핑 대시보드를 시작합니다...
+echo [2/2] Starting local dashboard...
 python launcher.py
 goto end
 
 :opt1
 echo.
-echo [1/2] 8대 지표 및 최신 경제 뉴스 크롤링/번역 중...
+echo [1/2] Running market indicators and 2-track news crawler...
 python crawler_runner.py
 echo.
-echo [2/2] 로컬 웹 브리핑 대시보드를 시작합니다...
+echo [2/2] Starting local dashboard...
 python launcher.py
 goto end
 
 :opt2
 echo.
-echo 웹 브리핑 대시보드를 시작합니다...
+echo Starting local dashboard...
 python launcher.py
 goto end
 
 :opt3
 echo.
-echo 데이터 크롤링 및 번역을 실행합니다...
+echo Running crawler pipeline...
 python crawler_runner.py
 pause
 goto end

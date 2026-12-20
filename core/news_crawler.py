@@ -1,162 +1,180 @@
 """
-Global & Domestic Economy News Crawler with Park Jong-hoon's Framework, AI Hegemony,
-and Smart Article Clustering (유사 기사 자동 통합 및 멀티 언론사 링크 제공).
+Global & Domestic Economy News Crawler (v3.0 - 2-Track Fresh Pipeline).
+- Track 1: Verified live official RSS feeds (real-time + genuine lead summaries)
+- Track 2: Google News RSS supplemental queries with strict when:2d / when:3d window
+- Enforces 48h~78h recency cutoff, macro relevance filtering, word-boundary categorization,
+  sources.json integration, clean title/source parsing, and distinct-publisher clustering.
 """
 
-import urllib.request
-import urllib.parse
-import xml.etree.ElementTree as ET
+import email.utils
 import json
 import os
 import re
 import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
-from datetime import datetime
-from typing import List, Dict, Any
+from typing import Any, Dict, List, Optional, Set, Tuple
 
-from core.translator import translate_to_korean, get_google_translated_url, synthesize_macro_summary, clean_html
+from core.translator import (
+    clean_html,
+    clean_lead_summary,
+    extract_topic_tags,
+    get_google_translated_url,
+    has_hangul,
+    translate_to_korean,
+)
 
-FEED_SOURCES = [
-    # -------------------------------------------------------------
-    # 2. 연준 정책 및 유동성 동향 (Fed & Global Liquidity)
-    # -------------------------------------------------------------
-    {
-        "name": "Bloomberg/Reuters (Fed & Rates)",
-        "query": "(Bloomberg OR Reuters) (\"Federal Reserve\" OR FOMC OR \"interest rates\" OR Powell OR inflation)",
-        "default_category": "fed_liquidity",
-        "default_source": "Bloomberg/Reuters",
-        "lang": "en"
-    },
-    {
-        "name": "WSJ/CNBC (Fed Policy & QT)",
-        "query": "(WSJ OR CNBC OR MarketWatch) (Fed OR \"interest rates\" OR \"quantitative tightening\" OR \"reverse repo\" OR TGA)",
-        "default_category": "fed_liquidity",
-        "default_source": "Wall Street Journal/CNBC",
-        "lang": "en"
-    },
-    {
-        "name": "국내 연준/금리/유동성 (한경/매경/인포맥스)",
-        "query": "(연준 OR FOMC OR 파월 OR 기준금리 OR 유동성 OR 양적긴축)",
-        "default_category": "fed_liquidity",
-        "default_source": "국내 경제지",
-        "lang": "ko"
-    },
+KST = timezone(timedelta(hours=9))
 
-    # -------------------------------------------------------------
-    # 3. 미국 경제 관련 주요 뉴스 요약 (US Debt, Economy & Treasury)
-    # -------------------------------------------------------------
-    {
-        "name": "Bloomberg/Reuters (US Economy & Debt)",
-        "query": "(Bloomberg OR Reuters) (\"US economy\" OR \"Treasury yields\" OR \"national debt\" OR deficit OR Bessent OR tariffs)",
-        "default_category": "us_economy",
-        "default_source": "Bloomberg/Reuters",
-        "lang": "en"
-    },
-    {
-        "name": "WSJ/FT/CNBC (US Macro & Treasury)",
-        "query": "(WSJ OR \"Financial Times\" OR CNBC) (\"Treasury\" OR \"debt ceiling\" OR \"tariffs\" OR \"inflation\" OR GDP)",
-        "default_category": "us_economy",
-        "default_source": "Global Macro",
-        "lang": "en"
-    },
-    {
-        "name": "국내 미국경제/국채 (한경/매경/조선/인포맥스)",
-        "query": "(\"미국 경제\" OR \"미 국채\" OR \"TGA\" OR \"베센트\" OR \"관세\" OR \"미국 물가\")",
-        "default_category": "us_economy",
-        "default_source": "국내 경제지",
-        "lang": "ko"
-    },
+UA_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    )
+}
 
-    # -------------------------------------------------------------
-    # 4. 한국 외국인 투자자 수급 및 국내 증시 영향 (Foreign Flows & FX)
-    # -------------------------------------------------------------
+# Track 1: Live verified official RSS feeds
+OFFICIAL_RSS_FEEDS = [
     {
-        "name": "Global Foreign Flow (Asia & Korea Markets)",
-        "query": "(Bloomberg OR Reuters) (\"foreign investors\" AND (\"Korea\" OR \"KOSPI\" OR \"won\" OR \"semiconductors\"))",
-        "default_category": "foreign_flows_korea",
-        "default_source": "Global Finance",
-        "lang": "en"
+        "name": "Federal Reserve Press",
+        "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+        "source": "Federal Reserve",
+        "domain": "federalreserve.gov",
+        "lang": "en",
     },
     {
-        "name": "국내 외인 수급 & 환율 (한경/매경/인포맥스)",
-        "query": "(\"외국인 순매수\" OR \"외국인 순매도\" OR \"외국인 수급\" OR \"원/달러 환율\" OR \"달러/원\" OR \"코스피 외국인\")",
-        "default_category": "foreign_flows_korea",
-        "default_source": "국내 경제지",
-        "lang": "ko"
-    },
-
-    # -------------------------------------------------------------
-    # 5. 국내 경제 관련 주요 뉴스 요약 (Korea Domestic Macro)
-    # -------------------------------------------------------------
-    {
-        "name": "한국은행/금통위/수출/물가 (한경/매경/조선/연합)",
-        "query": "(한국은행 OR 금통위 OR \"가계부채\" OR \"반도체 수출\" OR \"소비자물가\" OR \"경상수지\" OR \"경기동향\")",
-        "default_category": "korea_economy",
-        "default_source": "한국경제",
-        "lang": "ko"
-    },
-
-    # -------------------------------------------------------------
-    # 6. AI 패권 전쟁 & 반도체·전력 인프라 동향 (AI Hegemony & Infra)
-    # -------------------------------------------------------------
-    {
-        "name": "Bloomberg/Reuters (AI, Chips & Datacenters)",
-        "query": "(Bloomberg OR Reuters) (\"artificial intelligence\" OR NVIDIA OR TSMC OR HBM OR \"datacenter power\" OR DeepSeek)",
-        "default_category": "ai_hegemony",
-        "default_source": "Global Tech",
-        "lang": "en"
+        "name": "Federal Reserve Speeches",
+        "url": "https://www.federalreserve.gov/feeds/speeches.xml",
+        "source": "Federal Reserve",
+        "domain": "federalreserve.gov",
+        "lang": "en",
     },
     {
-        "name": "US Tech & Grid (AI Power & Infrastructure)",
-        "query": "(CNBC OR WSJ OR \"The Information\") (\"AI chips\" OR \"power grid\" OR \"transformer\" OR \"nuclear power AI\" OR \"capex\")",
-        "default_category": "ai_hegemony",
-        "default_source": "Tech & Infra",
-        "lang": "en"
+        "name": "CNBC Economy",
+        "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258",
+        "source": "CNBC",
+        "domain": "cnbc.com",
+        "lang": "en",
     },
     {
-        "name": "국내 AI 반도체/전력망/원전 (한경/매경/인포맥스)",
-        "query": "(\"HBM\" OR \"AI 반도체\" OR \"전력망\" OR \"변압기\" OR \"데이터센터\" OR \"원전\" OR \"하이닉스\" OR \"삼성전자\")",
-        "default_category": "ai_hegemony",
-        "default_source": "국내 테크/인프라",
-        "lang": "ko"
-    }
+        "name": "CNBC Markets",
+        "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839069",
+        "source": "CNBC",
+        "domain": "cnbc.com",
+        "lang": "en",
+    },
+    {
+        "name": "CNBC Finance",
+        "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+        "source": "CNBC",
+        "domain": "cnbc.com",
+        "lang": "en",
+    },
+    {
+        "name": "CNBC Tech",
+        "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910",
+        "source": "CNBC",
+        "domain": "cnbc.com",
+        "lang": "en",
+    },
+    {
+        "name": "MarketWatch Top",
+        "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+        "source": "MarketWatch",
+        "domain": "marketwatch.com",
+        "lang": "en",
+    },
+    {
+        "name": "매일경제 경제",
+        "url": "https://www.mk.co.kr/rss/30100041/",
+        "source": "매일경제",
+        "domain": "mk.co.kr",
+        "lang": "ko",
+    },
+    {
+        "name": "매일경제 증권",
+        "url": "https://www.mk.co.kr/rss/50200011/",
+        "source": "매일경제",
+        "domain": "mk.co.kr",
+        "lang": "ko",
+    },
+    {
+        "name": "연합뉴스 경제",
+        "url": "https://www.yna.co.kr/rss/economy.xml",
+        "source": "연합뉴스",
+        "domain": "yna.co.kr",
+        "lang": "ko",
+    },
 ]
 
-def load_sources_config():
-    """Returns the optimized FEED_SOURCES list."""
-    return FEED_SOURCES
+# Track 2: Google News RSS supplemental queries (recency clause appended dynamically)
+GNEWS_QUERIES = [
+    {
+        "name": "Global Fed & Liquidity",
+        "query": '(Bloomberg OR Reuters OR WSJ OR "Financial Times") ("Federal Reserve" OR FOMC OR "interest rates" OR Powell OR Warsh OR inflation OR "Treasury yields")',
+        "lang": "en",
+    },
+    {
+        "name": "Global US Economy, Debt & Geopolitics",
+        "query": '(Bloomberg OR Reuters OR WSJ) ("US economy" OR "national debt" OR deficit OR Bessent OR tariffs OR "Treasury" OR "oil" OR "gold")',
+        "lang": "en",
+    },
+    {
+        "name": "Global Foreign Flows & Korea",
+        "query": '(Bloomberg OR Reuters OR "Financial Times") ("Korea" OR "KOSPI" OR "won" OR "Bank of Korea" OR "BOJ" OR "yen")',
+        "lang": "en",
+    },
+    {
+        "name": "Global AI Chips & Power Grid",
+        "query": '(Bloomberg OR Reuters OR CNBC OR WSJ) ("Nvidia" OR TSMC OR HBM OR DeepSeek OR "AI chips" OR "power grid" OR "data center")',
+        "lang": "en",
+    },
+    {
+        "name": "국내 연준·미국경제·환율 (한경/매경/인포맥스/조선)",
+        "query": '("연준" OR FOMC OR "미 국채" OR "베센트" OR "원/달러" OR "달러/원" OR "외국인 순매수" OR "외국인 순매도" OR "코스피")',
+        "lang": "ko",
+    },
+    {
+        "name": "국내 거시·한은·AI반도체 (한경/매경/인포맥스/조선)",
+        "query": '("한국은행" OR "금통위" OR "기준금리" OR "수출" OR "HBM" OR "AI 반도체" OR "전력망" OR "변압기")',
+        "lang": "ko",
+    },
+]
 
 SECTION_DEFINITIONS = {
     "fed_liquidity": {
         "section_no": 2,
         "title": "연준 정책 및 유동성 동향",
         "sub": "Fed Policy, Interest Rates, QT & Global Liquidity",
-        "icon": "🏛️"
+        "icon": "🏛️",
     },
     "us_economy": {
         "section_no": 3,
         "title": "미국 경제 관련 주요 뉴스 요약",
         "sub": "US Debt, Deficit, Treasury Issuance & Macro Economy",
-        "icon": "🇺🇸"
+        "icon": "🇺🇸",
     },
     "foreign_flows_korea": {
         "section_no": 4,
         "title": "한국 외국인 투자자 수급 및 국내 증시 영향",
         "sub": "Foreign Inflows, FX Impact & KOSPI Semiconductor Stocks",
-        "icon": "🇰🇷"
+        "icon": "🇰🇷",
     },
     "korea_economy": {
         "section_no": 5,
         "title": "국내 경제 관련 주요 뉴스 요약",
         "sub": "Bank of Korea, Exports, Domestic Inflation & Debt Trends",
-        "icon": "📈"
+        "icon": "📈",
     },
     "ai_hegemony": {
         "section_no": 6,
         "title": "AI 패권 전쟁 & 반도체·전력 인프라 동향",
         "sub": "AI Chips, HBM, Datacenter Power Grid, DeepSeek & US-China Rivalry",
-        "icon": "🤖"
-    }
+        "icon": "🤖",
+    },
 }
 
 DEFAULT_SWELL_KEYWORDS = [
@@ -168,451 +186,657 @@ DEFAULT_SWELL_KEYWORDS = [
     "희토류", "히토류", "rare earth", "rare earths", "핵심광물", "critical minerals",
     "그린란드", "greenland", "1500원", "1600원", "패권",
     "이란", "iran", "호르무즈", "hormuz", "strait of hormuz", "중동", "middle east",
-    "우크라이나", "ukraine", "러시아 우크라이나", "russia ukraine", "지정학"
+    "우크라이나", "ukraine", "러시아 우크라이나", "russia ukraine", "지정학",
 ]
 
 DEFAULT_IMPACT_KEYWORDS = [
     "fomc", "금리 결정", "금리 인하", "금리 인상", "rate cut", "rate hike", "파월",
     "powell", "긴급", "shock", "쇼크", "surprise", "서프라이즈", "사상 최대", "record high",
-    "경고", "warning", "폭등", "폭락", "crash", "surge", "순매도", "순매수", "외국인"
+    "경고", "warning", "폭등", "폭락", "crash", "surge", "순매도", "순매수", "외국인",
 ]
 
-TIER1_PUBLISHERS = ["Bloomberg", "Reuters", "Wall Street Journal", "Financial Times", "MarketWatch", "연합인포맥스", "한국경제", "매일경제"]
+TIER1_PUBLISHERS = [
+    "Bloomberg", "Reuters", "Wall Street Journal", "Financial Times",
+    "MarketWatch", "CNBC", "Federal Reserve", "연합인포맥스", "한국경제", "매일경제", "연합뉴스",
+]
 
-def load_keywords_config():
-    """Loads customized keywords configuration from keywords.json."""
+# Boundary-safe categorization rules
+CAT_AI_RE = re.compile(
+    r"(?:\bai\b|\bnvidia\b|\btsmc\b|\bhbm\b|\bdeepseek\b|\bpower\s*grid\b|\btransformer\b|"
+    r"\bdata\s*center\b|\bcopper\b|\bsmr\b|\bsemiconductors?\b|\bhynix\b|\brare\s*earths?\b|"
+    r"엔비디아|딥시크|전력망|변압기|데이터센터|구리|원전|반도체|하이닉스|삼성전자|희토류)",
+    re.I,
+)
+CAT_FOREIGN_RE = re.compile(
+    r"(?:\bforeign\s+(?:investors?|inflows?|outflows?|selling|buying)\b|\bkospi\b|\bkosdaq\b|"
+    r"\busd/krw\b|\bwon\b|"
+    r"외국인|순매수|순매도|코스피|코스닥|환율|원/달러|달러/원|원화|달러선물)",
+    re.I,
+)
+CAT_KOREA_RE = re.compile(
+    r"(?:\bbok\b|\bbank\s+of\s+korea\b|"
+    r"한국은행|한은|금통위|기준금리|이창용|가계부채|부동산|주담대|수출입|소비자물가|경상수지|경제성장률|내수)",
+    re.I,
+)
+CAT_FED_RE = re.compile(
+    r"(?:\bfed\b|\bfederal\s+reserve\b|\bfomc\b|\bpowell\b|\bwarsh\b|\bqt\b|\bqe\b|"
+    r"\breverse\s+repo\b|\brrp\b|\becb\b|\bboj\b|\brate\s+(?:cut|hike|cuts|hikes)\b|\binterest\s+rates?\b|"
+    r"연준|파월|워시|양적긴축|역레포|일본은행|유동성|금리\s*인하|금리\s*인상|통화정책)",
+    re.I,
+)
+
+MACRO_RELEVANCE_RE = re.compile(
+    r"(?:\bfed\b|\bfederal\s+reserve\b|\bfomc\b|\bpowell\b|\bwarsh\b|\btreasur(?:y|ies)\b|"
+    r"\byields?\b|\binflation\b|\bcpi\b|\bpce\b|\bgdp\b|\btariffs?\b|\bdebt\b|\bdeficit\b|"
+    r"\bbessent\b|\beconom(?:y|ic)\b|\brecession\b|\bcentral\s+bank\b|\bboj\b|\becb\b|"
+    r"\byen\b|\bdollar\b|\bgold\b|\boil\b|\bcrude\b|\bcopper\b|\bmarkets?\b|\bstocks?\b|"
+    r"\bs&p\s*500\b|\bnasdaq\b|\bkospi\b|\bkosdaq\b|\bnvidia\b|\btsmc\b|\bhbm\b|"
+    r"\bsemiconductors?\b|\bpower\s*grid\b|\bdeepseek\b|\bai\b|\biran\b|\bhormuz\b|"
+    r"경제|금리|물가|인플레|연준|파월|국채|국고채|환율|달러|엔화|유가|원유|금값|금\s*시세|"
+    r"코스피|코스닥|증시|외국인|순매수|순매도|한국은행|한은|금통위|수출|반도체|엔비디아|"
+    r"하이닉스|삼성전자|전력망|변압기|원전|관세|재무부|부채|재정|유동성|부동산|가계부채)",
+    re.I,
+)
+
+NOISE_EXCLUSION_RE = re.compile(
+    r"(?:wire\s+fraud|lottery|powerball|mega\s+millions|horoscope|celebrity|dating\s+advice|"
+    r"my\s+(?:son|daughter|husband|wife)|inheritance|estate\s+planning|travel\s+tips|"
+    r"\bnba\b|\bnfl\b|\bmlb\b|\bnhl\b|\bncaa\b|norman\s+powell|dwight\s+powell|"
+    r"\bbulls\b|\bspurs\b|\blakers\b|\bwarriors\b|\bceltics\b|\bplayoffs\b|\btouchdown\b|"
+    r"거짓\s*판례|법조계|샤넬|면세점|연예|아이돌|프로야구|프로축구|운세|날씨|맛집|로또\s*당첨)",
+    re.I,
+)
+
+STOPWORDS = {
+    "the", "and", "for", "that", "with", "from", "this", "into", "over", "after", "amid",
+    "says", "said", "will", "could", "would", "may", "are", "was", "were", "has", "have",
+    "had", "its", "their", "about", "more", "than", "ahead", "back", "new", "year", "years",
+    "market", "markets", "stock", "stocks", "news", "report", "reports",
+    "관련", "대한", "통해", "위해", "따르면", "가운데", "전망", "우려", "상승", "하락",
+}
+
+
+def _compile_keyword_regex(kw: str) -> re.Pattern:
+    escaped = re.escape(kw.strip())
+    if re.fullmatch(r"[A-Za-z0-9\s\-\./]+", kw.strip()):
+        return re.compile(rf"\b{escaped}\b", re.IGNORECASE)
+    return re.compile(escaped, re.IGNORECASE)
+
+
+def load_keywords_config() -> Dict[str, Any]:
+    """Load customized keywords configuration from keywords.json."""
     config_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "keywords.json")
     cfg = {
         "score_threshold": 20,
         "swell_keywords": DEFAULT_SWELL_KEYWORDS,
-        "impact_keywords": DEFAULT_IMPACT_KEYWORDS
+        "impact_keywords": DEFAULT_IMPACT_KEYWORDS,
     }
     if os.path.exists(config_path):
         try:
             with open(config_path, "r", encoding="utf-8") as f:
                 data = json.load(f)
-                cfg["score_threshold"] = data.get("score_threshold", 20)
-                cfg["swell_keywords"] = data.get("swell_keywords", DEFAULT_SWELL_KEYWORDS)
-                cfg["impact_keywords"] = data.get("impact_keywords", DEFAULT_IMPACT_KEYWORDS)
+            cfg["score_threshold"] = data.get("score_threshold", 20)
+            cfg["swell_keywords"] = data.get("swell_keywords", DEFAULT_SWELL_KEYWORDS)
+            cfg["impact_keywords"] = data.get("impact_keywords", DEFAULT_IMPACT_KEYWORDS)
         except Exception as e:
             print(f"[Warning] Failed to load keywords.json: {e}")
     return cfg
 
+
+def load_sources_preferences() -> Tuple[Set[str], Set[str], List[Dict[str, Any]]]:
+    """
+    Read sources.json so [출처 관리] ON/OFF and custom domains are respected.
+    Returns (disabled_domains, disabled_names, custom_enabled_sources).
+    """
+    sources_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "sources.json")
+    disabled_domains: Set[str] = set()
+    disabled_names: Set[str] = set()
+    custom_sources: List[Dict[str, Any]] = []
+
+    if not os.path.exists(sources_path):
+        return disabled_domains, disabled_names, custom_sources
+
+    builtin_domains = {
+        "federalreserve.gov", "libertystreeteconomics.newyorkfed.org", "bloomberg.com",
+        "reuters.com", "wsj.com", "cnbc.com", "ft.com", "economist.com", "nytimes.com",
+        "ecb.europa.eu", "boj.or.jp", "asia.nikkei.com", "caixinglobal.com", "scmp.com",
+        "goldmansachs.com", "imf.org", "bis.org", "bok.or.kr", "einfomax.co.kr",
+        "hankyung.com", "mk.co.kr", "yna.co.kr", "chosunbiz.com", "theinformation.com",
+        "marketwatch.com",
+    }
+
+    try:
+        with open(sources_path, "r", encoding="utf-8") as f:
+            items = json.load(f)
+        if not isinstance(items, list):
+            return disabled_domains, disabled_names, custom_sources
+
+        for s in items:
+            domain = (s.get("domain") or "").replace("www.", "").strip().lower()
+            name = (s.get("name") or "").strip()
+            enabled = s.get("enabled", True) is not False
+
+            if not enabled:
+                if domain:
+                    disabled_domains.add(domain)
+                if name:
+                    disabled_names.add(name.lower())
+            elif domain and (str(s.get("id", "")).startswith("custom_") or domain not in builtin_domains):
+                is_kr = domain.endswith(".kr") or has_hangul(name)
+                custom_sources.append({
+                    "name": name or domain,
+                    "domain": domain,
+                    "lang": "ko" if is_kr else "en",
+                })
+    except Exception as e:
+        print(f"[Warning] Failed to load sources.json: {e}")
+
+    return disabled_domains, disabled_names, custom_sources
+
+
 KEYWORDS_CFG = load_keywords_config()
 
-def calculate_importance_score(title: str, summary: str, publisher: str) -> (int, str, str):
-    """Calculates Importance Score (0~100) based on Park Jong-hoon's Framework."""
-    text = f"{title} {summary}".lower()
+
+def calculate_importance_score(
+    title: str,
+    summary: str,
+    publisher: str,
+    swell_patterns: List[re.Pattern],
+    impact_patterns: List[re.Pattern],
+) -> Tuple[int, str, str]:
+    """Calculate Importance Score (0~100) using boundary-safe keyword matching."""
+    text = f"{title} {summary}"
     score = 10
 
-    for kw in KEYWORDS_CFG["swell_keywords"]:
-        if kw.lower() in text:
+    for pat in swell_patterns:
+        if pat.search(text):
             score += 25
             break
 
-    for kw in KEYWORDS_CFG["impact_keywords"]:
-        if kw.lower() in text:
+    for pat in impact_patterns:
+        if pat.search(text):
             score += 20
             break
 
+    pub_low = publisher.lower()
     for t1 in TIER1_PUBLISHERS:
-        if t1.lower() in publisher.lower():
+        if t1.lower() in pub_low:
             score += 15
             break
 
     if score >= 60:
-        badge_label = "🔥 특급 너울"
-        badge_class = "tier-swell"
-    elif score >= 40:
-        badge_label = "⭐ 주요 파도"
-        badge_class = "tier-wave"
-    else:
-        badge_label = "📌 체크"
-        badge_class = "tier-check"
+        return score, "🔥 특급 너울", "tier-swell"
+    if score >= 40:
+        return score, "⭐ 주요 파도", "tier-wave"
+    return score, "📌 체크", "tier-check"
 
-    return score, badge_label, badge_class
 
-def are_articles_similar(art1: Dict[str, Any], art2: Dict[str, Any]) -> bool:
-    """Checks if two articles are reporting on the same event/topic."""
-    t1 = re.sub(r'[^a-zA-Z0-9가-힣\s]', ' ', art1["title_raw"]).lower()
-    t2 = re.sub(r'[^a-zA-Z0-9가-힣\s]', ' ', art2["title_raw"]).lower()
+def parse_pub_date(pub_date_str: str) -> Optional[datetime]:
+    """Parse RFC 2822 / ISO RSS date string into timezone-aware UTC datetime."""
+    if not pub_date_str:
+        return None
+    s = pub_date_str.strip()
+    try:
+        dt = email.utils.parsedate_to_datetime(s)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+    except Exception:
+        pass
 
-    # 1. String similarity
-    ratio = SequenceMatcher(None, t1, t2).ratio()
-    if ratio >= 0.42:
-        return True
+    try:
+        dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+    except Exception:
+        return None
 
-    # 2. Distinctive Keyword Overlap
-    words1 = set(w for w in t1.split() if len(w) >= 2)
-    words2 = set(w for w in t2.split() if len(w) >= 2)
-    common_words = words1.intersection(words2)
 
-    # Core macro terms
-    core_anchors = {"fomc", "powell", "파월", "금리", "inflation", "인플레이션", "tga", "bessent", "베센트",
-                    "debt", "부채", "hbm", "nvidia", "엔비디아", "deepseek", "딥시크", "외국인", "코스피", "kospi",
-                    "환율", "유가", "oil", "gold", "금값", "비트코인", "bitcoin", "전력망", "변압기", "희토류"}
+def _normalize_publisher(name: str) -> str:
+    low = (name or "").lower()
+    mappings = [
+        ("bloomberg", "Bloomberg"),
+        ("reuters", "Reuters"),
+        ("wall street journal", "Wall Street Journal"),
+        ("wsj", "Wall Street Journal"),
+        ("financial times", "Financial Times"),
+        ("cnbc", "CNBC"),
+        ("marketwatch", "MarketWatch"),
+        ("federal reserve", "Federal Reserve"),
+        ("yahoo", "Yahoo Finance"),
+        ("investing", "Investing.com"),
+        ("인포맥스", "연합인포맥스"),
+        ("한국경제", "한국경제"),
+        ("한경", "한국경제"),
+        ("매일경제", "매일경제"),
+        ("매경", "매일경제"),
+        ("연합뉴스", "연합뉴스"),
+        ("조선비즈", "조선비즈"),
+        ("조선일보", "조선일보"),
+        ("뉴데일리", "뉴데일리"),
+        ("뉴스핌", "뉴스핌"),
+        ("머니투데이", "머니투데이"),
+    ]
+    for key, canonical in mappings:
+        if key in low:
+            return canonical
+    return (name or "News").strip()
 
-    shared_core = common_words.intersection(core_anchors)
-    if len(shared_core) >= 2 or (len(shared_core) >= 1 and len(common_words) >= 3):
-        return True
 
-    return False
-
-def cluster_similar_articles(articles: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """
-    Clusters similar articles into single master cards with related articles attached.
-    Ensures high news diversity without losing any source links!
-    """
-    clusters = []  # List of master article objects
-
-    for art in articles:
-        matched_cluster = None
-        for c in clusters:
-            if are_articles_similar(c, art):
-                matched_cluster = c
-                break
-
-        if matched_cluster:
-            # Add to cluster's related articles list (avoid duplicating exact source)
-            if "related_raw" not in matched_cluster:
-                matched_cluster["related_raw"] = []
-            matched_cluster["related_raw"].append(art)
-        else:
-            art["related_raw"] = []
-            clusters.append(art)
-
-    return clusters
-
-def is_korean_text(text: str) -> bool:
-    """Checks if text contains Hangul characters."""
-    return bool(re.search(r'[가-힣]', text))
-
-def extract_source_name(title: str, item_elem: ET.Element, default_src: str) -> (str, str):
-    """Extracts cleaner source name and clean title."""
+def extract_source_name(title: str, item_elem: ET.Element, default_src: str) -> Tuple[str, str]:
+    """Extract publisher cleanly WITHOUT truncating hyphenated words like AI-Fueled."""
     source_name = default_src
-
     src_elem = item_elem.find("source")
+
+    clean_title = title.strip()
     if src_elem is not None and src_elem.text:
         source_name = src_elem.text.strip()
+        suffix_pat = re.compile(rf"\s+-\s+{re.escape(source_name)}$", re.IGNORECASE)
+        clean_title = suffix_pat.sub("", clean_title).strip()
     else:
-        match = re.search(r'\s*-\s*([A-Za-z0-9가-힣\s\.\,\'\&]+)$', title)
-        if match:
-            extracted = match.group(1).strip()
-            if len(extracted) < 25:
-                source_name = extracted
+        # Only strip trailing " - Publisher" when spaces surround the hyphen
+        m = re.search(r"\s+-\s+([^-]{1,35})$", clean_title)
+        if m:
+            candidate = m.group(1).strip()
+            if len(candidate) <= 30 and not re.search(r"^(?:from|to|in|on|at|with)\b", candidate, re.I):
+                source_name = candidate
+                clean_title = clean_title[: m.start()].strip()
 
-    clean_title = re.sub(r'\s*-\s*[A-Za-z0-9가-힣\s\.\,\'\&]+$', '', title).strip()
+    return clean_title, _normalize_publisher(source_name)
 
-    source_lower = source_name.lower()
-    if "bloomberg" in source_lower:
-        source_name = "Bloomberg"
-    elif "reuters" in source_lower:
-        source_name = "Reuters"
-    elif "wall street journal" in source_lower or "wsj" in source_lower:
-        source_name = "Wall Street Journal"
-    elif "financial times" in source_lower or "ft.com" in source_lower:
-        source_name = "Financial Times"
-    elif "cnbc" in source_lower:
-        source_name = "CNBC"
-    elif "marketwatch" in source_lower:
-        source_name = "MarketWatch"
-    elif "yahoo" in source_lower:
-        source_name = "Yahoo Finance"
-    elif "investing" in source_lower:
-        source_name = "Investing.com"
-    elif "인포맥스" in source_lower:
-        source_name = "연합인포맥스"
-    elif "한경" in source_lower or "한국경제" in source_lower:
-        source_name = "한국경제"
-    elif "매경" in source_lower or "매일경제" in source_lower:
-        source_name = "매일경제"
-    elif "연합뉴스" in source_lower:
-        source_name = "연합뉴스"
-    elif "조선일보" in source_lower:
-        source_name = "조선일보"
-    elif "뉴스핌" in source_lower:
-        source_name = "뉴스핌"
-
-    return clean_title, source_name
 
 def determine_article_category(title: str, summary: str) -> str:
-    """Dynamically categorizes news into one of the 5 news sections based on actual keywords."""
-    text = f"{title} {summary}".lower()
-
-    # 1. Section 6: AI Hegemony & Infra
-    ai_keys = ["ai", "nvidia", "엔비디아", "tsmc", "hbm", "deepseek", "딥시크", "power grid", "전력망",
-               "transformer", "변압기", "datacenter", "데이터센터", "copper", "구리", "smr", "원전",
-               "semiconductor", "반도체", "하이닉스", "삼성전자", "hynix", "rare earth", "희토류"]
-    if any(k in text for k in ai_keys):
+    """Categorize news into one of the 5 standard sections with word-boundary accuracy."""
+    text = f"{title} {summary}"
+    if CAT_AI_RE.search(text):
         return "ai_hegemony"
-
-    # 2. Section 4: Foreign Flows & KRW FX
-    foreign_keys = ["외국인", "순매수", "순매도", "foreign investors", "kospi", "코스피", "kosdaq", "코스닥",
-                    "환율", "원/달러", "달러/원", "원화", "달러선물", "usd/krw", "won"]
-    if any(k in text for k in foreign_keys):
+    if CAT_FOREIGN_RE.search(text):
         return "foreign_flows_korea"
-
-    # 3. Section 5: Korea Domestic Macro
-    korea_keys = ["한국은행", "금통위", "기준금리", "이창용", "bok", "가계부채", "부동산", "수출입", "소비자물가", "경제성장률"]
-    if any(k in text for k in korea_keys):
+    if CAT_KOREA_RE.search(text):
         return "korea_economy"
-
-    # 4. Section 2: Fed & Global Central Banks
-    fed_keys = ["연준", "fed", "federal reserve", "fomc", "파월", "powell", "qt", "양적긴축", "역레포",
-                "rrp", "ecb", "boj", "일본은행", "유동성", "금리 인하", "금리 인상", "rate cut", "rate hike", "통화정책"]
-    if any(k in text for k in fed_keys):
+    if CAT_FED_RE.search(text):
         return "fed_liquidity"
-
-    # 5. Section 3: US Economy, Debt & Global Macro (Default for general global macro)
     return "us_economy"
 
-def is_korean_content(text: str, category: str = "") -> bool:
-    if any(k in text for k in (".kr", "한국", "한경", "매경", "연합", "조선", "인포맥스", "금통위", "하이닉스", "삼성전자")):
+
+def is_macro_relevant(title: str, summary: str, is_fed_feed: bool = False) -> bool:
+    """Ensure general news feeds only contribute genuine macro/financial/AI-infra stories."""
+    if is_fed_feed:
         return True
-    return bool(re.search(r'[가-힣]', text))
+    blob = f"{title} {summary}"
+    if NOISE_EXCLUSION_RE.search(blob):
+        return False
+    return bool(MACRO_RELEVANCE_RE.search(blob))
 
-def fetch_rss_feed(source_cfg: Dict[str, Any]) -> List[Dict[str, Any]]:
-    """Fetches and parses news from a media source by search query or RSS URL."""
-    is_kr = (source_cfg.get("lang") == "ko") or is_korean_content(source_cfg.get("name", "") + " " + source_cfg.get("query", ""))
-    locale_params = "hl=ko&gl=KR&ceid=KR:ko" if is_kr else "hl=en-US&gl=US&ceid=US:en"
 
-    if source_cfg.get("url"):
-        feed_url = source_cfg["url"]
-    elif source_cfg.get("query"):
-        q_encoded = urllib.parse.quote(source_cfg["query"])
-        feed_url = f"https://news.google.com/rss/search?q={q_encoded}&{locale_params}"
-    else:
-        domain_raw = source_cfg.get("domain") or source_cfg.get("website", "")
-        domain_clean = domain_raw.replace("https://", "").replace("http://", "").replace("www.", "").split("/")[0].strip()
-        if not domain_clean:
-            return []
-        feed_url = f"https://news.google.com/rss/search?q={urllib.parse.quote(domain_clean)}&{locale_params}"
+def _is_source_disabled(
+    publisher: str,
+    link: str,
+    feed_domain: str,
+    disabled_domains: Set[str],
+    disabled_names: Set[str],
+) -> bool:
+    if feed_domain and feed_domain.lower() in disabled_domains:
+        return True
+    pub_low = publisher.lower()
+    for dn in disabled_names:
+        if pub_low and pub_low in dn:
+            return True
+    link_low = (link or "").lower()
+    for dd in disabled_domains:
+        if dd in link_low:
+            return True
+    return False
 
-    headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-    }
 
-    articles = []
+def _fetch_single_feed(
+    feed_url: str,
+    default_source: str,
+    feed_domain: str,
+    is_official: bool,
+    now_utc: datetime,
+    max_age_hours: float,
+    disabled_domains: Set[str],
+    disabled_names: Set[str],
+) -> List[Dict[str, Any]]:
+    articles: List[Dict[str, Any]] = []
     try:
-        req = urllib.request.Request(feed_url, headers=headers)
+        req = urllib.request.Request(feed_url, headers=UA_HEADERS)
         with urllib.request.urlopen(req, timeout=12) as resp:
             content = resp.read()
-            root = ET.fromstring(content)
-
-            for item in root.findall(".//item"):
-                raw_title = item.findtext("title", "").strip()
-                link = item.findtext("link", "").strip()
-                desc = item.findtext("description", "").strip()
-                pub_date = item.findtext("pubDate", "").strip()
-
-                if not raw_title or not link:
-                    continue
-
-                clean_title, publisher = extract_source_name(raw_title, item, source_cfg.get("name") or domain_clean)
-                clean_desc = clean_html(desc)
-
-                cat = determine_article_category(clean_title, clean_desc)
-                sec_info = SECTION_DEFINITIONS[cat]
-
-                articles.append({
-                    "source": publisher,
-                    "title_raw": clean_title,
-                    "summary_raw": clean_desc[:260] + ("..." if len(clean_desc) > 260 else ""),
-                    "original_url": link,
-                    "category": cat,
-                    "section_no": sec_info["section_no"],
-                    "section_title": sec_info["title"],
-                    "section_icon": sec_info["icon"],
-                    "pub_date": pub_date
-                })
-
+        root = ET.fromstring(content)
     except Exception as e:
-        print(f"[Warning] Failed to fetch feed for {source_cfg.get('id')}: {e}")
+        print(f"[Warning] Failed to fetch feed ({default_source}): {e}")
+        return articles
+
+    is_fed_feed = feed_domain == "federalreserve.gov"
+
+    for item in root.findall(".//item"):
+        raw_title = clean_html(item.findtext("title", ""))
+        link = (item.findtext("link", "") or "").strip()
+        raw_desc = clean_html(item.findtext("description", ""))
+        pub_date_str = (item.findtext("pubDate", "") or "").strip()
+
+        if not raw_title or not link:
+            continue
+
+        dt_utc = parse_pub_date(pub_date_str)
+        if not dt_utc:
+            continue
+
+        age_hours = (now_utc - dt_utc).total_seconds() / 3600.0
+        if age_hours < -2.0 or age_hours > max_age_hours:
+            continue
+
+        clean_title, publisher = extract_source_name(raw_title, item, default_source)
+        if len(clean_title) < 6:
+            continue
+
+        if _is_source_disabled(publisher, link, feed_domain, disabled_domains, disabled_names):
+            continue
+
+        lead_raw = raw_desc[:320] if is_official else ""
+        if not is_macro_relevant(clean_title, lead_raw, is_fed_feed=is_fed_feed):
+            continue
+
+        cat = determine_article_category(clean_title, lead_raw)
+        sec_info = SECTION_DEFINITIONS[cat]
+        dt_kst = dt_utc.astimezone(KST)
+
+        articles.append(
+            {
+                "source": publisher,
+                "title_raw": clean_title,
+                "lead_raw": lead_raw,
+                "original_url": link,
+                "category": cat,
+                "section_no": sec_info["section_no"],
+                "section_title": sec_info["title"],
+                "section_icon": sec_info["icon"],
+                "pub_date": pub_date_str,
+                "pub_ts": int(dt_utc.timestamp()),
+                "pub_kst": dt_kst.strftime("%Y-%m-%d %H:%M"),
+                "age_hours": round(max(0.0, age_hours), 1),
+                "is_official": is_official,
+            }
+        )
 
     return articles
 
-def crawl_and_process_news(score_threshold: int = None, max_items_per_category: int = 15) -> List[Dict[str, Any]]:
-    """
-    Fetches news across all sources, scores importance, clusters similar articles,
-    and displays ALL qualified topic clusters with multi-source links.
-    """
-    global KEYWORDS_CFG
-    KEYWORDS_CFG = load_keywords_config()
-    threshold = score_threshold if score_threshold is not None else KEYWORDS_CFG.get("score_threshold", 20)
 
-    active_sources = load_sources_config()
+def _title_dedup_key(title: str) -> str:
+    t = re.sub(r"^(?:\[[^\]]+\]\s*|Watch:\s*|Live(?:\s+Q&A)?:\s*)+", "", title, flags=re.I)
+    return re.sub(r"[^a-zA-Z0-9가-힣]", "", t).lower()
 
-    raw_articles = []
-    seen_titles = set()
 
-    for src in active_sources:
-        items = fetch_rss_feed(src)
-        for it in items:
-            normalized_title = re.sub(r'[^a-zA-Z0-9가-힣]', '', it["title_raw"]).lower()
-            if normalized_title in seen_titles or len(it["title_raw"]) < 6:
-                continue
-            seen_titles.add(normalized_title)
-            raw_articles.append(it)
-        time.sleep(0.06)
+def _meaningful_tokens(title: str) -> Set[str]:
+    cleaned = re.sub(r"[^a-zA-Z0-9가-힣\s]", " ", title.lower())
+    return {w for w in cleaned.split() if len(w) >= 2 and w not in STOPWORDS}
 
-def select_diverse_clusters(clustered: List[Dict[str, Any]], max_items: int = 8, max_per_publisher: int = 2) -> List[Dict[str, Any]]:
-    """
-    Selects top clusters while enforcing publisher diversity quotas.
-    Prevents any single publisher (e.g. 연합인포맥스) from dominating the section,
-    ensuring a balanced mix of global media (Bloomberg, Reuters, CNBC, WSJ) and domestic presses.
-    """
-    selected = []
-    pub_counts = {}
-    deferred = []
 
-    # 1단계: 언론사당 최대 max_per_publisher(2개)까지 균형 선발
+def are_articles_similar(art1: Dict[str, Any], art2: Dict[str, Any]) -> bool:
+    """Check if two articles report on the same concrete event without over-merging."""
+    t1 = re.sub(r"[^a-zA-Z0-9가-힣\s]", " ", art1["title_raw"]).lower()
+    t2 = re.sub(r"[^a-zA-Z0-9가-힣\s]", " ", art2["title_raw"]).lower()
+
+    if SequenceMatcher(None, t1, t2).ratio() >= 0.55:
+        return True
+
+    w1 = _meaningful_tokens(art1["title_raw"])
+    w2 = _meaningful_tokens(art2["title_raw"])
+    if not w1 or not w2:
+        return False
+
+    common = w1.intersection(w2)
+    union_len = len(w1.union(w2))
+    jaccard = len(common) / union_len if union_len else 0.0
+
+    if len(common) >= 3 and jaccard >= 0.35:
+        return True
+    if len(common) >= 2 and jaccard >= 0.45:
+        return True
+    return False
+
+
+def cluster_similar_articles(articles: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Cluster similar articles under a master while keeping only distinct-publisher links."""
+    clusters: List[Dict[str, Any]] = []
+    for art in articles:
+        matched = None
+        for c in clusters:
+            if are_articles_similar(c, art):
+                matched = c
+                break
+        if matched:
+            matched.setdefault("related_raw", []).append(art)
+        else:
+            art["related_raw"] = []
+            clusters.append(art)
+    return clusters
+
+
+def select_diverse_clusters(
+    clustered: List[Dict[str, Any]],
+    max_items: int = 6,
+    max_per_publisher: int = 2,
+) -> List[Dict[str, Any]]:
+    """Enforce publisher diversity quota so no single outlet dominates a section."""
+    selected: List[Dict[str, Any]] = []
+    pub_counts: Dict[str, int] = {}
+    deferred: List[Dict[str, Any]] = []
+
     for c in clustered:
         pub = c.get("source", "Unknown")
         if pub_counts.get(pub, 0) < max_per_publisher:
             selected.append(c)
             pub_counts[pub] = pub_counts.get(pub, 0) + 1
             if len(selected) >= max_items:
-                break
+                return selected
         else:
             deferred.append(c)
 
-    # 2단계: 전체 목표 수량(max_items)이 부족할 경우에만 보충
-    if len(selected) < max_items:
-        for c in deferred:
-            selected.append(c)
-            if len(selected) >= max_items:
-                break
-
+    for c in deferred:
+        selected.append(c)
+        if len(selected) >= max_items:
+            break
     return selected
 
-def crawl_and_process_news(score_threshold: int = None, max_items_per_category: int = 10) -> List[Dict[str, Any]]:
-    """
-    Fetches news across all sources, scores importance, clusters similar articles,
-    applies publisher diversity quota, and displays qualified topic clusters with multi-source links.
-    """
+
+def crawl_and_process_news(
+    score_threshold: Optional[int] = None,
+    max_items_per_category: int = 6,
+) -> List[Dict[str, Any]]:
+    """Run the 2-track fresh news pipeline and return translated, clustered items."""
     global KEYWORDS_CFG
     KEYWORDS_CFG = load_keywords_config()
     threshold = score_threshold if score_threshold is not None else KEYWORDS_CFG.get("score_threshold", 20)
 
-    active_sources = load_sources_config()
+    swell_patterns = [_compile_keyword_regex(k) for k in KEYWORDS_CFG.get("swell_keywords", DEFAULT_SWELL_KEYWORDS) if k.strip()]
+    impact_patterns = [_compile_keyword_regex(k) for k in KEYWORDS_CFG.get("impact_keywords", DEFAULT_IMPACT_KEYWORDS) if k.strip()]
 
-    raw_articles = []
-    seen_titles = set()
+    disabled_domains, disabled_names, custom_sources = load_sources_preferences()
 
-    for src in active_sources:
-        items = fetch_rss_feed(src)
+    now_utc = datetime.now(timezone.utc)
+    now_kst = now_utc.astimezone(KST)
+    is_weekend_or_mon = now_kst.weekday() in (6, 0)
+    when_clause = "when:3d" if is_weekend_or_mon else "when:2d"
+    max_age_hours = 78.0 if is_weekend_or_mon else 48.0
+
+    raw_articles: List[Dict[str, Any]] = []
+    seen_titles: Set[str] = set()
+    seen_urls: Set[str] = set()
+
+    def _ingest(items: List[Dict[str, Any]]) -> None:
         for it in items:
-            normalized_title = re.sub(r'[^a-zA-Z0-9가-힣]', '', it["title_raw"]).lower()
-            if normalized_title in seen_titles or len(it["title_raw"]) < 6:
+            t_key = _title_dedup_key(it["title_raw"])
+            u_key = it["original_url"]
+            if not t_key or t_key in seen_titles or u_key in seen_urls:
                 continue
-            seen_titles.add(normalized_title)
+            seen_titles.add(t_key)
+            seen_urls.add(u_key)
             raw_articles.append(it)
+
+    # Track 1: Official RSS Feeds (preferred for real leads and direct URLs)
+    for feed in OFFICIAL_RSS_FEEDS:
+        items = _fetch_single_feed(
+            feed_url=feed["url"],
+            default_source=feed["source"],
+            feed_domain=feed["domain"],
+            is_official=True,
+            now_utc=now_utc,
+            max_age_hours=max_age_hours,
+            disabled_domains=disabled_domains,
+            disabled_names=disabled_names,
+        )
+        _ingest(items)
+        time.sleep(0.05)
+
+    # Track 2: Google News RSS Supplemental Queries + Custom Sources
+    gnews_tasks = list(GNEWS_QUERIES)
+    for cs in custom_sources:
+        gnews_tasks.append(
+            {
+                "name": cs["name"],
+                "query": f"site:{cs['domain']}",
+                "lang": cs["lang"],
+            }
+        )
+
+    for task in gnews_tasks:
+        locale = "hl=ko&gl=KR&ceid=KR:ko" if task.get("lang") == "ko" else "hl=en-US&gl=US&ceid=US:en"
+        q_full = f"{task['query']} {when_clause}"
+        feed_url = f"https://news.google.com/rss/search?q={urllib.parse.quote(q_full)}&{locale}"
+        items = _fetch_single_feed(
+            feed_url=feed_url,
+            default_source=task["name"],
+            feed_domain="",
+            is_official=False,
+            now_utc=now_utc,
+            max_age_hours=max_age_hours,
+            disabled_domains=disabled_domains,
+            disabled_names=disabled_names,
+        )
+        _ingest(items)
         time.sleep(0.06)
 
-    # Score all raw articles
-    scored_articles = []
+    # Score & rank with freshness boost
+    scored_articles: List[Dict[str, Any]] = []
     for art in raw_articles:
         score, badge_label, badge_class = calculate_importance_score(
-            art["title_raw"], art["summary_raw"], art["source"]
+            art["title_raw"], art["lead_raw"], art["source"], swell_patterns, impact_patterns
         )
         if score >= threshold:
-            scored_articles.append({
-                **art,
-                "importance_score": score,
-                "badge_label": badge_label,
-                "badge_class": badge_class
-            })
+            freshness_bonus = 15 if art["age_hours"] <= 24.0 else (5 if art["age_hours"] <= 36.0 else 0)
+            scored_articles.append(
+                {
+                    **art,
+                    "importance_score": score,
+                    "rank_score": score + freshness_bonus,
+                    "badge_label": badge_label,
+                    "badge_class": badge_class,
+                }
+            )
 
-    # Group by category and sort by score descending before clustering
-    categorized = {cat: [] for cat in SECTION_DEFINITIONS.keys()}
+    categorized: Dict[str, List[Dict[str, Any]]] = {cat: [] for cat in SECTION_DEFINITIONS}
     for art in scored_articles:
-        cat = art["category"]
-        categorized[cat].append(art)
+        categorized[art["category"]].append(art)
 
-    # Cluster within each category and apply publisher diversity quota
-    final_clusters_by_cat = {}
+    final_clusters_by_cat: Dict[str, List[Dict[str, Any]]] = {}
     for cat, arts in categorized.items():
-        arts.sort(key=lambda x: x["importance_score"], reverse=True)
+        # Prefer official feeds slightly when rank_score ties so genuine leads win master slot
+        arts.sort(key=lambda x: (x["rank_score"], 1 if x["is_official"] else 0, x["pub_ts"]), reverse=True)
         clustered = cluster_similar_articles(arts)
-        final_clusters_by_cat[cat] = select_diverse_clusters(clustered, max_items=max_items_per_category, max_per_publisher=2)
+        final_clusters_by_cat[cat] = select_diverse_clusters(
+            clustered, max_items=max_items_per_category, max_per_publisher=2
+        )
 
     total_clusters = sum(len(v) for v in final_clusters_by_cat.values())
-    print(f"\nProcessing and translating {total_clusters} diverse topic clusters (유사 기사 통합 전수 노출)...")
+    print(f"\nProcessing and translating {total_clusters} fresh topic clusters (window={when_clause})...")
 
-    # Process & Translate Masters and their Related Articles
-    final_news = []
+    final_news: List[Dict[str, Any]] = []
     for cat, clusters in final_clusters_by_cat.items():
         for master in clusters:
             title_raw = master["title_raw"]
-            summary_raw = master["summary_raw"]
+            lead_raw = master["lead_raw"]
+            is_kr = has_hangul(title_raw)
 
-            # Master translation
-            if not is_korean_text(title_raw):
+            if not is_kr:
                 title_ko = translate_to_korean(title_raw)
                 title_en = title_raw
-                raw_summary_ko = translate_to_korean(summary_raw) if summary_raw else ""
+                raw_lead_ko = translate_to_korean(lead_raw) if lead_raw else ""
                 translated_url = get_google_translated_url(master["original_url"])
             else:
                 title_ko = title_raw
                 title_en = ""
-                raw_summary_ko = summary_raw
+                raw_lead_ko = lead_raw
                 translated_url = master["original_url"]
 
-            # Process related articles in this cluster (top 4 distinct media)
-            related_articles = []
-            for rel in master.get("related_raw", [])[:4]:
+            summary_ko = clean_lead_summary(title_ko, raw_lead_ko, master["source"])
+            tags = extract_topic_tags(title_ko, title_en, summary_ko)
+
+            # Distinct-publisher related articles (never repeat master's source or duplicate same source)
+            related_articles: List[Dict[str, str]] = []
+            seen_rel_sources: Set[str] = {master["source"].lower()}
+            for rel in master.get("related_raw", []):
+                rel_src_low = rel["source"].lower()
+                if rel_src_low in seen_rel_sources:
+                    continue
+                seen_rel_sources.add(rel_src_low)
+
                 rel_title_raw = rel["title_raw"]
-                if not is_korean_text(rel_title_raw):
+                if not has_hangul(rel_title_raw):
                     rel_title_ko = translate_to_korean(rel_title_raw)
                     rel_trans_url = get_google_translated_url(rel["original_url"])
                 else:
                     rel_title_ko = rel_title_raw
                     rel_trans_url = rel["original_url"]
 
-                related_articles.append({
-                    "source": rel["source"],
-                    "title_ko": rel_title_ko,
-                    "original_url": rel["original_url"],
-                    "translated_url": rel_trans_url
-                })
+                related_articles.append(
+                    {
+                        "source": rel["source"],
+                        "title_ko": rel_title_ko,
+                        "original_url": rel["original_url"],
+                        "translated_url": rel_trans_url,
+                    }
+                )
                 time.sleep(0.03)
+                if len(related_articles) >= 3:
+                    break
 
-            # Generate Rich Macro Synthesis Summary
-            summary_ko = synthesize_macro_summary(
-                title_ko=title_ko,
-                raw_summary_ko=raw_summary_ko,
-                category=cat,
-                publisher=master["source"],
-                related_articles=related_articles
+            final_news.append(
+                {
+                    "source": master["source"],
+                    "title_ko": title_ko,
+                    "title_en": title_en,
+                    "summary_ko": summary_ko,
+                    "tags": tags,
+                    "original_url": master["original_url"],
+                    "translated_url": translated_url,
+                    "category": cat,
+                    "section_no": master["section_no"],
+                    "section_title": master["section_title"],
+                    "section_icon": master["section_icon"],
+                    "importance_score": master["importance_score"],
+                    "rank_score": master["rank_score"],
+                    "badge_label": master["badge_label"],
+                    "badge_class": master["badge_class"],
+                    "pub_date": master["pub_date"],
+                    "pub_ts": master["pub_ts"],
+                    "pub_kst": master["pub_kst"],
+                    "age_hours": master["age_hours"],
+                    "related_articles": related_articles,
+                    "crawled_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S"),
+                }
             )
+            time.sleep(0.04)
 
-            final_item = {
-                "source": master["source"],
-                "title_ko": title_ko,
-                "title_en": title_en,
-                "summary_ko": summary_ko,
-                "original_url": master["original_url"],
-                "translated_url": translated_url,
-                "category": cat,
-                "section_no": master["section_no"],
-                "section_title": master["section_title"],
-                "section_icon": master["section_icon"],
-                "importance_score": master["importance_score"],
-                "badge_label": master["badge_label"],
-                "badge_class": master["badge_class"],
-                "pub_date": master["pub_date"],
-                "related_articles": related_articles,
-                "crawled_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-            }
-            final_news.append(final_item)
-            time.sleep(0.06)
-
-    # Sort by section_no
-    final_news.sort(key=lambda x: (x["section_no"], -x["importance_score"]))
+    final_news.sort(key=lambda x: (-x["rank_score"], x["section_no"]))
     return final_news
+
 
 if __name__ == "__main__":
     news = crawl_and_process_news()
     for n in news:
-        rel_info = f" (+{len(n['related_articles'])}개 관련 보도)" if n.get("related_articles") else ""
-        print(f"[{n['section_no']} {n['section_icon']}] [{n['badge_label']}] [{n['source']}] {n['title_ko']}{rel_info}")
+        rel_info = f" (+{len(n['related_articles'])})" if n.get("related_articles") else ""
+        print(f"[{n['section_icon']} {n['badge_label']}] [{n['source']} · {n['age_hours']}h] {n['title_ko']}{rel_info}")

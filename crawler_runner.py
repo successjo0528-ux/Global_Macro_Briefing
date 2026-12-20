@@ -23,17 +23,18 @@ def run_pipeline():
     print("=" * 60)
 
     # 1. Fetch Market Indicators
-    print("\n>>> [1/2] Fetching 8+ Major Macro Indicators from Yahoo Finance...")
+    print("\n>>> [1/2] Fetching 19 Macro Indicators (Yahoo Finance, Treasury FiscalData, Naver Bond API)...")
     indicators = fetch_all_market_indicators()
     print(f"    Fetched {len(indicators)} indicators successfully.")
     for ind in indicators:
         status_symbol = "▲" if ind["status"] == "up" else ("▼" if ind["status"] == "down" else "─")
-        print(f"    - {ind['name_ko']:<18}: {ind['display_price']:>12} ({status_symbol} {ind['change_percent']:+.2f}%)")
+        name_lbl = ind.get("name_short") or ind["name_ko"]
+        print(f"    - {name_lbl:<16}: {ind['display_price']:>12} ({status_symbol} {ind['change_percent']:+.2f}%)")
 
     # 2. Fetch & Translate News
-    print("\n>>> [2/2] Fetching, Categorizing, and Translating Major Global News...")
-    news_items = crawl_and_process_news(max_items_per_category=5)
-    print(f"    Processed {len(news_items)} categorized news items successfully.")
+    print("\n>>> [2/2] Running 2-Track Fresh News Pipeline (Official RSS + Google News)...")
+    news_items = crawl_and_process_news(max_items_per_category=6)
+    print(f"    Processed {len(news_items)} fresh categorized news clusters successfully.")
 
     now = datetime.now(KST)
     weekday_kr = ["월", "화", "수", "목", "금", "토", "일"][now.weekday()]
