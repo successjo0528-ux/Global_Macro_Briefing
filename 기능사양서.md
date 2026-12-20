@@ -43,8 +43,8 @@
 ## 3. 뉴스 수집·분류·요약 아키텍처
 
 ### 🔄 2트랙 수집 & 최신성 가드 (`core/news_crawler.py`)
-* **트랙 ① 공식 RSS**: Fed Monetary Press/Speeches, ECB Press, CNBC(Economy/Markets/Finance/Tech), MarketWatch Top, FT Home, Economist Finance, BBC Business, Guardian Business, OilPrice, TechCrunch AI, 연합인포맥스(전체/채권외환), 매일경제(경제/증권), 연합뉴스 경제, 파이낸셜뉴스 증권, 이데일리 증권, 아시아경제, Investing.com 한국어(외환/원자재/경제)
-* **트랙 ② Google News 보완**: `when:2d` (일·월요일 `when:3d`) 강제 + `sources.json` 비활성 매체 제외 및 사용자 추가 도메인(`site:domain`) 자동 수집
+* **트랙 ① 공식 RSS**: Fed Monetary Press/Speeches, ECB Press, CNBC(Economy/Markets/Finance/Tech), MarketWatch Top, FT Home, Economist Finance, BBC Business, Guardian Business, Euronews Business, OilPrice, TechCrunch AI, 연합인포맥스(전체/채권외환/해외), 매일경제(경제/증권/국제), 연합뉴스(경제/마켓), 파이낸셜뉴스 증권, 이데일리(경제/증권/국제), 아시아경제 (요약 미제공 Investing.com은 Track 1 제외)
+* **트랙 ② Google News 보완**: `when:2d` (일·월요일 `when:3d`) 강제 + `sources.json` 비활성 매체 제외, 사용자 추가 도메인(`site:domain`) 자동 수집 및 동일 이슈 클러스터 내 형제 기사 요약 보완
 * **날짜 & 관련성 컷오프**: `age_hours > 48h` (일·월요일 `78h`) 기사 폐기, 비거시 잡음(사기/스포츠/연예/일반 재테크 칼럼 등) 필터링
 * **6대 뉴스 섹션 분류**:
   * `2. 🏛️ 연준 정책 및 유동성 동향` (`fed_liquidity`)
@@ -56,7 +56,7 @@
 
 ### 🌐 번역 & 요약 정제 (`core/translator.py`)
 * 영문 원문에 한글 용어를 먼저 섞지 않고 **순수 영문 번역(gtx → clients5 폴백) 후 용어 후처리**를 수행해 콩글리시 혼합을 방지합니다.
-* `clean_lead_summary()`: 제목과 다른 실제 기사 리드문이 존재하는 경우에만 1줄 요약(최대 160자)을 생성하며, 리드문이 없을 때는 상투어 없이 헤드라인·`#태그`·타 매체 묶음으로 깔끔하게 표시합니다.
+* `clean_lead_summary()`: 제목과 다른 실제 기사 리드문이 존재하는 경우에만 `...` 잘림 없는 완결 문장 단위 한글 1줄 요약을 생성하며, 리드문이 없을 때는 상투어 없이 헤드라인·`#태그`·타 매체 묶음으로 깔끔하게 표시합니다.
 * `extract_source_name()`: 단어 내부 하이픈(`AI-Fueled` 등)을 절단하지 않고 공백이 포함된 끝부분 언론사 태그(` - Publisher`)만 분리합니다.
 
 ---

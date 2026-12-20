@@ -236,7 +236,15 @@
     "name": "📊 Investing.com (외환·원자재·경제)",
     "website": "https://kr.investing.com",
     "domain": "investing.com",
-    "description": "글로벌 외환, 원자재, 거시경제 한국어 속보 공식 RSS",
+    "description": "글로벌 외환·원자재·거시경제 (RSS 요약 미제공으로 Track 1 기본 비활성)",
+    "enabled": false
+  },
+  {
+    "id": "euronews",
+    "name": "🇪🇺 Euronews Business",
+    "website": "https://www.euronews.com/business",
+    "domain": "euronews.com",
+    "description": "유럽연합·유로존 거시경제, 에너지 및 금융시장 공식 RSS",
     "enabled": true
   },
   {

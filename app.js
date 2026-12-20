@@ -137,7 +137,8 @@ const DEFAULT_SOURCES_CONFIG = [
   { id: 'techcrunch_ai', name: '🤖 TechCrunch AI', website: 'https://techcrunch.com/category/artificial-intelligence/', domain: 'techcrunch.com', description: '글로벌 AI·반도체·빅테크 속보 RSS', enabled: true },
   { id: 'bbc', name: '🇬🇧 BBC Business', website: 'https://www.bbc.com/news/business', domain: 'bbc.co.uk', description: '영국·유럽 및 글로벌 거시경제 RSS', enabled: true },
   { id: 'guardian', name: '🇬🇧 The Guardian', website: 'https://www.theguardian.com/uk/business', domain: 'theguardian.com', description: '유럽 경제·노동·정책 심층 RSS', enabled: true },
-  { id: 'investing_kr', name: '📊 Investing.com 한국어', website: 'https://kr.investing.com', domain: 'investing.com', description: '글로벌 외환·원자재·거시 속보 RSS', enabled: true }
+  { id: 'euronews', name: '🇪🇺 Euronews Business', website: 'https://www.euronews.com/business', domain: 'euronews.com', description: '유럽연합·유로존 거시·금융 공식 RSS', enabled: true },
+  { id: 'investing_kr', name: '📊 Investing.com 한국어', website: 'https://kr.investing.com', domain: 'investing.com', description: 'RSS 요약 미제공 (기본 비활성)', enabled: false }
 ];
 
 let currentKeywordsConfig = JSON.parse(JSON.stringify(DEFAULT_KEYWORDS_CONFIG));

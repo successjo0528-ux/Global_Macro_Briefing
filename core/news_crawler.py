@@ -103,6 +103,13 @@ OFFICIAL_RSS_FEEDS = [
         "lang": "ko",
     },
     {
+        "name": "매일경제 국제",
+        "url": "https://www.mk.co.kr/rss/30300018/",
+        "source": "매일경제",
+        "domain": "mk.co.kr",
+        "lang": "ko",
+    },
+    {
         "name": "연합뉴스 경제",
         "url": "https://www.yna.co.kr/rss/economy.xml",
         "source": "연합뉴스",
@@ -110,8 +117,29 @@ OFFICIAL_RSS_FEEDS = [
         "lang": "ko",
     },
     {
+        "name": "연합뉴스 마켓",
+        "url": "https://www.yna.co.kr/rss/market.xml",
+        "source": "연합뉴스",
+        "domain": "yna.co.kr",
+        "lang": "ko",
+    },
+    {
+        "name": "이데일리 경제",
+        "url": "http://rss.edaily.co.kr/economy_news.xml",
+        "source": "이데일리",
+        "domain": "edaily.co.kr",
+        "lang": "ko",
+    },
+    {
         "name": "이데일리 증권",
         "url": "http://rss.edaily.co.kr/stock_news.xml",
+        "source": "이데일리",
+        "domain": "edaily.co.kr",
+        "lang": "ko",
+    },
+    {
+        "name": "이데일리 국제",
+        "url": "http://rss.edaily.co.kr/world_news.xml",
         "source": "이데일리",
         "domain": "edaily.co.kr",
         "lang": "ko",
@@ -145,6 +173,13 @@ OFFICIAL_RSS_FEEDS = [
         "lang": "en",
     },
     {
+        "name": "Euronews Business",
+        "url": "https://www.euronews.com/rss?level=theme&name=business",
+        "source": "Euronews",
+        "domain": "euronews.com",
+        "lang": "en",
+    },
+    {
         "name": "연합인포맥스 전체",
         "url": "https://news.einfomax.co.kr/rss/allArticle.xml",
         "source": "연합인포맥스",
@@ -154,6 +189,13 @@ OFFICIAL_RSS_FEEDS = [
     {
         "name": "연합인포맥스 채권·외환",
         "url": "https://news.einfomax.co.kr/rss/S1N2.xml",
+        "source": "연합인포맥스",
+        "domain": "einfomax.co.kr",
+        "lang": "ko",
+    },
+    {
+        "name": "연합인포맥스 해외",
+        "url": "https://news.einfomax.co.kr/rss/S1N16.xml",
         "source": "연합인포맥스",
         "domain": "einfomax.co.kr",
         "lang": "ko",
@@ -192,27 +234,6 @@ OFFICIAL_RSS_FEEDS = [
         "source": "The Economist",
         "domain": "economist.com",
         "lang": "en",
-    },
-    {
-        "name": "Investing KR 외환",
-        "url": "https://kr.investing.com/rss/news_1.rss",
-        "source": "Investing.com",
-        "domain": "investing.com",
-        "lang": "ko",
-    },
-    {
-        "name": "Investing KR 원자재",
-        "url": "https://kr.investing.com/rss/news_11.rss",
-        "source": "Investing.com",
-        "domain": "investing.com",
-        "lang": "ko",
-    },
-    {
-        "name": "Investing KR 경제",
-        "url": "https://kr.investing.com/rss/news_14.rss",
-        "source": "Investing.com",
-        "domain": "investing.com",
-        "lang": "ko",
     },
 ]
 
@@ -315,8 +336,8 @@ DEFAULT_IMPACT_KEYWORDS = [
 TIER1_PUBLISHERS = [
     "Bloomberg", "Reuters", "Wall Street Journal", "Financial Times", "The Economist",
     "MarketWatch", "CNBC", "Federal Reserve", "ECB", "OilPrice", "TechCrunch",
-    "BBC", "The Guardian", "연합인포맥스", "한국경제", "매일경제", "연합뉴스",
-    "파이낸셜뉴스", "이데일리", "아시아경제", "Investing.com",
+    "BBC", "The Guardian", "Euronews", "연합인포맥스", "한국경제", "매일경제", "연합뉴스",
+    "파이낸셜뉴스", "이데일리", "아시아경제",
 ]
 
 # Boundary-safe categorization rules
@@ -431,6 +452,7 @@ def load_sources_preferences() -> Tuple[Set[str], Set[str], List[Dict[str, Any]]
         "hankyung.com", "mk.co.kr", "yna.co.kr", "chosunbiz.com", "theinformation.com",
         "marketwatch.com", "oilprice.com", "techcrunch.com", "fnnews.com", "edaily.co.kr",
         "asiae.co.kr", "investing.com", "bbc.co.uk", "bbc.com", "theguardian.com",
+        "euronews.com",
     }
 
     try:
@@ -532,6 +554,7 @@ def _normalize_publisher(name: str) -> str:
         ("economist", "The Economist"),
         ("bbc", "BBC"),
         ("guardian", "The Guardian"),
+        ("euronews", "Euronews"),
         ("oilprice", "OilPrice"),
         ("techcrunch", "TechCrunch"),
         ("ecb", "ECB"),
@@ -718,16 +741,23 @@ def _fetch_single_feed(
 def fetch_complete_lead_from_page(url: str, is_kr: bool) -> str:
     """
     Fetch the first complete body sentence directly from a direct publisher URL
-    (skips Google News redirect links). Prioritizes article body containers and
-    filters out site banners, browser warnings, and promo text.
+    (skips Google News redirect links). Retries once with 8s timeout to avoid
+    transient drops and prioritizes article body containers over header promos.
     """
     if not url or "news.google.com" in url:
         return ""
-    try:
-        req = urllib.request.Request(url, headers=UA_HEADERS)
-        with urllib.request.urlopen(req, timeout=5) as resp:
-            raw = resp.read(350000).decode("utf-8", errors="ignore")
-    except Exception:
+    raw = ""
+    for attempt in range(2):
+        try:
+            req = urllib.request.Request(url, headers=UA_HEADERS)
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                raw = resp.read(350000).decode("utf-8", errors="ignore")
+            if raw:
+                break
+        except Exception:
+            if attempt == 0:
+                time.sleep(0.4)
+    if not raw:
         return ""
 
     # Narrow down to article body start when present to avoid header/sidebar promos
@@ -943,7 +973,7 @@ def crawl_and_process_news(
         )
         if score >= threshold:
             freshness_bonus = 15 if art["age_hours"] <= 24.0 else (5 if art["age_hours"] <= 36.0 else 0)
-            lead_bonus = 8 if (art["is_official"] and len(art.get("lead_raw", "")) >= 30) else 0
+            lead_bonus = 16 if (art["is_official"] and len(art.get("lead_raw", "")) >= 30) else 0
             scored_articles.append(
                 {
                     **art,
@@ -970,31 +1000,43 @@ def crawl_and_process_news(
     total_clusters = sum(len(v) for v in final_clusters_by_cat.values())
     print(f"\nProcessing and translating {total_clusters} fresh topic clusters (window={when_clause})...")
 
+    def _extract_korean_summary_for_article(art: Dict[str, Any], target_title_ko: str) -> str:
+        art_title = art["title_raw"]
+        art_lead = art.get("lead_raw", "")
+        art_is_kr = has_hangul(art_title)
+        if _needs_page_lead(art_lead, art_is_kr):
+            page_lead = fetch_complete_lead_from_page(art["original_url"], art_is_kr)
+            if page_lead:
+                art_lead = page_lead
+        if not art_is_kr:
+            en_clean = extract_complete_sentences(art_lead, min_first=45, max_chars=260, require_hangul=False) if art_lead else ""
+            raw_ko = translate_to_korean(en_clean) if en_clean else ""
+        else:
+            raw_ko = art_lead
+        return clean_lead_summary(target_title_ko, raw_ko, art["source"])
+
     final_news: List[Dict[str, Any]] = []
     for cat, clusters in final_clusters_by_cat.items():
         for master in clusters:
             title_raw = master["title_raw"]
-            lead_raw = master["lead_raw"]
             is_kr = has_hangul(title_raw)
-
-            if _needs_page_lead(lead_raw, is_kr):
-                page_lead = fetch_complete_lead_from_page(master["original_url"], is_kr)
-                if page_lead:
-                    lead_raw = page_lead
 
             if not is_kr:
                 title_ko = translate_to_korean(title_raw)
                 title_en = title_raw
-                en_lead_clean = extract_complete_sentences(lead_raw, min_first=45, max_chars=260, require_hangul=False) if lead_raw else ""
-                raw_lead_ko = translate_to_korean(en_lead_clean) if en_lead_clean else ""
                 translated_url = get_google_translated_url(master["original_url"])
             else:
                 title_ko = title_raw
                 title_en = ""
-                raw_lead_ko = lead_raw
                 translated_url = master["original_url"]
 
-            summary_ko = clean_lead_summary(title_ko, raw_lead_ko, master["source"])
+            summary_ko = _extract_korean_summary_for_article(master, title_ko)
+            if not summary_ko:
+                for rel in master.get("related_raw", []):
+                    sibling_sum = _extract_korean_summary_for_article(rel, title_ko)
+                    if sibling_sum:
+                        summary_ko = sibling_sum
+                        break
             tags = extract_topic_tags(title_ko, title_en, summary_ko)
 
             # Distinct-publisher related articles (never repeat master's source or duplicate same source)
