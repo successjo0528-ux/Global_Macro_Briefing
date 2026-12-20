@@ -280,7 +280,8 @@ function renderSingleTickerTile(ind) {
     if (lvl === 'warn' || lvl === 'normal') alertClass = ind.id === 'kr_bond10y' ? 'alert-caution' : (lvl === 'warn' ? 'alert-warn' : 'alert-caution');
     if (lvl === 'alert' || lvl === 'emergency') alertClass = 'alert-emergency';
     const badgeCls = lvl === 'alert' || lvl === 'emergency' ? 'alert' : lvl;
-    badgeHTML = `<span class="tile-badge ${badgeCls}">${escapeHtml(ind.yield_signal.tag)}</span>`;
+    const shortTag = String(ind.yield_signal.tag || '').replace(/\s*\([^)]*\)/g, '').trim();
+    badgeHTML = `<span class="tile-badge ${badgeCls}">${escapeHtml(shortTag)}</span>`;
   } else if (dataOk && ind.fx_averages && ind.price) {
     const { avg_1y, avg_3y } = ind.fx_averages;
     if (avg_3y && ind.price < avg_3y) {
@@ -348,11 +349,13 @@ function renderIndicators(indicators) {
 
     if (hiddenMoverHint) {
       if (hiddenAlerts.length > 0) {
-        const text = hiddenAlerts.map(i => {
+        const sortedAlerts = [...hiddenAlerts].sort((a, b) => Math.abs(Number(b.change_percent || 0)) - Math.abs(Number(a.change_percent || 0)));
+        const shown = sortedAlerts.slice(0, 2).map(i => {
           const pct = Number(i.change_percent || 0);
           return `${i.name_short || i.name_ko} ${pct > 0 ? '+' : ''}${pct.toFixed(2)}%`;
-        }).join(' · ');
-        hiddenMoverHint.textContent = `나머지 중 ${text}`;
+        });
+        const extra = sortedAlerts.length > 2 ? ` 외 ${sortedAlerts.length - 2}건` : '';
+        hiddenMoverHint.textContent = `나머지: ${shown.join(' · ')}${extra}`;
         hiddenMoverHint.style.display = 'inline-flex';
       } else {
         hiddenMoverHint.style.display = 'none';
