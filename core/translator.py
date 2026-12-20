@@ -33,6 +33,7 @@ POST_GLOSSARY = [
 
 TAG_RULES = [
     ("#연준", re.compile(r"(?:\bfed\b|\bfomc\b|\bpowell\b|\bwarsh\b|연준|파월|워시|기준금리)", re.I)),
+    ("#유럽·EU", re.compile(r"(?:\becb\b|\beurozone\b|\beu\b|\bboe\b|\bgerman(?:y)?\b|\beurope(?:an)?\b|유럽|유로존|유럽중앙은행|영란은행|독일|프랑스|영국)", re.I)),
     ("#금리", re.compile(r"(?:\brate\s*(?:cut|hike)\b|\byields?\b|\btreasur(?:y|ies)\b|금리|국채|국고채|수익률)", re.I)),
     ("#물가", re.compile(r"(?:\binflation\b|\bcpi\b|\bpce\b|물가|인플레)", re.I)),
     ("#TGA·부채", re.compile(r"(?:\btga\b|\bdebt\b|\bdeficit\b|\bqra\b|\bbessent\b|국가부채|재정적자|베센트)", re.I)),
@@ -131,20 +132,87 @@ def translate_to_korean(text: str, max_retries: int = 2) -> str:
     return clean_text
 
 
-def clean_lead_summary(title_ko: str, raw_lead_ko: str, publisher: str = "") -> str:
+def strip_wire_prefixes(text: str) -> str:
+    """Strip common Korean/English newsroom prefixes and trailing publisher tags."""
+    s = clean_html(text)
+    if not s:
+        return ""
+    s = re.sub(r"^\([^)]*(?:연합뉴스|뉴시스|뉴스1|로이터|블룸버그)\)\s*[^=]{1,30}=\s*", "", s).strip()
+    s = re.sub(r"^\[[^\]]*(?:기자|특파원|이데일리|매일경제|한국경제|아시아경제|서울경제)[^\]]*\]\s*", "", s).strip()
+    s = re.sub(r"\s+-\s+[^-]{1,35}$", "", s).strip()
+    return s
+
+
+def extract_complete_sentences(text: str, min_first: int = 45, max_chars: int = 240, require_hangul: bool = False) -> str:
     """
-    Return a concise factual 1-line summary ONLY when the RSS description carries
-    genuine lead text distinct from the headline. Returns '' otherwise (zero boilerplate).
+    Extract complete sentence(s) ending with proper punctuation without cutting mid-word.
+    Drops trailing ellipsis fragments ('...', '..', '…') or unterminated sentences.
     """
-    lead = clean_html(raw_lead_ko)
-    if not lead:
+    s = strip_wire_prefixes(text)
+    if not s:
+        return ""
+    if require_hangul and not has_hangul(s):
         return ""
 
-    # Strip trailing " - Publisher" or "(Seoul=연합뉴스) 기자명 =" prefixes
-    lead = re.sub(r"\s+-\s+[^-]{1,35}$", "", lead).strip()
-    lead = re.sub(r"^\([^)]*연합뉴스\)\s*[^=]{1,20}=\s*", "", lead).strip()
+    # Split after sentence-ending punctuation followed by whitespace (avoid decimals/initials),
+    # and also split Korean sentence endings glued without a space (e.g. "재가했다.김성완", "관측이다.19일")
+    raw_parts = re.split(
+        r"(?<=[.!?])\s+|(?<=[다요음까][.!?])(?=[가-힣A-Z0-9“\"'(\[])|(?<=[다요음까][.!?][”\"'’])(?=[가-힣A-Z0-9“\"'(\[])",
+        s,
+    )
+    complete: List[str] = []
+    for part in raw_parts:
+        p = part.strip()
+        if not p:
+            continue
+        # Drop truncated fragments ending with ellipsis
+        if p.endswith(("...", "..", "…")):
+            continue
+        # Must end with a real terminator (e.g. '.', '!', '?' or Korean '다', '요' + optional quote)
+        if not re.search(r'(?:[.!?]|다|요|음|까)[”"\'’)\]]*$', p):
+            continue
+        if len(p) < 15:
+            continue
+        complete.append(p)
 
-    if len(lead) < 25:
+    if not complete:
+        # Handle clean English official RSS standfirsts (e.g., FT) that omit a trailing period
+        if (
+            not require_hangul
+            and 30 <= len(s) <= 180
+            and not s.endswith(("...", "..", "…"))
+            and not re.search(
+                r"\b(?:the|a|an|of|to|in|for|with|on|at|by|from|as|and|or|but|that|which|who|is|are|was|were)\s*$",
+                s,
+                re.I,
+            )
+        ):
+            return f"{s}."
+        return ""
+
+    picked = complete[0]
+    if len(picked) < min_first and len(complete) >= 2:
+        combined = f"{picked} {complete[1]}"
+        if len(combined) <= max_chars:
+            picked = combined
+
+    if len(picked) > max_chars:
+        # If even the first sentence exceeds max_chars, do not chop with '...' if avoidable;
+        # only drop if it's unreasonably huge (> 320 chars)
+        if len(picked) > 320:
+            return ""
+    return picked
+
+
+def clean_lead_summary(title_ko: str, raw_lead_ko: str, publisher: str = "") -> str:
+    """
+    Return a concise, complete-sentence Korean 1-line summary ONLY when the lead carries
+    genuine factual content distinct from the headline. Never returns English or '...' fragments.
+    """
+    lead = extract_complete_sentences(raw_lead_ko, min_first=45, max_chars=220, require_hangul=True)
+    if not lead or len(lead) < 20:
+        return ""
+    if not has_hangul(lead) or lead.endswith(("...", "..", "…")):
         return ""
 
     t_norm = re.sub(r"\s+", " ", (title_ko or "").strip()).lower()
@@ -154,12 +222,8 @@ def clean_lead_summary(title_ko: str, raw_lead_ko: str, publisher: str = "") -> 
         return ""
     if publisher and l_norm.replace(publisher.lower(), "").strip(" .,-") == t_norm:
         return ""
-    if SequenceMatcher(None, t_norm, l_norm).ratio() >= 0.70:
+    if SequenceMatcher(None, t_norm, l_norm).ratio() >= 0.72:
         return ""
-
-    if len(lead) > 160:
-        cut = lead[:157].rsplit(" ", 1)[0].strip()
-        lead = (cut if len(cut) >= 100 else lead[:157].strip()) + "..."
 
     return lead
 

@@ -43,15 +43,16 @@
 ## 3. 뉴스 수집·분류·요약 아키텍처
 
 ### 🔄 2트랙 수집 & 최신성 가드 (`core/news_crawler.py`)
-* **트랙 ① 공식 RSS**: Fed Monetary Press/Speeches, CNBC(Economy/Markets/Finance/Tech), MarketWatch Top, 매일경제(경제/증권), 연합뉴스 경제
+* **트랙 ① 공식 RSS**: Fed Monetary Press/Speeches, ECB Press, CNBC(Economy/Markets/Finance/Tech), MarketWatch Top, FT Home, Economist Finance, BBC Business, Guardian Business, OilPrice, TechCrunch AI, 연합인포맥스(전체/채권외환), 매일경제(경제/증권), 연합뉴스 경제, 파이낸셜뉴스 증권, 이데일리 증권, 아시아경제, Investing.com 한국어(외환/원자재/경제)
 * **트랙 ② Google News 보완**: `when:2d` (일·월요일 `when:3d`) 강제 + `sources.json` 비활성 매체 제외 및 사용자 추가 도메인(`site:domain`) 자동 수집
-* **날짜 & 관련성 컷오프**: `age_hours > 48h` (일·월요일 `78h`) 기사 폐기, 비거시 잡음(사기/연예/스포츠/일반 재테크 칼럼 등) 필터링
-* **5대 뉴스 섹션 분류**:
+* **날짜 & 관련성 컷오프**: `age_hours > 48h` (일·월요일 `78h`) 기사 폐기, 비거시 잡음(사기/스포츠/연예/일반 재테크 칼럼 등) 필터링
+* **6대 뉴스 섹션 분류**:
   * `2. 🏛️ 연준 정책 및 유동성 동향` (`fed_liquidity`)
   * `3. 🇺🇸 미국 경제 관련 주요 뉴스 요약` (`us_economy`)
-  * `4. 🇰🇷 한국 외국인 투자자 수급 및 국내 증시 영향` (`foreign_flows_korea`)
-  * `5. 📈 국내 경제 관련 주요 뉴스 요약` (`korea_economy`)
-  * `6. 🤖 AI 패권 전쟁 & 반도체·전력 인프라 동향` (`ai_hegemony`)
+  * `4. 🇪🇺 유럽·EU 경제 및 통화정책` (`eu_economy`)
+  * `5. 🇰🇷 한국 외국인 투자자 수급 및 국내 증시 영향` (`foreign_flows_korea`)
+  * `6. 📈 국내 경제 관련 주요 뉴스 요약` (`korea_economy`)
+  * `7. 🤖 AI 패권 전쟁 & 반도체·전력 인프라 동향` (`ai_hegemony`)
 
 ### 🌐 번역 & 요약 정제 (`core/translator.py`)
 * 영문 원문에 한글 용어를 먼저 섞지 않고 **순수 영문 번역(gtx → clients5 폴백) 후 용어 후처리**를 수행해 콩글리시 혼합을 방지합니다.

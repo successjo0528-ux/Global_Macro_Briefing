@@ -33,7 +33,7 @@ def run_pipeline():
 
     # 2. Fetch & Translate News
     print("\n>>> [2/2] Running 2-Track Fresh News Pipeline (Official RSS + Google News)...")
-    news_items = crawl_and_process_news(max_items_per_category=6)
+    news_items = crawl_and_process_news(max_items_per_category=5)
     print(f"    Processed {len(news_items)} fresh categorized news clusters successfully.")
 
     now = datetime.now(KST)

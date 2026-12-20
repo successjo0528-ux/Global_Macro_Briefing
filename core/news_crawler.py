@@ -21,6 +21,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 from core.translator import (
     clean_html,
     clean_lead_summary,
+    extract_complete_sentences,
     extract_topic_tags,
     get_google_translated_url,
     has_hangul,
@@ -108,6 +109,111 @@ OFFICIAL_RSS_FEEDS = [
         "domain": "yna.co.kr",
         "lang": "ko",
     },
+    {
+        "name": "이데일리 증권",
+        "url": "http://rss.edaily.co.kr/stock_news.xml",
+        "source": "이데일리",
+        "domain": "edaily.co.kr",
+        "lang": "ko",
+    },
+    {
+        "name": "아시아경제",
+        "url": "https://www.asiae.co.kr/rss/economy.htm",
+        "source": "아시아경제",
+        "domain": "asiae.co.kr",
+        "lang": "ko",
+    },
+    {
+        "name": "Financial Times Home",
+        "url": "https://www.ft.com/rss/home",
+        "source": "Financial Times",
+        "domain": "ft.com",
+        "lang": "en",
+    },
+    {
+        "name": "BBC Business",
+        "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+        "source": "BBC",
+        "domain": "bbc.co.uk",
+        "lang": "en",
+    },
+    {
+        "name": "Guardian Business",
+        "url": "https://www.theguardian.com/uk/business/rss",
+        "source": "The Guardian",
+        "domain": "theguardian.com",
+        "lang": "en",
+    },
+    {
+        "name": "연합인포맥스 전체",
+        "url": "https://news.einfomax.co.kr/rss/allArticle.xml",
+        "source": "연합인포맥스",
+        "domain": "einfomax.co.kr",
+        "lang": "ko",
+    },
+    {
+        "name": "연합인포맥스 채권·외환",
+        "url": "https://news.einfomax.co.kr/rss/S1N2.xml",
+        "source": "연합인포맥스",
+        "domain": "einfomax.co.kr",
+        "lang": "ko",
+    },
+    {
+        "name": "OilPrice Energy & Commodities",
+        "url": "https://oilprice.com/rss/main",
+        "source": "OilPrice",
+        "domain": "oilprice.com",
+        "lang": "en",
+    },
+    {
+        "name": "TechCrunch AI",
+        "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "source": "TechCrunch",
+        "domain": "techcrunch.com",
+        "lang": "en",
+    },
+    {
+        "name": "파이낸셜뉴스 증권",
+        "url": "https://www.fnnews.com/rss/r20/fn_realnews_stock.xml",
+        "source": "파이낸셜뉴스",
+        "domain": "fnnews.com",
+        "lang": "ko",
+    },
+    {
+        "name": "ECB Press",
+        "url": "https://www.ecb.europa.eu/rss/press.html",
+        "source": "ECB",
+        "domain": "ecb.europa.eu",
+        "lang": "en",
+    },
+    {
+        "name": "The Economist Finance",
+        "url": "https://www.economist.com/finance-and-economics/rss.xml",
+        "source": "The Economist",
+        "domain": "economist.com",
+        "lang": "en",
+    },
+    {
+        "name": "Investing KR 외환",
+        "url": "https://kr.investing.com/rss/news_1.rss",
+        "source": "Investing.com",
+        "domain": "investing.com",
+        "lang": "ko",
+    },
+    {
+        "name": "Investing KR 원자재",
+        "url": "https://kr.investing.com/rss/news_11.rss",
+        "source": "Investing.com",
+        "domain": "investing.com",
+        "lang": "ko",
+    },
+    {
+        "name": "Investing KR 경제",
+        "url": "https://kr.investing.com/rss/news_14.rss",
+        "source": "Investing.com",
+        "domain": "investing.com",
+        "lang": "ko",
+    },
 ]
 
 # Track 2: Google News RSS supplemental queries (recency clause appended dynamically)
@@ -120,6 +226,11 @@ GNEWS_QUERIES = [
     {
         "name": "Global US Economy, Debt & Geopolitics",
         "query": '(Bloomberg OR Reuters OR WSJ) ("US economy" OR "national debt" OR deficit OR Bessent OR tariffs OR "Treasury" OR "oil" OR "gold")',
+        "lang": "en",
+    },
+    {
+        "name": "Global Europe & EU Economy",
+        "query": '(Bloomberg OR Reuters OR "Financial Times") (ECB OR "Eurozone" OR "European Union" OR "Bank of England" OR Germany OR UK) (economy OR inflation OR rates OR energy)',
         "lang": "en",
     },
     {
@@ -157,20 +268,26 @@ SECTION_DEFINITIONS = {
         "sub": "US Debt, Deficit, Treasury Issuance & Macro Economy",
         "icon": "🇺🇸",
     },
-    "foreign_flows_korea": {
+    "eu_economy": {
         "section_no": 4,
+        "title": "유럽·EU 경제 및 통화정책",
+        "sub": "ECB, BoE, Eurozone Inflation, Energy & European Markets",
+        "icon": "🇪🇺",
+    },
+    "foreign_flows_korea": {
+        "section_no": 5,
         "title": "한국 외국인 투자자 수급 및 국내 증시 영향",
         "sub": "Foreign Inflows, FX Impact & KOSPI Semiconductor Stocks",
         "icon": "🇰🇷",
     },
     "korea_economy": {
-        "section_no": 5,
+        "section_no": 6,
         "title": "국내 경제 관련 주요 뉴스 요약",
         "sub": "Bank of Korea, Exports, Domestic Inflation & Debt Trends",
         "icon": "📈",
     },
     "ai_hegemony": {
-        "section_no": 6,
+        "section_no": 7,
         "title": "AI 패권 전쟁 & 반도체·전력 인프라 동향",
         "sub": "AI Chips, HBM, Datacenter Power Grid, DeepSeek & US-China Rivalry",
         "icon": "🤖",
@@ -196,8 +313,10 @@ DEFAULT_IMPACT_KEYWORDS = [
 ]
 
 TIER1_PUBLISHERS = [
-    "Bloomberg", "Reuters", "Wall Street Journal", "Financial Times",
-    "MarketWatch", "CNBC", "Federal Reserve", "연합인포맥스", "한국경제", "매일경제", "연합뉴스",
+    "Bloomberg", "Reuters", "Wall Street Journal", "Financial Times", "The Economist",
+    "MarketWatch", "CNBC", "Federal Reserve", "ECB", "OilPrice", "TechCrunch",
+    "BBC", "The Guardian", "연합인포맥스", "한국경제", "매일경제", "연합뉴스",
+    "파이낸셜뉴스", "이데일리", "아시아경제", "Investing.com",
 ]
 
 # Boundary-safe categorization rules
@@ -218,22 +337,30 @@ CAT_KOREA_RE = re.compile(
     r"한국은행|한은|금통위|기준금리|이창용|가계부채|부동산|주담대|수출입|소비자물가|경상수지|경제성장률|내수)",
     re.I,
 )
+CAT_EU_RE = re.compile(
+    r"(?:\becb\b|\beuropean\s+central\s+bank\b|\beurozone\b|\beuro\s+area\b|\beu\b|\beuropean\s+union\b|"
+    r"\bboe\b|\bbank\s+of\s+england\b|\blagarde\b|\bgerman(?:y)?\b|\bfrance\b|\bbritain\b|\buk\b|\beurope(?:an)?\b|"
+    r"유럽중앙은행|유로존|유럽연합|유럽|영란은행|영국|독일|프랑스|라가르드)",
+    re.I,
+)
 CAT_FED_RE = re.compile(
     r"(?:\bfed\b|\bfederal\s+reserve\b|\bfomc\b|\bpowell\b|\bwarsh\b|\bqt\b|\bqe\b|"
-    r"\breverse\s+repo\b|\brrp\b|\becb\b|\bboj\b|\brate\s+(?:cut|hike|cuts|hikes)\b|\binterest\s+rates?\b|"
+    r"\breverse\s+repo\b|\brrp\b|\bboj\b|\brate\s+(?:cut|hike|cuts|hikes)\b|\binterest\s+rates?\b|"
     r"연준|파월|워시|양적긴축|역레포|일본은행|유동성|금리\s*인하|금리\s*인상|통화정책)",
     re.I,
 )
+US_FED_ANCHOR_RE = re.compile(r"(?:\bfed\b|\bfederal\s+reserve\b|\bfomc\b|\bpowell\b|\bwarsh\b|연준|파월|워시)", re.I)
 
 MACRO_RELEVANCE_RE = re.compile(
     r"(?:\bfed\b|\bfederal\s+reserve\b|\bfomc\b|\bpowell\b|\bwarsh\b|\btreasur(?:y|ies)\b|"
     r"\byields?\b|\binflation\b|\bcpi\b|\bpce\b|\bgdp\b|\btariffs?\b|\bdebt\b|\bdeficit\b|"
-    r"\bbessent\b|\beconom(?:y|ic)\b|\brecession\b|\bcentral\s+bank\b|\bboj\b|\becb\b|"
+    r"\bbessent\b|\beconom(?:y|ic)\b|\brecession\b|\bcentral\s+bank\b|\bboj\b|\becb\b|\bboe\b|"
+    r"\beurozone\b|\beu\b|\beurope(?:an)?\b|\bgerman(?:y)?\b|\bpower\s*plants?\b|"
     r"\byen\b|\bdollar\b|\bgold\b|\boil\b|\bcrude\b|\bcopper\b|\bmarkets?\b|\bstocks?\b|"
     r"\bs&p\s*500\b|\bnasdaq\b|\bkospi\b|\bkosdaq\b|\bnvidia\b|\btsmc\b|\bhbm\b|"
     r"\bsemiconductors?\b|\bpower\s*grid\b|\bdeepseek\b|\bai\b|\biran\b|\bhormuz\b|"
-    r"경제|금리|물가|인플레|연준|파월|국채|국고채|환율|달러|엔화|유가|원유|금값|금\s*시세|"
-    r"코스피|코스닥|증시|외국인|순매수|순매도|한국은행|한은|금통위|수출|반도체|엔비디아|"
+    r"경제|금리|물가|인플레|연준|파월|국채|국고채|환율|달러|엔화|유가|원유|금값|금\s*시세|천연가스|"
+    r"유럽|유로존|유럽중앙은행|영란은행|독일|코스피|코스닥|증시|외국인|순매수|순매도|한국은행|한은|금통위|수출|반도체|엔비디아|"
     r"하이닉스|삼성전자|전력망|변압기|원전|관세|재무부|부채|재정|유동성|부동산|가계부채)",
     re.I,
 )
@@ -302,7 +429,8 @@ def load_sources_preferences() -> Tuple[Set[str], Set[str], List[Dict[str, Any]]
         "ecb.europa.eu", "boj.or.jp", "asia.nikkei.com", "caixinglobal.com", "scmp.com",
         "goldmansachs.com", "imf.org", "bis.org", "bok.or.kr", "einfomax.co.kr",
         "hankyung.com", "mk.co.kr", "yna.co.kr", "chosunbiz.com", "theinformation.com",
-        "marketwatch.com",
+        "marketwatch.com", "oilprice.com", "techcrunch.com", "fnnews.com", "edaily.co.kr",
+        "asiae.co.kr", "investing.com", "bbc.co.uk", "bbc.com", "theguardian.com",
     }
 
     try:
@@ -401,6 +529,13 @@ def _normalize_publisher(name: str) -> str:
         ("wall street journal", "Wall Street Journal"),
         ("wsj", "Wall Street Journal"),
         ("financial times", "Financial Times"),
+        ("economist", "The Economist"),
+        ("bbc", "BBC"),
+        ("guardian", "The Guardian"),
+        ("oilprice", "OilPrice"),
+        ("techcrunch", "TechCrunch"),
+        ("ecb", "ECB"),
+        ("european central bank", "ECB"),
         ("cnbc", "CNBC"),
         ("marketwatch", "MarketWatch"),
         ("federal reserve", "Federal Reserve"),
@@ -412,6 +547,9 @@ def _normalize_publisher(name: str) -> str:
         ("매일경제", "매일경제"),
         ("매경", "매일경제"),
         ("연합뉴스", "연합뉴스"),
+        ("파이낸셜뉴스", "파이낸셜뉴스"),
+        ("이데일리", "이데일리"),
+        ("아시아경제", "아시아경제"),
         ("조선비즈", "조선비즈"),
         ("조선일보", "조선일보"),
         ("뉴데일리", "뉴데일리"),
@@ -443,11 +581,15 @@ def extract_source_name(title: str, item_elem: ET.Element, default_src: str) -> 
                 source_name = candidate
                 clean_title = clean_title[: m.start()].strip()
 
+    # Strip column/author tail like " | Nils Pratley" on Guardian opinion pieces
+    clean_title = re.sub(r"\s+\|\s+[A-Za-z가-힣\s\.\-]{2,30}$", "", clean_title).strip()
     return clean_title, _normalize_publisher(source_name)
 
 
-def determine_article_category(title: str, summary: str) -> str:
-    """Categorize news into one of the 5 standard sections with word-boundary accuracy."""
+def determine_article_category(title: str, summary: str, feed_domain: str = "") -> str:
+    """Categorize news into one of the 6 standard sections with word-boundary accuracy."""
+    if feed_domain == "ecb.europa.eu":
+        return "eu_economy"
     text = f"{title} {summary}"
     if CAT_AI_RE.search(text):
         return "ai_hegemony"
@@ -455,8 +597,12 @@ def determine_article_category(title: str, summary: str) -> str:
         return "foreign_flows_korea"
     if CAT_KOREA_RE.search(text):
         return "korea_economy"
+    if CAT_EU_RE.search(text) and not US_FED_ANCHOR_RE.search(text):
+        return "eu_economy"
     if CAT_FED_RE.search(text):
         return "fed_liquidity"
+    if CAT_EU_RE.search(text):
+        return "eu_economy"
     return "us_economy"
 
 
@@ -510,13 +656,17 @@ def _fetch_single_feed(
         print(f"[Warning] Failed to fetch feed ({default_source}): {e}")
         return articles
 
-    is_fed_feed = feed_domain == "federalreserve.gov"
+    is_central_bank_feed = feed_domain in ("federalreserve.gov", "ecb.europa.eu")
 
     for item in root.findall(".//item"):
         raw_title = clean_html(item.findtext("title", ""))
         link = (item.findtext("link", "") or "").strip()
         raw_desc = clean_html(item.findtext("description", ""))
-        pub_date_str = (item.findtext("pubDate", "") or "").strip()
+        pub_date_str = (
+            item.findtext("pubDate", "")
+            or item.findtext("{http://purl.org/dc/elements/1.1/}date", "")
+            or ""
+        ).strip()
 
         if not raw_title or not link:
             continue
@@ -536,11 +686,11 @@ def _fetch_single_feed(
         if _is_source_disabled(publisher, link, feed_domain, disabled_domains, disabled_names):
             continue
 
-        lead_raw = raw_desc[:320] if is_official else ""
-        if not is_macro_relevant(clean_title, lead_raw, is_fed_feed=is_fed_feed):
+        lead_raw = raw_desc[:650] if is_official else ""
+        if not is_macro_relevant(clean_title, lead_raw, is_fed_feed=is_central_bank_feed):
             continue
 
-        cat = determine_article_category(clean_title, lead_raw)
+        cat = determine_article_category(clean_title, lead_raw, feed_domain=feed_domain)
         sec_info = SECTION_DEFINITIONS[cat]
         dt_kst = dt_utc.astimezone(KST)
 
@@ -563,6 +713,71 @@ def _fetch_single_feed(
         )
 
     return articles
+
+
+def fetch_complete_lead_from_page(url: str, is_kr: bool) -> str:
+    """
+    Fetch the first complete body sentence directly from a direct publisher URL
+    (skips Google News redirect links). Prioritizes article body containers and
+    filters out site banners, browser warnings, and promo text.
+    """
+    if not url or "news.google.com" in url:
+        return ""
+    try:
+        req = urllib.request.Request(url, headers=UA_HEADERS)
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            raw = resp.read(350000).decode("utf-8", errors="ignore")
+    except Exception:
+        return ""
+
+    # Narrow down to article body start when present to avoid header/sidebar promos
+    body_slice = raw
+    for marker in (
+        'id="article-view-content-div"',
+        'class="news_cnt_detail_wrap"',
+        'id="articleBody"',
+        'class="article-body"',
+        "<article",
+    ):
+        pos = raw.find(marker)
+        if pos != -1:
+            body_slice = raw[pos:]
+            break
+
+    paragraphs = re.findall(r"<p[^>]*>(.*?)</p>", body_slice, re.S)
+    skip_words = (
+        "cookie", "javascript", "subscribe", "sign in", "all rights reserved",
+        "copyright", "매일경제", "무단 전재", "재배포 금지", "기자 =", "특파원 =",
+        "로그인", "구독", "ai 비서", "newsletter", "privacy policy",
+        "internet explorer", "최신 브라우저", "브라우저", "권장",
+        "free account", "hourly updates", "some blends", "create a free",
+        "k-드라마", "인기 요인", "고용 정책은",
+    )
+
+    for raw_p in paragraphs:
+        p = clean_html(raw_p)
+        if len(p) < (35 if is_kr else 45):
+            continue
+        p_low = p.lower()
+        if any(sw in p_low for sw in skip_words):
+            continue
+        if p.endswith("?"):
+            continue
+        if is_kr and not has_hangul(p):
+            continue
+        cand = extract_complete_sentences(p, min_first=40, max_chars=240, require_hangul=is_kr)
+        if cand and not cand.endswith("?"):
+            return cand
+
+    return ""
+
+
+def _needs_page_lead(lead_raw: str, is_kr: bool) -> bool:
+    if not lead_raw or len(lead_raw.strip()) < 25:
+        return True
+    # If RSS description already yields at least one complete sentence, prefer it over HTML scraping
+    extracted = extract_complete_sentences(lead_raw, min_first=35, max_chars=260, require_hangul=is_kr)
+    return not bool(extracted)
 
 
 def _title_dedup_key(title: str) -> str:
@@ -728,11 +943,12 @@ def crawl_and_process_news(
         )
         if score >= threshold:
             freshness_bonus = 15 if art["age_hours"] <= 24.0 else (5 if art["age_hours"] <= 36.0 else 0)
+            lead_bonus = 8 if (art["is_official"] and len(art.get("lead_raw", "")) >= 30) else 0
             scored_articles.append(
                 {
                     **art,
                     "importance_score": score,
-                    "rank_score": score + freshness_bonus,
+                    "rank_score": score + freshness_bonus + lead_bonus,
                     "badge_label": badge_label,
                     "badge_class": badge_class,
                 }
@@ -761,10 +977,16 @@ def crawl_and_process_news(
             lead_raw = master["lead_raw"]
             is_kr = has_hangul(title_raw)
 
+            if _needs_page_lead(lead_raw, is_kr):
+                page_lead = fetch_complete_lead_from_page(master["original_url"], is_kr)
+                if page_lead:
+                    lead_raw = page_lead
+
             if not is_kr:
                 title_ko = translate_to_korean(title_raw)
                 title_en = title_raw
-                raw_lead_ko = translate_to_korean(lead_raw) if lead_raw else ""
+                en_lead_clean = extract_complete_sentences(lead_raw, min_first=45, max_chars=260, require_hangul=False) if lead_raw else ""
+                raw_lead_ko = translate_to_korean(en_lead_clean) if en_lead_clean else ""
                 translated_url = get_google_translated_url(master["original_url"])
             else:
                 title_ko = title_raw

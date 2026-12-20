@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>매크로 모닝 브리핑 | Global Macro Briefing</title>
   <meta name="description" content="핵심 9대 거시 지표와 최신 글로벌 경제 뉴스를 매일 아침 1분 만에 파악하는 모닝 브리핑">
-  <link rel="stylesheet" href="style.css?v=3.0.2">
+  <link rel="stylesheet" href="style.css?v=3.0.5">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>">
 </head>
 <body>
@@ -88,6 +88,7 @@
           <button class="cat-pill active" data-cat="all" type="button">전체 <span id="catCountAll"></span></button>
           <button class="cat-pill" data-cat="fed_liquidity" type="button">🏛️ 연준/유동성</button>
           <button class="cat-pill" data-cat="us_economy" type="button">🇺🇸 미국경제</button>
+          <button class="cat-pill" data-cat="eu_economy" type="button">🇪🇺 유럽/EU</button>
           <button class="cat-pill" data-cat="foreign_flows_korea" type="button">🇰🇷 외인/환율</button>
           <button class="cat-pill" data-cat="korea_economy" type="button">📈 국내경제</button>
           <button class="cat-pill" data-cat="ai_hegemony" type="button">🤖 AI/반도체</button>
@@ -96,8 +97,8 @@
         <div class="feed-right-toggles">
           <button class="filter-toggle-btn" id="importantOnlyBtn" title="🔥 특급 너울 & ⭐ 주요 파도만 보기" type="button">🔥 중요만</button>
           <div class="segmented-switch">
-            <button class="seg-btn active" id="viewListBtn" type="button">리스트</button>
-            <button class="seg-btn" id="viewSummaryBtn" type="button">1줄요약</button>
+            <button class="seg-btn active" id="viewSummaryBtn" type="button">1줄요약</button>
+            <button class="seg-btn" id="viewListBtn" type="button">제목만</button>
           </div>
         </div>
       </div>
@@ -259,7 +260,7 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="data.js?v=3.0.2"></script>
-  <script src="app.js?v=3.0.2"></script>
+  <script src="data.js?v=3.0.5"></script>
+  <script src="app.js?v=3.0.5"></script>
 </body>
 </html>

@@ -11,7 +11,7 @@ let briefingData = null;
 let tickerMode = 'core'; // 'core' | 'all'
 let activeCat = 'all';
 let importantOnly = false;
-let feedViewMode = 'list'; // 'list' | 'summary'
+let feedViewMode = 'summary'; // 'summary' | 'list'
 let searchQuery = '';
 let bookmarkedArticles = [];
 
@@ -26,6 +26,7 @@ const GROUP_META = {
 const SECTION_SHORT_LABELS = {
   fed_liquidity: '연준/유동성',
   us_economy: '미국경제',
+  eu_economy: '유럽/EU',
   foreign_flows_korea: '외인/환율',
   korea_economy: '국내경제',
   ai_hegemony: 'AI/반도체'
@@ -128,7 +129,15 @@ const DEFAULT_SOURCES_CONFIG = [
   { id: 'hankyung', name: '🇰🇷 한국경제', website: 'https://www.hankyung.com', domain: 'hankyung.com', description: '국내외 증시·반도체·거시경제', enabled: true },
   { id: 'mk', name: '🇰🇷 매일경제', website: 'https://www.mk.co.kr', domain: 'mk.co.kr', description: '국내외 경제·증권 공식 RSS', enabled: true },
   { id: 'yna', name: '🇰🇷 연합뉴스 경제', website: 'https://www.yna.co.kr', domain: 'yna.co.kr', description: '수출입·물가·정책 공식 RSS', enabled: true },
-  { id: 'chosunbiz', name: '🇰🇷 조선비즈', website: 'https://biz.chosun.com', domain: 'chosunbiz.com', description: '국내외 거시·IT/반도체 산업', enabled: true }
+  { id: 'chosunbiz', name: '🇰🇷 조선비즈', website: 'https://biz.chosun.com', domain: 'chosunbiz.com', description: '국내외 거시·IT/반도체 산업', enabled: true },
+  { id: 'fnnews', name: '🇰🇷 파이낸셜뉴스', website: 'https://www.fnnews.com', domain: 'fnnews.com', description: '뉴욕증시·국내 증시 속보 RSS', enabled: true },
+  { id: 'edaily', name: '🇰🇷 이데일리', website: 'https://www.edaily.co.kr', domain: 'edaily.co.kr', description: '국내 증시·금융시장 공식 RSS', enabled: true },
+  { id: 'asiae', name: '🇰🇷 아시아경제', website: 'https://www.asiae.co.kr', domain: 'asiae.co.kr', description: '국내 거시·정책·산업 공식 RSS', enabled: true },
+  { id: 'oilprice', name: '⚡ OilPrice', website: 'https://oilprice.com', domain: 'oilprice.com', description: '국제유가·호르무즈·전력·원자재 특화 RSS', enabled: true },
+  { id: 'techcrunch_ai', name: '🤖 TechCrunch AI', website: 'https://techcrunch.com/category/artificial-intelligence/', domain: 'techcrunch.com', description: '글로벌 AI·반도체·빅테크 속보 RSS', enabled: true },
+  { id: 'bbc', name: '🇬🇧 BBC Business', website: 'https://www.bbc.com/news/business', domain: 'bbc.co.uk', description: '영국·유럽 및 글로벌 거시경제 RSS', enabled: true },
+  { id: 'guardian', name: '🇬🇧 The Guardian', website: 'https://www.theguardian.com/uk/business', domain: 'theguardian.com', description: '유럽 경제·노동·정책 심층 RSS', enabled: true },
+  { id: 'investing_kr', name: '📊 Investing.com 한국어', website: 'https://kr.investing.com', domain: 'investing.com', description: '글로벌 외환·원자재·거시 속보 RSS', enabled: true }
 ];
 
 let currentKeywordsConfig = JSON.parse(JSON.stringify(DEFAULT_KEYWORDS_CONFIG));
@@ -185,7 +194,8 @@ function isDomesticKorean(item) {
   const src = (item.source || '').toLowerCase();
   const domesticKeywords = [
     '한국경제', '매일경제', '연합뉴스', '연합인포맥스', '조선비즈', '조선일보',
-    '한국은행', '한경', '매경', '인포맥스', '뉴스핌', '머니투데이', '경향신문', '한겨레', '서울경제'
+    '한국은행', '한경', '매경', '인포맥스', '뉴스핌', '머니투데이', '경향신문', '한겨레', '서울경제',
+    '파이낸셜뉴스', '이데일리', '아시아경제'
   ];
   if (domesticKeywords.some(k => src.includes(k))) return true;
   if ((item.original_url || '').includes('.kr')) return true;
@@ -403,7 +413,6 @@ function renderTop3(newsList) {
 
 function createNewsRowHTML(item, idx) {
   const isDirectKo = isDomesticKorean(item);
-  const hasEnTitle = !isDirectKo && item.title_en && item.title_en !== item.title_ko;
   const hasSummary = Boolean(item.summary_ko && item.summary_ko.trim().length > 0);
   const badgeClass = item.badge_class || 'tier-check';
   const badgeLabel = (item.badge_label || '체크').replace('특급 너울', '너울').replace('주요 파도', '파도').replace('📌 ', '');
@@ -435,16 +444,14 @@ function createNewsRowHTML(item, idx) {
       </div>`
     : '';
 
-  const canExpand = hasSummary || hasEnTitle;
-  const showDetailNow = feedViewMode === 'summary' && canExpand;
-  const detailBtn = (canExpand && feedViewMode !== 'summary')
-    ? `<button class="related-expand-btn" onclick="toggleRowDetail(${idx}, this)" type="button">${hasSummary ? '요약 ▾' : '원제 ▾'}</button>`
+  const showDetailNow = feedViewMode === 'summary' && hasSummary;
+  const detailBtn = (hasSummary && feedViewMode !== 'summary')
+    ? `<button class="related-expand-btn" onclick="toggleRowDetail(${idx}, this)" type="button">요약 ▾</button>`
     : '';
 
-  const detailBox = canExpand
+  const detailBox = hasSummary
     ? `<div class="row-takeaway" id="detailBox-${idx}" style="display:${showDetailNow ? 'block' : 'none'};">
-        ${hasSummary ? `<div>💡 ${escapeHtml(item.summary_ko)}</div>` : ''}
-        ${hasEnTitle ? `<div class="row-title-en">${escapeHtml(item.title_en)}</div>` : ''}
+        💡 ${escapeHtml(item.summary_ko)}
       </div>`
     : '';
 

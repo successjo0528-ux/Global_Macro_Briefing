@@ -365,9 +365,11 @@ input {
 
 .top-headline-text {
   flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.4;
+  word-break: keep-all;
 }
 
 .top-headline-src {
@@ -971,16 +973,13 @@ body.dark-mode .tier-wave {
   border-radius: 7px;
   background: var(--bg-subtle);
   border-left: 3px solid var(--accent);
-  font-size: 0.81rem;
+  font-size: 0.82rem;
   color: var(--text-secondary);
-  line-height: 1.5;
+  line-height: 1.55;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
   word-break: keep-all;
-}
-
-.row-title-en {
-  font-size: 0.74rem;
-  color: var(--text-muted);
-  font-style: italic;
 }
 
 .related-drawer {
@@ -1019,9 +1018,11 @@ body.dark-mode .tier-wave {
 .related-anchor {
   color: var(--text-primary);
   text-decoration: none;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.4;
+  word-break: keep-all;
 }
 
 .related-anchor:hover {

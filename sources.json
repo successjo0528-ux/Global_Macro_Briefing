@@ -190,5 +190,69 @@
     "domain": "theinformation.com",
     "description": "글로벌 AI 빅테크, AI 칩(GPU/HBM), 데이터센터 전력 인프라 특종 보도",
     "enabled": true
+  },
+  {
+    "id": "oilprice",
+    "name": "⚡ OilPrice (에너지·원자재)",
+    "website": "https://oilprice.com",
+    "domain": "oilprice.com",
+    "description": "국제유가, 호르무즈 해협, 전력망, 원전, 핵심 원자재 특화 RSS",
+    "enabled": true
+  },
+  {
+    "id": "techcrunch_ai",
+    "name": "🤖 TechCrunch AI",
+    "website": "https://techcrunch.com/category/artificial-intelligence/",
+    "domain": "techcrunch.com",
+    "description": "글로벌 AI 빅테크, 모델·칩 인프라 속보 공식 RSS",
+    "enabled": true
+  },
+  {
+    "id": "fnnews",
+    "name": "🇰🇷 파이낸셜뉴스 (증권)",
+    "website": "https://www.fnnews.com",
+    "domain": "fnnews.com",
+    "description": "뉴욕증시 마감 요약 및 국내 증시 수급 속보 공식 RSS",
+    "enabled": true
+  },
+  {
+    "id": "edaily",
+    "name": "🇰🇷 이데일리 (증권)",
+    "website": "https://www.edaily.co.kr",
+    "domain": "edaily.co.kr",
+    "description": "국내 증시, ETF, 반도체 수급 및 금융시장 공식 RSS",
+    "enabled": true
+  },
+  {
+    "id": "asiae",
+    "name": "🇰🇷 아시아경제",
+    "website": "https://www.asiae.co.kr",
+    "domain": "asiae.co.kr",
+    "description": "국내 거시경제, 한은 정책 및 산업 동향 공식 RSS",
+    "enabled": true
+  },
+  {
+    "id": "investing_kr",
+    "name": "📊 Investing.com (외환·원자재·경제)",
+    "website": "https://kr.investing.com",
+    "domain": "investing.com",
+    "description": "글로벌 외환, 원자재, 거시경제 한국어 속보 공식 RSS",
+    "enabled": true
+  },
+  {
+    "id": "bbc",
+    "name": "🇬🇧 BBC Business",
+    "website": "https://www.bbc.com/news/business",
+    "domain": "bbc.co.uk",
+    "description": "영국·유럽 및 글로벌 실물경제·통화정책 공식 RSS",
+    "enabled": true
+  },
+  {
+    "id": "guardian",
+    "name": "🇬🇧 The Guardian Business",
+    "website": "https://www.theguardian.com/uk/business",
+    "domain": "theguardian.com",
+    "description": "유럽 경제, 에너지, 금융 규제 및 기업 동향 공식 RSS",
+    "enabled": true
   }
 ]
