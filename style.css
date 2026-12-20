@@ -328,6 +328,7 @@ input {
   border-radius: 8px;
   padding: 7px 10px;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -840,6 +841,7 @@ body.dark-mode .tier-wave {
   font-weight: 700;
   line-height: 1.45;
   color: var(--text-primary);
+  text-decoration: none;
   word-break: keep-all;
   flex: 1;
   cursor: pointer;
@@ -847,6 +849,7 @@ body.dark-mode .tier-wave {
 
 .row-title-ko:hover {
   color: var(--accent);
+  text-decoration: underline;
 }
 
 .row-line2 {
@@ -1457,6 +1460,16 @@ body.dark-mode .tier-wave {
 .bookmark-item-title {
   font-size: 0.9rem;
   font-weight: 750;
+}
+
+.bookmark-item-title a {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.bookmark-item-title a:hover {
+  color: var(--accent);
+  text-decoration: underline;
 }
 
 .bookmark-item-summary {

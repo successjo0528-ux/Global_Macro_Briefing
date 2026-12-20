@@ -390,31 +390,13 @@ function renderTop3(newsList) {
   const top3 = sorted.slice(0, 3);
 
   topHeadlinesBox.innerHTML = top3.map((item, idx) => `
-    <button class="top-headline-btn" onclick="jumpToNews('${encodeURIComponent(item.original_url)}')" type="button">
+    <a href="${escapeHtml(item.original_url)}" target="_blank" rel="noopener noreferrer" class="top-headline-btn" title="클릭 시 기사 원문 열기">
       <span class="rank-num">${idx + 1}</span>
       <span class="top-headline-text">${escapeHtml(item.title_ko)}</span>
       <span class="top-headline-src">${escapeHtml(item.source)} · ${escapeHtml(formatRelativeTime(item))}</span>
-    </button>
+    </a>
   `).join('');
 }
-
-window.jumpToNews = function(encodedUrl) {
-  const url = decodeURIComponent(encodedUrl);
-  activeCat = 'all';
-  importantOnly = false;
-  syncFilterUI();
-  renderNewsSections();
-
-  const rows = newsFeedContainer.querySelectorAll('.news-row');
-  for (const row of rows) {
-    if (row.dataset.url === url) {
-      row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      row.classList.add('flash-highlight');
-      setTimeout(() => row.classList.remove('flash-highlight'), 1400);
-      break;
-    }
-  }
-};
 
 function createNewsRowHTML(item, idx) {
   const isDirectKo = isDomesticKorean(item);
@@ -452,6 +434,9 @@ function createNewsRowHTML(item, idx) {
 
   const canExpand = hasSummary || hasEnTitle;
   const showDetailNow = feedViewMode === 'summary' && canExpand;
+  const detailBtn = (canExpand && feedViewMode !== 'summary')
+    ? `<button class="related-expand-btn" onclick="toggleRowDetail(${idx}, this)" type="button">${hasSummary ? '요약 ▾' : '원제 ▾'}</button>`
+    : '';
 
   const detailBox = canExpand
     ? `<div class="row-takeaway" id="detailBox-${idx}" style="display:${showDetailNow ? 'block' : 'none'};">
@@ -464,9 +449,9 @@ function createNewsRowHTML(item, idx) {
     <article class="news-row" data-url="${escapeHtml(item.original_url)}">
       <div class="row-line1">
         <span class="tier-badge ${escapeHtml(badgeClass)}">${escapeHtml(badgeLabel)}</span>
-        <div class="row-title-ko" ${canExpand ? `onclick="toggleRowDetail(${idx})" title="클릭해 요약/원제목 펼치기"` : ''}>
+        <a href="${escapeHtml(item.original_url)}" target="_blank" rel="noopener noreferrer" class="row-title-ko" title="클릭 시 기사 원문 열기">
           ${escapeHtml(item.title_ko)}
-        </div>
+        </a>
       </div>
 
       <div class="row-line2">
@@ -475,14 +460,14 @@ function createNewsRowHTML(item, idx) {
           <span>· ${escapeHtml(formatRelativeTime(item))}</span>
           <span class="meta-sec-tag">${escapeHtml(secLabel)}</span>
           ${tagsHTML}
+          ${detailBtn}
           ${relatedBtn}
         </div>
 
         <div class="row-actions">
-          ${isDirectKo
-            ? `<a href="${escapeHtml(item.original_url)}" target="_blank" rel="noopener noreferrer" class="mini-link-btn primary">📰 원문</a>`
-            : `<a href="${escapeHtml(item.translated_url)}" target="_blank" rel="noopener noreferrer" class="mini-link-btn primary">🌐 번역</a>
-               <a href="${escapeHtml(item.original_url)}" target="_blank" rel="noopener noreferrer" class="mini-link-btn">🔗 원문</a>`
+          ${!isDirectKo
+            ? `<a href="${escapeHtml(item.translated_url)}" target="_blank" rel="noopener noreferrer" class="mini-link-btn primary">🌐 번역</a>`
+            : ''
           }
           <button class="mini-fav-btn ${isBookmarked ? 'active' : ''}" onclick="toggleBookmark('${encodeURIComponent(item.original_url)}')" title="${isBookmarked ? '즐겨찾기 해제' : '즐겨찾기 저장'}" type="button">
             ${isBookmarked ? '❤️' : '🤍'}
@@ -496,10 +481,15 @@ function createNewsRowHTML(item, idx) {
   `;
 }
 
-window.toggleRowDetail = function(idx) {
+window.toggleRowDetail = function(idx, btn) {
   const el = document.getElementById(`detailBox-${idx}`);
   if (!el) return;
-  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+  const isHidden = el.style.display === 'none';
+  el.style.display = isHidden ? 'block' : 'none';
+  if (btn) {
+    const label = btn.textContent.startsWith('원제') ? '원제' : '요약';
+    btn.textContent = isHidden ? `${label} ▴` : `${label} ▾`;
+  }
 };
 
 window.toggleRelatedDrawer = function(idx, btn) {
@@ -940,14 +930,17 @@ function renderBookmarksList() {
           </div>
           <button class="source-delete-btn" onclick="deleteBookmark(${idx})" type="button">🗑️ 삭제</button>
         </div>
-        <h4 class="bookmark-item-title">${escapeHtml(item.title_ko)}</h4>
+        <h4 class="bookmark-item-title">
+          <a href="${escapeHtml(item.original_url)}" target="_blank" rel="noopener noreferrer" title="클릭 시 기사 원문 열기">
+            ${escapeHtml(item.title_ko)}
+          </a>
+        </h4>
         ${hasSummary ? `<div class="bookmark-item-summary">💡 ${escapeHtml(item.summary_ko)}</div>` : ''}
         <div class="bookmark-item-actions">
           <div class="bookmark-links">
-            ${isDirectKo
-              ? `<a href="${escapeHtml(item.original_url)}" target="_blank" rel="noopener noreferrer" class="mini-link-btn primary">📰 원문 ↗</a>`
-              : `<a href="${escapeHtml(item.translated_url)}" target="_blank" rel="noopener noreferrer" class="mini-link-btn primary">🌐 번역본 ↗</a>
-                 <a href="${escapeHtml(item.original_url)}" target="_blank" rel="noopener noreferrer" class="mini-link-btn">🔗 원문 ↗</a>`
+            ${!isDirectKo
+              ? `<a href="${escapeHtml(item.translated_url)}" target="_blank" rel="noopener noreferrer" class="mini-link-btn primary">🌐 번역본 ↗</a>`
+              : ''
             }
           </div>
           <button class="mini-link-btn" onclick="copySingleBookmark(${idx})" type="button">📋 복사</button>
