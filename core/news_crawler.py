@@ -291,7 +291,7 @@ SECTION_DEFINITIONS = {
     },
     "eu_economy": {
         "section_no": 4,
-        "title": "유럽·EU 경제 및 통화정책",
+        "title": "유럽경제 및 통화정책",
         "sub": "ECB, BoE, Eurozone Inflation, Energy & European Markets",
         "icon": "🇪🇺",
     },

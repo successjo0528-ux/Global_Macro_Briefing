@@ -26,7 +26,7 @@ const GROUP_META = {
 const SECTION_SHORT_LABELS = {
   fed_liquidity: '연준/유동성',
   us_economy: '미국경제',
-  eu_economy: '유럽/EU',
+  eu_economy: '유럽경제',
   foreign_flows_korea: '외인/환율',
   korea_economy: '국내경제',
   ai_hegemony: 'AI/반도체'
