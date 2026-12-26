@@ -1,8 +1,8 @@
 {
   "metadata": {
     "title": "글로벌 매크로 & 경제 모닝 브리핑",
-    "updated_at": "2026-12-26 05:02:28",
-    "date_str": "2026년 12월 26일 (토)",
+    "updated_at": "2026-12-27 05:01:34",
+    "date_str": "2026년 12월 27일 (일)",
     "indicator_count": 19,
     "news_count": 30
   },
@@ -34,7 +34,7 @@
         4.33
       ],
       "chart_url": "https://finance.yahoo.com/quote/%5EIRX/",
-      "updated_at": "2026-12-26 05:00:54"
+      "updated_at": "2026-12-27 05:00:40"
     },
     {
       "id": "us10y",
@@ -64,7 +64,7 @@
         5.028
       ],
       "chart_url": "https://finance.yahoo.com/quote/%5ETNX/",
-      "updated_at": "2026-12-26 05:00:54",
+      "updated_at": "2026-12-27 05:00:40",
       "yield_signal": {
         "level": "alert",
         "tag": "🔴 경계 (5.0%+)",
@@ -98,7 +98,7 @@
         5.432
       ],
       "chart_url": "https://finance.yahoo.com/quote/%5ETYX/",
-      "updated_at": "2026-12-26 05:00:55"
+      "updated_at": "2026-12-27 05:00:41"
     },
     {
       "id": "dxy",
@@ -126,7 +126,7 @@
         106.06
       ],
       "chart_url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
-      "updated_at": "2026-12-26 05:00:55"
+      "updated_at": "2026-12-27 05:00:41"
     },
     {
       "id": "usdjpy",
@@ -140,22 +140,21 @@
       "description": "엔 캐리 트레이드 청산 리스크 및 일본은행(BOJ) 통화정책 바로미터",
       "is_core": true,
       "price": 161.8,
-      "previous_close": 161.809,
-      "change": -0.009,
-      "change_percent": -0.01,
+      "previous_close": 161.609,
+      "change": 0.191,
+      "change_percent": 0.12,
       "display_price": "161.80엔",
-      "prev_display": "161.81엔",
-      "status": "down",
+      "prev_display": "161.61엔",
+      "status": "up",
       "data_ok": true,
       "history": [
         161.691,
         161.692,
         161.609,
-        161.809,
-        161.8
+        161.809
       ],
       "chart_url": "https://finance.yahoo.com/quote/JPY%3DX/",
-      "updated_at": "2026-12-26 05:00:55"
+      "updated_at": "2026-12-27 05:00:41"
     },
     {
       "id": "gold",
@@ -183,7 +182,7 @@
         3646.7
       ],
       "chart_url": "https://finance.yahoo.com/quote/GC%3DF/",
-      "updated_at": "2026-12-26 05:00:55"
+      "updated_at": "2026-12-27 05:00:41"
     },
     {
       "id": "wti",
@@ -211,7 +210,7 @@
         80.93
       ],
       "chart_url": "https://finance.yahoo.com/quote/CL%3DF/",
-      "updated_at": "2026-12-26 05:00:55"
+      "updated_at": "2026-12-27 05:00:41"
     },
     {
       "id": "btc",
@@ -224,23 +223,23 @@
       "format": "${:,.0f}",
       "description": "글로벌 위험자산 선호도 및 잉여 유동성 측정 지표",
       "is_core": false,
-      "price": 49443.92,
-      "previous_close": 49187.4961,
-      "change": 256.4239,
-      "change_percent": 0.52,
-      "display_price": "$49,444",
-      "prev_display": "$49,187",
-      "status": "up",
+      "price": 49422.4,
+      "previous_close": 49856.1289,
+      "change": -433.7289,
+      "change_percent": -0.87,
+      "display_price": "$49,422",
+      "prev_display": "$49,856",
+      "status": "down",
       "data_ok": true,
       "history": [
-        44984.3203,
         47983.5195,
         46998.7852,
         49187.4961,
-        49443.9219
+        49856.1289,
+        49422.3984
       ],
       "chart_url": "https://finance.yahoo.com/quote/BTC-USD/",
-      "updated_at": "2026-12-26 05:00:55"
+      "updated_at": "2026-12-27 05:00:41"
     },
     {
       "id": "tga",
@@ -272,7 +271,7 @@
         872.5
       ],
       "chart_url": "https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/operating-cash-balance",
-      "updated_at": "2026-12-26 05:00:55",
+      "updated_at": "2026-12-27 05:00:41",
       "record_date": "2026-12-23"
     },
     {
@@ -302,7 +301,7 @@
         7430.9302
       ],
       "chart_url": "https://finance.yahoo.com/quote/%5EGSPC/",
-      "updated_at": "2026-12-26 05:00:56"
+      "updated_at": "2026-12-27 05:00:42"
     },
     {
       "id": "nasdaq",
@@ -331,7 +330,7 @@
         28003.5098
       ],
       "chart_url": "https://finance.yahoo.com/quote/%5ENDX/",
-      "updated_at": "2026-12-26 05:00:56"
+      "updated_at": "2026-12-27 05:00:42"
     },
     {
       "id": "sox",
@@ -360,7 +359,7 @@
         9743.25
       ],
       "chart_url": "https://finance.yahoo.com/quote/%5ESOX/",
-      "updated_at": "2026-12-26 05:00:56"
+      "updated_at": "2026-12-27 05:00:42"
     },
     {
       "id": "vix",
@@ -388,7 +387,7 @@
         14.82
       ],
       "chart_url": "https://finance.yahoo.com/quote/%5EVIX/",
-      "updated_at": "2026-12-26 05:00:56"
+      "updated_at": "2026-12-27 05:00:42"
     },
     {
       "id": "usdkrw",
@@ -402,11 +401,11 @@
       "format": "{:,.1f}원",
       "description": "원화 가치 및 외국인 수급 핵심 변수 (1년·3년 평균선 비교 제공)",
       "is_core": true,
-      "price": 1332.99,
+      "price": 1332.78,
       "previous_close": 1336.25,
-      "change": -3.26,
-      "change_percent": -0.24,
-      "display_price": "1,333.0원",
+      "change": -3.47,
+      "change_percent": -0.26,
+      "display_price": "1,332.8원",
       "prev_display": "1,336.2원",
       "status": "down",
       "data_ok": true,
@@ -415,10 +414,10 @@
         1331.51,
         1336.33,
         1336.25,
-        1332.99
+        1332.78
       ],
       "chart_url": "https://finance.yahoo.com/quote/KRW%3DX/",
-      "updated_at": "2026-12-26 05:00:56",
+      "updated_at": "2026-12-27 05:00:43",
       "fx_averages": {
         "avg_1y": 1427.4,
         "avg_3y": 1403.2
@@ -451,7 +450,7 @@
         5246.4302
       ],
       "chart_url": "https://finance.yahoo.com/quote/%5EKS11/",
-      "updated_at": "2026-12-26 05:00:57"
+      "updated_at": "2026-12-27 05:00:43"
     },
     {
       "id": "kosdaq",
@@ -480,7 +479,7 @@
         737.23
       ],
       "chart_url": "https://finance.yahoo.com/quote/%5EKQ11/",
-      "updated_at": "2026-12-26 05:00:57"
+      "updated_at": "2026-12-27 05:00:43"
     },
     {
       "id": "kr_bond3y",
@@ -512,7 +511,7 @@
         3.456
       ],
       "chart_url": "https://m.stock.naver.com/marketindex/bond/KR3YT=RR",
-      "updated_at": "2026-12-26 05:00:57",
+      "updated_at": "2026-12-27 05:00:43",
       "record_date": "2026-12-24"
     },
     {
@@ -546,7 +545,7 @@
         3.644
       ],
       "chart_url": "https://m.stock.naver.com/marketindex/bond/KR10YT=RR",
-      "updated_at": "2026-12-26 05:00:58",
+      "updated_at": "2026-12-27 05:00:44",
       "record_date": "2026-12-24",
       "yield_signal": {
         "level": "safe",
@@ -581,10 +580,37 @@
         126.69
       ],
       "chart_url": "https://finance.yahoo.com/quote/EWY/",
-      "updated_at": "2026-12-26 05:00:59"
+      "updated_at": "2026-12-27 05:00:45"
     }
   ],
   "news": [
+    {
+      "source": "아시아경제",
+      "title_ko": "반도체만 축배, 내 지갑은 팍팍…내년 금리는 또 오른다고?[주末머니]",
+      "title_en": "",
+      "summary_ko": "한국 경제가 내년에도 반도체 호황에 힘입어 3%대 중반 성장할 것이란 전망이 나왔다.",
+      "tags": [
+        "#금리",
+        "#AI·반도체",
+        "#관세·지정학"
+      ],
+      "original_url": "https://view.asiae.co.kr/article/2026122319144974795",
+      "translated_url": "https://view.asiae.co.kr/article/2026122319144974795",
+      "category": "ai_hegemony",
+      "section_no": 7,
+      "section_title": "AI 패권 전쟁 & 반도체·전력 인프라 동향",
+      "section_icon": "🤖",
+      "importance_score": 70,
+      "rank_score": 101,
+      "badge_label": "🔥 특급 너울",
+      "badge_class": "tier-swell",
+      "pub_date": "Sat, 26 Dec 2026 07:55:00 +0900",
+      "pub_ts": 1798239300,
+      "pub_kst": "2026-12-26 07:55",
+      "age_hours": 21.1,
+      "related_articles": [],
+      "crawled_at": "2026-12-27 05:01:34"
+    },
     {
       "source": "The Guardian",
       "title_ko": "영국 부동산 시장의 '반쪽 이야기'가 2027년에도 계속될 것으로 예상되는 이유",
@@ -600,66 +626,15 @@
       "section_title": "유럽경제 및 통화정책",
       "section_icon": "🇪🇺",
       "importance_score": 70,
-      "rank_score": 101,
+      "rank_score": 91,
       "badge_label": "🔥 특급 너울",
       "badge_class": "tier-swell",
       "pub_date": "Fri, 25 Dec 2026 13:00:53 GMT",
       "pub_ts": 1798203653,
       "pub_kst": "2026-12-25 22:00",
-      "age_hours": 7.0,
+      "age_hours": 31.0,
       "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:15"
-    },
-    {
-      "source": "파이낸셜뉴스",
-      "title_ko": "\"미국 주식 20% 올라도 본전 못 찾는다?\"…서학개미들에 날아온 1230원의 경고 [머니 시그널]",
-      "title_en": "",
-      "summary_ko": "[파이낸셜뉴스] 미국 주식에 투자해 20%의 수익률을 올렸다. 그런데 막상 원화로 바꿔보니 투자 원금에도 미치지 못한다.",
-      "tags": [
-        "#금리",
-        "#환율·엔화"
-      ],
-      "original_url": "https://www.fnnews.com/news/202612251810321608",
-      "translated_url": "https://www.fnnews.com/news/202612251810321608",
-      "category": "foreign_flows_korea",
-      "section_no": 5,
-      "section_title": "한국 외국인 투자자 수급 및 국내 증시 영향",
-      "section_icon": "🇰🇷",
-      "importance_score": 70,
-      "rank_score": 101,
-      "badge_label": "🔥 특급 너울",
-      "badge_class": "tier-swell",
-      "pub_date": "Fri,25 Dec 2026 18:13:00 +0900",
-      "pub_ts": 1798189980,
-      "pub_kst": "2026-12-25 18:13",
-      "age_hours": 10.8,
-      "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:18"
-    },
-    {
-      "source": "매일경제",
-      "title_ko": "돈 퍼줘도 못 사던 GPU, 이젠 1년 외상까지? … 엔비디아가 삼전닉스에 던진 ‘경고’",
-      "title_en": "",
-      "summary_ko": "미 골드러시 사례가 주는 AI투자 인사이트선금을 쥐여줘도 못 구하던 AI(인공지능) 반도체의 제왕 엔비디아가 최근 기묘한 행보를 보이고 있습니다.",
-      "tags": [
-        "#AI·반도체"
-      ],
-      "original_url": "https://www.mk.co.kr/news/economy/12242401",
-      "translated_url": "https://www.mk.co.kr/news/economy/12242401",
-      "category": "ai_hegemony",
-      "section_no": 7,
-      "section_title": "AI 패권 전쟁 & 반도체·전력 인프라 동향",
-      "section_icon": "🤖",
-      "importance_score": 70,
-      "rank_score": 101,
-      "badge_label": "🔥 특급 너울",
-      "badge_class": "tier-swell",
-      "pub_date": "Fri, 25 Dec 2026 05:00:00 +09:00",
-      "pub_ts": 1798174800,
-      "pub_kst": "2026-12-25 14:00",
-      "age_hours": 15.0,
-      "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:28"
+      "crawled_at": "2026-12-27 05:01:23"
     },
     {
       "source": "OilPrice",
@@ -676,15 +651,15 @@
       "section_title": "미국 경제 관련 주요 뉴스 요약",
       "section_icon": "🇺🇸",
       "importance_score": 70,
-      "rank_score": 91,
+      "rank_score": 86,
       "badge_label": "🔥 특급 너울",
       "badge_class": "tier-swell",
       "pub_date": "Thu, 24 Dec 2026 09:08:00 -0600",
       "pub_ts": 1798124880,
       "pub_kst": "2026-12-25 00:08",
-      "age_hours": 28.9,
+      "age_hours": 52.9,
       "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:11"
+      "crawled_at": "2026-12-27 05:01:21"
     },
     {
       "source": "이데일리",
@@ -707,9 +682,34 @@
       "pub_date": "Thu, 24 Dec 2026 09:42:40 +0900",
       "pub_ts": 1798072960,
       "pub_kst": "2026-12-24 09:42",
-      "age_hours": 43.3,
+      "age_hours": 67.3,
       "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:11"
+      "crawled_at": "2026-12-27 05:01:21"
+    },
+    {
+      "source": "매일경제",
+      "title_ko": "돈 퍼줘도 못 사던 GPU, 이젠 1년 외상까지? … 엔비디아가 삼전닉스에 던진 ‘경고’",
+      "title_en": "",
+      "summary_ko": "미 골드러시 사례가 주는 AI투자 인사이트선금을 쥐여줘도 못 구하던 AI(인공지능) 반도체의 제왕 엔비디아가 최근 기묘한 행보를 보이고 있습니다.",
+      "tags": [
+        "#AI·반도체"
+      ],
+      "original_url": "https://www.mk.co.kr/news/economy/12242401",
+      "translated_url": "https://www.mk.co.kr/news/economy/12242401",
+      "category": "ai_hegemony",
+      "section_no": 7,
+      "section_title": "AI 패권 전쟁 & 반도체·전력 인프라 동향",
+      "section_icon": "🤖",
+      "importance_score": 70,
+      "rank_score": 86,
+      "badge_label": "🔥 특급 너울",
+      "badge_class": "tier-swell",
+      "pub_date": "Fri, 25 Dec 2026 05:00:00 +09:00",
+      "pub_ts": 1798174800,
+      "pub_kst": "2026-12-25 14:00",
+      "age_hours": 39.0,
+      "related_articles": [],
+      "crawled_at": "2026-12-27 05:01:34"
     },
     {
       "source": "이데일리",
@@ -732,34 +732,158 @@
       "pub_date": "Thu, 24 Dec 2026 09:34:03 +0900",
       "pub_ts": 1798072443,
       "pub_kst": "2026-12-24 09:34",
-      "age_hours": 43.4,
+      "age_hours": 67.4,
       "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:28"
+      "crawled_at": "2026-12-27 05:01:34"
     },
     {
       "source": "이데일리",
-      "title_ko": "중국 증시 살리기에 핵심 책임자 회동, IB들은 “내년 최소 15% 반등”",
+      "title_ko": "미중 무역휴전 연장에 반도체 반등 기대…“외국인 수급 주목”",
       "title_en": "",
-      "summary_ko": "중국 중앙은행과 감독 당국이 중국 증시에 대한 유동성 지원 등 조치를 논의했다. 최근 중국 증시가 부진한 흐름을 보이는 가운데 금융시장 정책 담당 수장들의 만남이 어떤 대책을 내놓을지 주목된다.",
+      "summary_ko": "미국과 중국의 무역휴전 연장으로 24일 국내 반도체주가 반등할 것이라는 전망이 나왔다.",
       "tags": [
-        "#증시"
+        "#외국인수급",
+        "#AI·반도체"
       ],
-      "original_url": "http://www.edaily.co.kr/news/newspath.asp?newsid=01640006645682128",
-      "translated_url": "http://www.edaily.co.kr/news/newspath.asp?newsid=01640006645682128",
-      "category": "fed_liquidity",
-      "section_no": 2,
-      "section_title": "연준 정책 및 유동성 동향",
-      "section_icon": "🏛️",
+      "original_url": "http://www.edaily.co.kr/news/newspath.asp?newsid=02709286645681800",
+      "translated_url": "http://www.edaily.co.kr/news/newspath.asp?newsid=02709286645681800",
+      "category": "ai_hegemony",
+      "section_no": 7,
+      "section_title": "AI 패권 전쟁 & 반도체·전력 인프라 동향",
+      "section_icon": "🤖",
+      "importance_score": 70,
+      "rank_score": 86,
+      "badge_label": "🔥 특급 너울",
+      "badge_class": "tier-swell",
+      "pub_date": "Thu, 24 Dec 2026 08:16:49 +0900",
+      "pub_ts": 1798067809,
+      "pub_kst": "2026-12-24 08:16",
+      "age_hours": 68.7,
+      "related_articles": [],
+      "crawled_at": "2026-12-27 05:01:34"
+    },
+    {
+      "source": "파이낸셜뉴스",
+      "title_ko": "퇴직연금 30% 안전자산의 재해석…김태우號 하나운용의 ETF 전략",
+      "title_en": "",
+      "summary_ko": "[파이낸셜뉴스] 퇴직연금감독규정 개정으로 연금 적립금의 30%를 차지하는 이른바 '안전자산' 영역이 자산운용업계의 새로운 경쟁 무대로 떠오르고 있다.",
+      "tags": [],
+      "original_url": "https://www.fnnews.com/news/202612251701075197",
+      "translated_url": "https://www.fnnews.com/news/202612251701075197",
+      "category": "us_economy",
+      "section_no": 3,
+      "section_title": "미국 경제 관련 주요 뉴스 요약",
+      "section_icon": "🇺🇸",
       "importance_score": 50,
       "rank_score": 81,
       "badge_label": "⭐ 주요 파도",
       "badge_class": "tier-wave",
-      "pub_date": "Fri, 25 Dec 2026 16:09:17 +0900",
-      "pub_ts": 1798182557,
-      "pub_kst": "2026-12-25 16:09",
-      "age_hours": 12.9,
+      "pub_date": "Sat,26 Dec 2026 17:39:24 +0900",
+      "pub_ts": 1798274364,
+      "pub_kst": "2026-12-26 17:39",
+      "age_hours": 11.4,
       "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:09"
+      "crawled_at": "2026-12-27 05:01:21"
+    },
+    {
+      "source": "아시아경제",
+      "title_ko": "\"아내는 아직 몰라\"…레버리지로 전세금 날린 직장인의 고백",
+      "title_en": "",
+      "summary_ko": "전세 재계약을 위해 모아둔 4000만원을 주식에 투자했다가 절반 이상을 잃은 30대 직장인의 사연이 알려졌다.",
+      "tags": [],
+      "original_url": "https://view.asiae.co.kr/article/2026122615212596197",
+      "translated_url": "https://view.asiae.co.kr/article/2026122615212596197",
+      "category": "ai_hegemony",
+      "section_no": 7,
+      "section_title": "AI 패권 전쟁 & 반도체·전력 인프라 동향",
+      "section_icon": "🤖",
+      "importance_score": 50,
+      "rank_score": 81,
+      "badge_label": "⭐ 주요 파도",
+      "badge_class": "tier-wave",
+      "pub_date": "Sat, 26 Dec 2026 15:34:50 +0900",
+      "pub_ts": 1798266890,
+      "pub_kst": "2026-12-26 15:34",
+      "age_hours": 13.4,
+      "related_articles": [],
+      "crawled_at": "2026-12-27 05:01:34"
+    },
+    {
+      "source": "매일경제",
+      "title_ko": "“어디서 코스닥 투자했다 말도 못해”...올해 코스피 24%, 코스닥 -20%",
+      "title_en": "",
+      "summary_ko": "정부가 코스닥시장 활성화 대책을 발표한 지 1년이 지났지만 코스피와 코스닥의 수익률 간극은 오히려 벌어지고 있다.",
+      "tags": [
+        "#금리",
+        "#증시"
+      ],
+      "original_url": "https://www.mk.co.kr/news/stock/12243088",
+      "translated_url": "https://www.mk.co.kr/news/stock/12243088",
+      "category": "foreign_flows_korea",
+      "section_no": 5,
+      "section_title": "한국 외국인 투자자 수급 및 국내 증시 영향",
+      "section_icon": "🇰🇷",
+      "importance_score": 45,
+      "rank_score": 76,
+      "badge_label": "⭐ 주요 파도",
+      "badge_class": "tier-wave",
+      "pub_date": "Sat, 26 Dec 2026 06:35:09 +09:00",
+      "pub_ts": 1798266909,
+      "pub_kst": "2026-12-26 15:35",
+      "age_hours": 13.4,
+      "related_articles": [],
+      "crawled_at": "2026-12-27 05:01:29"
+    },
+    {
+      "source": "연합뉴스",
+      "title_ko": "[머니플로우] 앤트로픽 급등에 서학개미도 한주간 3천억원 순매수",
+      "title_en": "",
+      "summary_ko": "26일 한국예탁결제원 증권정보포털 세이브로에 따르면 국내 투자자는 지난 18∼24일(조회일 기준) 앤트로픽을 2억5천875만달러(3천459억원) 순매수했다.",
+      "tags": [
+        "#외국인수급"
+      ],
+      "original_url": "https://www.yna.co.kr/view/AKR20261225048300008",
+      "translated_url": "https://www.yna.co.kr/view/AKR20261225048300008",
+      "category": "foreign_flows_korea",
+      "section_no": 5,
+      "section_title": "한국 외국인 투자자 수급 및 국내 증시 영향",
+      "section_icon": "🇰🇷",
+      "importance_score": 45,
+      "rank_score": 76,
+      "badge_label": "⭐ 주요 파도",
+      "badge_class": "tier-wave",
+      "pub_date": "Sat, 26 Dec 2026 08:00:14 +0900",
+      "pub_ts": 1798239614,
+      "pub_kst": "2026-12-26 08:00",
+      "age_hours": 21.0,
+      "related_articles": [],
+      "crawled_at": "2026-12-27 05:01:31"
+    },
+    {
+      "source": "연합뉴스",
+      "title_ko": "코스피 외국인 비중 8개월만에 최저…새해 다시 돌아올까",
+      "title_en": "",
+      "summary_ko": "26일 한국거래소에 따르면 코스피 기업 시가총액 대비 외국인 보유 비중은 지난 23일 기준 37.27%로, 지난 4월 9일(37.19%) 이후 8개월여 만에 가장 낮았다.",
+      "tags": [
+        "#외국인수급",
+        "#증시"
+      ],
+      "original_url": "https://www.yna.co.kr/view/AKR20261225019100008",
+      "translated_url": "https://www.yna.co.kr/view/AKR20261225019100008",
+      "category": "foreign_flows_korea",
+      "section_no": 5,
+      "section_title": "한국 외국인 투자자 수급 및 국내 증시 영향",
+      "section_icon": "🇰🇷",
+      "importance_score": 45,
+      "rank_score": 76,
+      "badge_label": "⭐ 주요 파도",
+      "badge_class": "tier-wave",
+      "pub_date": "Sat, 26 Dec 2026 07:05:03 +0900",
+      "pub_ts": 1798236303,
+      "pub_kst": "2026-12-26 07:05",
+      "age_hours": 21.9,
+      "related_articles": [],
+      "crawled_at": "2026-12-27 05:01:33"
     },
     {
       "source": "연합인포맥스",
@@ -777,13 +901,13 @@
       "section_title": "미국 경제 관련 주요 뉴스 요약",
       "section_icon": "🇺🇸",
       "importance_score": 50,
-      "rank_score": 81,
+      "rank_score": 66,
       "badge_label": "⭐ 주요 파도",
       "badge_class": "tier-wave",
       "pub_date": "2026-12-25 04:04:03",
       "pub_ts": 1798171443,
       "pub_kst": "2026-12-25 13:04",
-      "age_hours": 15.9,
+      "age_hours": 39.9,
       "related_articles": [
         {
           "source": "연합뉴스",
@@ -792,242 +916,30 @@
           "translated_url": "https://www.yna.co.kr/view/AKR20261225006100072"
         }
       ],
-      "crawled_at": "2026-12-26 05:02:11"
-    },
-    {
-      "source": "이데일리",
-      "title_ko": "디지털자산 사고, 징벌적 제재보단 이용자 보호 설계부터 [기고]",
-      "title_en": "",
-      "summary_ko": "연일 디지털자산기본법 법률안 통과여부가 초미의 관심사다. 가상자산 거래소 대주주 지분 상한, 무과실 손해배상 및 징벌적 제재, 그리고 스테이블코인 발행 제한 등 다양한 우려와 논점들이 즐비하게 나열되고 있다.",
-      "tags": [
-        "#관세·지정학"
-      ],
-      "original_url": "http://www.edaily.co.kr/news/newspath.asp?newsid=01403846645682128",
-      "translated_url": "http://www.edaily.co.kr/news/newspath.asp?newsid=01403846645682128",
-      "category": "eu_economy",
-      "section_no": 4,
-      "section_title": "유럽경제 및 통화정책",
-      "section_icon": "🇪🇺",
-      "importance_score": 50,
-      "rank_score": 81,
-      "badge_label": "⭐ 주요 파도",
-      "badge_class": "tier-wave",
-      "pub_date": "Fri, 25 Dec 2026 09:02:02 +0900",
-      "pub_ts": 1798156922,
-      "pub_kst": "2026-12-25 09:02",
-      "age_hours": 20.0,
-      "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:15"
+      "crawled_at": "2026-12-27 05:01:21"
     },
     {
       "source": "매일경제",
-      "title_ko": "무역휴전 연장 하루만에 파열음 … 美中 반도체 전운",
+      "title_ko": "‘석유 최고가격제’ 고수하던 정부…정유사에 3분기 1조 지급한다",
       "title_en": "",
-      "summary_ko": "미국과 중국이 내년 7월까지 무역휴전에 나서기로 한 지 하루 만에 각각 반도체와 희토류 수출 통제 조치를 꺼내 들며 갈등이 재점화했다.",
-      "tags": [
-        "#한은·국내",
-        "#AI·반도체",
-        "#전력·원자재"
-      ],
-      "original_url": "https://www.mk.co.kr/news/world/12243034",
-      "translated_url": "https://www.mk.co.kr/news/world/12243034",
-      "category": "ai_hegemony",
-      "section_no": 7,
-      "section_title": "AI 패권 전쟁 & 반도체·전력 인프라 동향",
-      "section_icon": "🤖",
-      "importance_score": 50,
-      "rank_score": 81,
-      "badge_label": "⭐ 주요 파도",
-      "badge_class": "tier-wave",
-      "pub_date": "Fri, 25 Dec 2026 17:34:00 +09:00",
-      "pub_ts": 1798220040,
-      "pub_kst": "2026-12-26 02:34",
-      "age_hours": 2.4,
-      "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:28"
-    },
-    {
-      "source": "이데일리",
-      "title_ko": "“5만달러 임박 비트코인…내년 1분기 9만달러까지 상승”",
-      "title_en": "",
-      "summary_ko": "내년 1분기에 비트코인이 9만달러까지 오를 것이란 전망이 제기됐다.",
-      "tags": [
-        "#관세·지정학"
-      ],
-      "original_url": "http://www.edaily.co.kr/news/newspath.asp?newsid=01521926645682128",
-      "translated_url": "http://www.edaily.co.kr/news/newspath.asp?newsid=01521926645682128",
-      "category": "ai_hegemony",
-      "section_no": 7,
-      "section_title": "AI 패권 전쟁 & 반도체·전력 인프라 동향",
-      "section_icon": "🤖",
-      "importance_score": 50,
-      "rank_score": 81,
-      "badge_label": "⭐ 주요 파도",
-      "badge_class": "tier-wave",
-      "pub_date": "Fri, 25 Dec 2026 11:40:47 +0900",
-      "pub_ts": 1798166447,
-      "pub_kst": "2026-12-25 11:40",
-      "age_hours": 17.3,
-      "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:28"
-    },
-    {
-      "source": "연합인포맥스",
-      "title_ko": "'빅쇼트' 버리, 브로드컴 매수… \"매출 초고속 성장 시기 올 것\"",
-      "title_en": "",
-      "summary_ko": "영화 '빅쇼트'의 실제 모델인 헤지펀드 매니저 마이클 버리가 브로드컴(NAS:AVGO)에 대해 매출이 초고속 성장하는 시기가 올 것으로 내다보고 매수를 시작했다.",
+      "summary_ko": "정부가 중동 전쟁으로 석유 판매가에 상한을 두면서 3분기에 발생한 정유사의 손실을 보전하기 위해 1조78억원을 지급하기로 했다.",
       "tags": [],
-      "original_url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451300",
-      "translated_url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451300",
-      "category": "ai_hegemony",
-      "section_no": 7,
-      "section_title": "AI 패권 전쟁 & 반도체·전력 인프라 동향",
-      "section_icon": "🤖",
-      "importance_score": 50,
-      "rank_score": 81,
-      "badge_label": "⭐ 주요 파도",
-      "badge_class": "tier-wave",
-      "pub_date": "2026-12-25 02:39:00",
-      "pub_ts": 1798166340,
-      "pub_kst": "2026-12-25 11:39",
-      "age_hours": 17.4,
-      "related_articles": [
-        {
-          "source": "연합뉴스",
-          "title_ko": "'빅쇼트' 마이클 버리, 엔비디아 팔고 브로드컴 매수",
-          "original_url": "https://www.yna.co.kr/view/AKR20261224104900009",
-          "translated_url": "https://www.yna.co.kr/view/AKR20261224104900009"
-        }
-      ],
-      "crawled_at": "2026-12-26 05:02:28"
-    },
-    {
-      "source": "연합뉴스",
-      "title_ko": "올해 달러 7.9% 뛰었다…4년만 최대 상승률 눈앞",
-      "title_en": "",
-      "summary_ko": "주요 6개국 통화 대비 달러 가치를 나타내는 달러지수(DXY)는 24일(현지시간) 종가 기준 올해 7.9% 상승했다.",
-      "tags": [],
-      "original_url": "https://www.yna.co.kr/view/AKR20261225016900009",
-      "translated_url": "https://www.yna.co.kr/view/AKR20261225016900009",
-      "category": "fed_liquidity",
-      "section_no": 2,
-      "section_title": "연준 정책 및 유동성 동향",
-      "section_icon": "🏛️",
-      "importance_score": 45,
-      "rank_score": 76,
-      "badge_label": "⭐ 주요 파도",
-      "badge_class": "tier-wave",
-      "pub_date": "Fri, 25 Dec 2026 08:59:42 +0900",
-      "pub_ts": 1798156782,
-      "pub_kst": "2026-12-25 08:59",
-      "age_hours": 20.0,
-      "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:09"
-    },
-    {
-      "source": "이데일리",
-      "title_ko": "AI로 뚫린다고? 비트코인 폭락이 던진 질문[기고]",
-      "title_en": "",
-      "summary_ko": "비트코인 가격이 한 달 남짓 사이 절반이 됐다. 지난달 초 8만 달러 안팎이던 가격은 지난 5일 한때 4만1000달러 아래까지 내려갔다.",
-      "tags": [],
-      "original_url": "http://www.edaily.co.kr/news/newspath.asp?newsid=01492406645682128",
-      "translated_url": "http://www.edaily.co.kr/news/newspath.asp?newsid=01492406645682128",
+      "original_url": "https://www.mk.co.kr/news/economy/12242472",
+      "translated_url": "https://www.mk.co.kr/news/economy/12242472",
       "category": "us_economy",
       "section_no": 3,
       "section_title": "미국 경제 관련 주요 뉴스 요약",
       "section_icon": "🇺🇸",
-      "importance_score": 45,
-      "rank_score": 76,
+      "importance_score": 50,
+      "rank_score": 66,
       "badge_label": "⭐ 주요 파도",
       "badge_class": "tier-wave",
-      "pub_date": "Fri, 25 Dec 2026 11:00:02 +0900",
-      "pub_ts": 1798164002,
-      "pub_kst": "2026-12-25 11:00",
-      "age_hours": 18.0,
+      "pub_date": "Thu, 24 Dec 2026 18:01:00 +09:00",
+      "pub_ts": 1798135260,
+      "pub_kst": "2026-12-25 03:01",
+      "age_hours": 50.0,
       "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:12"
-    },
-    {
-      "source": "연합뉴스",
-      "title_ko": "올해 S&P500 기업 자사주 매입 1.2조달러…사상 최대",
-      "title_en": "",
-      "summary_ko": "파이낸셜타임스(FT)는 도이체방크 자료를 인용해 올해 S&P 500 기업들이 자사주 매입에 1조2천억달러(약 1천600조원)를 지출할 것으로 예상된다고 24일(현지시간) 보도했다.",
-      "tags": [
-        "#증시"
-      ],
-      "original_url": "https://www.yna.co.kr/view/AKR20261225015800009",
-      "translated_url": "https://www.yna.co.kr/view/AKR20261225015800009",
-      "category": "us_economy",
-      "section_no": 3,
-      "section_title": "미국 경제 관련 주요 뉴스 요약",
-      "section_icon": "🇺🇸",
-      "importance_score": 45,
-      "rank_score": 76,
-      "badge_label": "⭐ 주요 파도",
-      "badge_class": "tier-wave",
-      "pub_date": "Fri, 25 Dec 2026 08:28:56 +0900",
-      "pub_ts": 1798154936,
-      "pub_kst": "2026-12-25 08:28",
-      "age_hours": 20.5,
-      "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:13"
-    },
-    {
-      "source": "연합인포맥스",
-      "title_ko": "국채선물, 휴장 앞두고 혼조…10년물 10틱↓",
-      "title_en": "",
-      "summary_ko": "국채선물은 야간 거래에서 크리스마스 휴장을 앞두고 혼조세를 나타냈다. 25일 서울채권시장에 따르면 3년 국채선물은 야간 거래에서 전일 주간 거래 종가 대비 1틱 오른 104.18에 마감됐다.",
-      "tags": [
-        "#금리"
-      ],
-      "original_url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451316",
-      "translated_url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451316",
-      "category": "foreign_flows_korea",
-      "section_no": 5,
-      "section_title": "한국 외국인 투자자 수급 및 국내 증시 영향",
-      "section_icon": "🇰🇷",
-      "importance_score": 45,
-      "rank_score": 76,
-      "badge_label": "⭐ 주요 파도",
-      "badge_class": "tier-wave",
-      "pub_date": "2026-12-25 08:09:23",
-      "pub_ts": 1798186163,
-      "pub_kst": "2026-12-25 17:09",
-      "age_hours": 11.9,
-      "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:18"
-    },
-    {
-      "source": "연합인포맥스",
-      "title_ko": "달러-원, 뉴욕장서 1,330원 중반대 거래",
-      "title_en": "",
-      "summary_ko": "달러-원 환율이 뉴욕장에서 1,330원 중반대에 거래됐다. 24일 외환시장에서 달러-원 환율은 오후 9시 13분 현재 전장 대비 4.20원 내린 1,334.70원으로 나타났다.",
-      "tags": [
-        "#환율·엔화"
-      ],
-      "original_url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451296",
-      "translated_url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451296",
-      "category": "foreign_flows_korea",
-      "section_no": 5,
-      "section_title": "한국 외국인 투자자 수급 및 국내 증시 영향",
-      "section_icon": "🇰🇷",
-      "importance_score": 45,
-      "rank_score": 76,
-      "badge_label": "⭐ 주요 파도",
-      "badge_class": "tier-wave",
-      "pub_date": "2026-12-24 23:17:35",
-      "pub_ts": 1798154255,
-      "pub_kst": "2026-12-25 08:17",
-      "age_hours": 20.7,
-      "related_articles": [
-        {
-          "source": "연합뉴스",
-          "title_ko": "원/달러 환율, 연휴 앞두고 1,330원대 중반 하락",
-          "original_url": "https://www.yna.co.kr/view/AKR20261224128000002",
-          "translated_url": "https://www.yna.co.kr/view/AKR20261224128000002"
-        }
-      ],
-      "crawled_at": "2026-12-26 05:02:18"
+      "crawled_at": "2026-12-27 05:01:22"
     },
     {
       "source": "Euronews",
@@ -1044,63 +956,15 @@
       "section_title": "유럽경제 및 통화정책",
       "section_icon": "🇪🇺",
       "importance_score": 50,
-      "rank_score": 71,
+      "rank_score": 66,
       "badge_label": "⭐ 주요 파도",
       "badge_class": "tier-wave",
       "pub_date": "Thu, 24 Dec 2026 18:12:14 +0100",
       "pub_ts": 1798132334,
       "pub_kst": "2026-12-25 02:12",
-      "age_hours": 26.8,
+      "age_hours": 50.8,
       "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:15"
-    },
-    {
-      "source": "아시아경제",
-      "title_ko": "14차 석유 최고가격 동결…정유사 3분기 손실보전금 1조78억원 확정",
-      "title_en": "",
-      "summary_ko": "정부가 석유 최고가격을 현 수준으로 동결하고 국제 석유제품 가격 안정세에 맞춰 제도의 단계적 정상화를 검토한다.",
-      "tags": [],
-      "original_url": "https://view.asiae.co.kr/article/2026122418011774071",
-      "translated_url": "https://view.asiae.co.kr/article/2026122418011774071",
-      "category": "korea_economy",
-      "section_no": 6,
-      "section_title": "국내 경제 관련 주요 뉴스 요약",
-      "section_icon": "📈",
-      "importance_score": 50,
-      "rank_score": 71,
-      "badge_label": "⭐ 주요 파도",
-      "badge_class": "tier-wave",
-      "pub_date": "Thu, 24 Dec 2026 18:01:18 +0900",
-      "pub_ts": 1798102878,
-      "pub_kst": "2026-12-24 18:01",
-      "age_hours": 35.0,
-      "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:26"
-    },
-    {
-      "source": "The Guardian",
-      "title_ko": "산타랠리는 무엇이고 왜 일어나는 걸까요?",
-      "title_en": "What is a Santa rally and why does it happen?",
-      "summary_ko": "크리스마스 이브에 FTSE 100을 사상 최고치로 몰아넣은 효과에 대한 내막 크리스마스 전 마지막 거래일인 크리스마스 이브에 영국 주식 시장은 \"산타 랠리\"로 사상 최고치를 기록했습니다.",
-      "tags": [
-        "#유럽·EU"
-      ],
-      "original_url": "https://www.theguardian.com/business/2026/dec/24/santa-rally-ftse-100-stock-markets",
-      "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//www.theguardian.com/business/2026/dec/24/santa-rally-ftse-100-stock-markets",
-      "category": "eu_economy",
-      "section_no": 4,
-      "section_title": "유럽경제 및 통화정책",
-      "section_icon": "🇪🇺",
-      "importance_score": 45,
-      "rank_score": 66,
-      "badge_label": "⭐ 주요 파도",
-      "badge_class": "tier-wave",
-      "pub_date": "Thu, 24 Dec 2026 13:09:06 GMT",
-      "pub_ts": 1798117746,
-      "pub_kst": "2026-12-24 22:09",
-      "age_hours": 30.9,
-      "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:16"
+      "crawled_at": "2026-12-27 05:01:25"
     },
     {
       "source": "OilPrice",
@@ -1124,20 +988,20 @@
       "pub_date": "Wed, 23 Dec 2026 15:00:00 -0600",
       "pub_ts": 1798059600,
       "pub_kst": "2026-12-24 06:00",
-      "age_hours": 47.0,
+      "age_hours": 71.0,
       "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:18"
+      "crawled_at": "2026-12-27 05:01:26"
     },
     {
-      "source": "매일경제",
-      "title_ko": "외국인 요금은 올리고 홍보비는 줄이고?…부담 확 커지는 미국 관광 [홍키자의 美쿡]",
+      "source": "연합인포맥스",
+      "title_ko": "국채선물, 휴장 앞두고 혼조…10년물 10틱↓",
       "title_en": "",
-      "summary_ko": "국립공원 할증, 새해부터 가족 넷이면 1,200달러미국 애리조나주 그랜드캐니언 국립공원 남쪽 입구.",
+      "summary_ko": "국채선물은 야간 거래에서 크리스마스 휴장을 앞두고 혼조세를 나타냈다. 25일 서울채권시장에 따르면 3년 국채선물은 야간 거래에서 전일 주간 거래 종가 대비 1틱 오른 104.18에 마감됐다.",
       "tags": [
-        "#외국인수급"
+        "#금리"
       ],
-      "original_url": "https://www.mk.co.kr/news/world/12242586",
-      "translated_url": "https://www.mk.co.kr/news/world/12242586",
+      "original_url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451316",
+      "translated_url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451316",
       "category": "foreign_flows_korea",
       "section_no": 5,
       "section_title": "한국 외국인 투자자 수급 및 국내 증시 영향",
@@ -1146,38 +1010,291 @@
       "rank_score": 66,
       "badge_label": "⭐ 주요 파도",
       "badge_class": "tier-wave",
-      "pub_date": "Thu, 24 Dec 2026 18:29:32 +09:00",
-      "pub_ts": 1798136972,
-      "pub_kst": "2026-12-25 03:29",
-      "age_hours": 25.5,
+      "pub_date": "2026-12-25 08:09:23",
+      "pub_ts": 1798186163,
+      "pub_kst": "2026-12-25 17:09",
+      "age_hours": 35.9,
       "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:18"
+      "crawled_at": "2026-12-27 05:01:33"
+    },
+    {
+      "source": "아시아경제",
+      "title_ko": "14차 석유 최고가격 동결…정유사 3분기 손실보전금 1조78억원 확정",
+      "title_en": "",
+      "summary_ko": "정부가 석유 최고가격을 현 수준으로 동결하고 국제 석유제품 가격 안정세에 맞춰 제도의 단계적 정상화를 검토한다.",
+      "tags": [],
+      "original_url": "https://view.asiae.co.kr/article/2026122418011774071",
+      "translated_url": "https://view.asiae.co.kr/article/2026122418011774071",
+      "category": "korea_economy",
+      "section_no": 6,
+      "section_title": "국내 경제 관련 주요 뉴스 요약",
+      "section_icon": "📈",
+      "importance_score": 50,
+      "rank_score": 66,
+      "badge_label": "⭐ 주요 파도",
+      "badge_class": "tier-wave",
+      "pub_date": "Thu, 24 Dec 2026 18:01:18 +0900",
+      "pub_ts": 1798102878,
+      "pub_kst": "2026-12-24 18:01",
+      "age_hours": 59.0,
+      "related_articles": [],
+      "crawled_at": "2026-12-27 05:01:33"
     },
     {
       "source": "연합뉴스",
-      "title_ko": "[표] 주간 코스닥 기관 순매수도 상위종목",
+      "title_ko": "올해 달러 7.9% 뛰었다…4년만 최대 상승률 눈앞",
       "title_en": "",
-      "summary_ko": "",
+      "summary_ko": "주요 6개국 통화 대비 달러 가치를 나타내는 달러지수(DXY)는 24일(현지시간) 종가 기준 올해 7.9% 상승했다.",
+      "tags": [],
+      "original_url": "https://www.yna.co.kr/view/AKR20261225016900009",
+      "translated_url": "https://www.yna.co.kr/view/AKR20261225016900009",
+      "category": "fed_liquidity",
+      "section_no": 2,
+      "section_title": "연준 정책 및 유동성 동향",
+      "section_icon": "🏛️",
+      "importance_score": 45,
+      "rank_score": 61,
+      "badge_label": "⭐ 주요 파도",
+      "badge_class": "tier-wave",
+      "pub_date": "Fri, 25 Dec 2026 08:59:42 +0900",
+      "pub_ts": 1798156782,
+      "pub_kst": "2026-12-25 08:59",
+      "age_hours": 44.0,
+      "related_articles": [],
+      "crawled_at": "2026-12-27 05:01:17"
+    },
+    {
+      "source": "The Guardian",
+      "title_ko": "산타랠리는 무엇이고 왜 일어나는 걸까요?",
+      "title_en": "What is a Santa rally and why does it happen?",
+      "summary_ko": "크리스마스 이브에 FTSE 100을 사상 최고치로 몰아넣은 효과에 대한 내막 크리스마스 전 마지막 거래일인 크리스마스 이브에 영국 주식 시장은 \"산타 랠리\"로 사상 최고치를 기록했습니다.",
       "tags": [
-        "#외국인수급",
-        "#증시"
+        "#유럽·EU"
       ],
-      "original_url": "https://www.yna.co.kr/view/AKR20261224161100008",
-      "translated_url": "https://www.yna.co.kr/view/AKR20261224161100008",
+      "original_url": "https://www.theguardian.com/business/2026/dec/24/santa-rally-ftse-100-stock-markets",
+      "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//www.theguardian.com/business/2026/dec/24/santa-rally-ftse-100-stock-markets",
+      "category": "eu_economy",
+      "section_no": 4,
+      "section_title": "유럽경제 및 통화정책",
+      "section_icon": "🇪🇺",
+      "importance_score": 45,
+      "rank_score": 61,
+      "badge_label": "⭐ 주요 파도",
+      "badge_class": "tier-wave",
+      "pub_date": "Thu, 24 Dec 2026 13:09:06 GMT",
+      "pub_ts": 1798117746,
+      "pub_kst": "2026-12-24 22:09",
+      "age_hours": 54.9,
+      "related_articles": [],
+      "crawled_at": "2026-12-27 05:01:29"
+    },
+    {
+      "source": "연합인포맥스",
+      "title_ko": "달러-원, 뉴욕장서 1,330원 중반대 거래",
+      "title_en": "",
+      "summary_ko": "달러-원 환율이 뉴욕장에서 1,330원 중반대에 거래됐다. 24일 외환시장에서 달러-원 환율은 오후 9시 13분 현재 전장 대비 4.20원 내린 1,334.70원으로 나타났다.",
+      "tags": [
+        "#환율·엔화"
+      ],
+      "original_url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451296",
+      "translated_url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451296",
       "category": "foreign_flows_korea",
       "section_no": 5,
       "section_title": "한국 외국인 투자자 수급 및 국내 증시 영향",
       "section_icon": "🇰🇷",
       "importance_score": 45,
-      "rank_score": 66,
+      "rank_score": 61,
       "badge_label": "⭐ 주요 파도",
       "badge_class": "tier-wave",
-      "pub_date": "Thu, 24 Dec 2026 18:36:26 +0900",
-      "pub_ts": 1798104986,
-      "pub_kst": "2026-12-24 18:36",
-      "age_hours": 34.4,
+      "pub_date": "2026-12-24 23:17:35",
+      "pub_ts": 1798154255,
+      "pub_kst": "2026-12-25 08:17",
+      "age_hours": 44.7,
+      "related_articles": [
+        {
+          "source": "연합뉴스",
+          "title_ko": "원/달러 환율, 연휴 앞두고 1,330원대 중반 하락",
+          "original_url": "https://www.yna.co.kr/view/AKR20261224128000002",
+          "translated_url": "https://www.yna.co.kr/view/AKR20261224128000002"
+        }
+      ],
+      "crawled_at": "2026-12-27 05:01:33"
+    },
+    {
+      "source": "Financial Times",
+      "title_ko": "전 세계 실질 주택 가격은 2008년 이후 가장 긴 연속 하락세를 보이고 있습니다.",
+      "title_en": "Global real house prices suffer longest losing streak since 2008",
+      "summary_ko": "이자율 상승과 가계 예산의 부담은 많은 국가의 부동산 시장에 압력을 가해 왔습니다.",
+      "tags": [],
+      "original_url": "https://www.ft.com/content/0ab543a7-7afb-4aa5-b743-95408def1759?syn-25a6b1a6=1",
+      "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//www.ft.com/content/0ab543a7-7afb-4aa5-b743-95408def1759%3Fsyn-25a6b1a6%3D1",
+      "category": "fed_liquidity",
+      "section_no": 2,
+      "section_title": "연준 정책 및 유동성 동향",
+      "section_icon": "🏛️",
+      "importance_score": 25,
+      "rank_score": 56,
+      "badge_label": "📌 체크",
+      "badge_class": "tier-check",
+      "pub_date": "Sat, 26 Dec 2026 14:00:09 GMT",
+      "pub_ts": 1798293609,
+      "pub_kst": "2026-12-26 23:00",
+      "age_hours": 6.0,
       "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:26"
+      "crawled_at": "2026-12-27 05:01:18"
+    },
+    {
+      "source": "매일경제",
+      "title_ko": "“100년 만에 독일 추월”…영국, 2044년 유럽 최대 경제국 되나",
+      "title_en": "",
+      "summary_ko": "영국이 독일을 제치고 2044년 유럽 최대 경제국으로 등극할 것이라는 전망이 나와 눈길을 끈다.",
+      "tags": [
+        "#유럽·EU"
+      ],
+      "original_url": "https://www.mk.co.kr/news/world/12243297",
+      "translated_url": "https://www.mk.co.kr/news/world/12243297",
+      "category": "eu_economy",
+      "section_no": 4,
+      "section_title": "유럽경제 및 통화정책",
+      "section_icon": "🇪🇺",
+      "importance_score": 25,
+      "rank_score": 56,
+      "badge_label": "📌 체크",
+      "badge_class": "tier-check",
+      "pub_date": "Sat, 26 Dec 2026 20:17:17 +09:00",
+      "pub_ts": 1798316237,
+      "pub_kst": "2026-12-27 05:17",
+      "age_hours": 0.0,
+      "related_articles": [],
+      "crawled_at": "2026-12-27 05:01:29"
+    },
+    {
+      "source": "매일경제",
+      "title_ko": "李 대통령, 국힘 향해 “춘천은 되고 세종은 안되는 이유 궁금”",
+      "title_en": "",
+      "summary_ko": "이재명 대통령은 26일 “한국은행 춘천 이전을 공약했던 국민의힘이 이번 세종 이전은 극력 반대하고 있다”고 밝혔다.",
+      "tags": [
+        "#한은·국내"
+      ],
+      "original_url": "https://www.mk.co.kr/news/economy/12243196",
+      "translated_url": "https://www.mk.co.kr/news/economy/12243196",
+      "category": "korea_economy",
+      "section_no": 6,
+      "section_title": "국내 경제 관련 주요 뉴스 요약",
+      "section_icon": "📈",
+      "importance_score": 25,
+      "rank_score": 56,
+      "badge_label": "📌 체크",
+      "badge_class": "tier-check",
+      "pub_date": "Sat, 26 Dec 2026 15:48:10 +09:00",
+      "pub_ts": 1798300090,
+      "pub_kst": "2026-12-27 00:48",
+      "age_hours": 4.2,
+      "related_articles": [],
+      "crawled_at": "2026-12-27 05:01:33"
+    },
+    {
+      "source": "아시아경제",
+      "title_ko": "예보 노조, 공공기관 지방이전 공개토론회 요청",
+      "title_en": "",
+      "summary_ko": "예금보험공사 노동조합이 26일 정부의 2차 공공기관 지방 이전 기준과 절차, 정책 효과 등에 대한 공개토론회를 요청했다.",
+      "tags": [],
+      "original_url": "https://view.asiae.co.kr/article/2026122618030470796",
+      "translated_url": "https://view.asiae.co.kr/article/2026122618030470796",
+      "category": "korea_economy",
+      "section_no": 6,
+      "section_title": "국내 경제 관련 주요 뉴스 요약",
+      "section_icon": "📈",
+      "importance_score": 25,
+      "rank_score": 56,
+      "badge_label": "📌 체크",
+      "badge_class": "tier-check",
+      "pub_date": "Sat, 26 Dec 2026 18:03:04 +0900",
+      "pub_ts": 1798275784,
+      "pub_kst": "2026-12-26 18:03",
+      "age_hours": 11.0,
+      "related_articles": [],
+      "crawled_at": "2026-12-27 05:01:33"
+    },
+    {
+      "source": "연합인포맥스",
+      "title_ko": "고물가·고금리에 사라진 연말 특수…12월 숙박음식 카드이용액 급감",
+      "title_en": "",
+      "summary_ko": "정부가 최근 소비 회복세가 주춤하다는 평가를 내놓은 가운데 이달 들어 대표적인 내수 업종인 숙박·음식점업의 신용카드 이용액의 감소 폭이 커진 것으로 나타났다.",
+      "tags": [
+        "#금리",
+        "#물가"
+      ],
+      "original_url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451336",
+      "translated_url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451336",
+      "category": "korea_economy",
+      "section_no": 6,
+      "section_title": "국내 경제 관련 주요 뉴스 요약",
+      "section_icon": "📈",
+      "importance_score": 25,
+      "rank_score": 56,
+      "badge_label": "📌 체크",
+      "badge_class": "tier-check",
+      "pub_date": "2026-12-26 07:17:00",
+      "pub_ts": 1798269420,
+      "pub_kst": "2026-12-26 16:17",
+      "age_hours": 12.7,
+      "related_articles": [],
+      "crawled_at": "2026-12-27 05:01:33"
+    },
+    {
+      "source": "매일경제",
+      "title_ko": "“한국은 인구감소 걱정할 필요 없다”…닥터둠의 ‘장미빛 전망’",
+      "title_en": "",
+      "summary_ko": "2026년 한 해를 관통한 이슈인 인공지능(AI) 투자 논란에 전 세계를 다시 지정학적 소용돌이로 몰아넣은 이란 전쟁, 하반기부터 고금리 공포를 몰고온 연방준비제도(연준·Fed)의 금리 인상까지.",
+      "tags": [
+        "#연준",
+        "#금리",
+        "#AI·반도체"
+      ],
+      "original_url": "https://www.mk.co.kr/news/economy/12243086",
+      "translated_url": "https://www.mk.co.kr/news/economy/12243086",
+      "category": "korea_economy",
+      "section_no": 6,
+      "section_title": "국내 경제 관련 주요 뉴스 요약",
+      "section_icon": "📈",
+      "importance_score": 25,
+      "rank_score": 56,
+      "badge_label": "📌 체크",
+      "badge_class": "tier-check",
+      "pub_date": "Sat, 26 Dec 2026 06:23:47 +09:00",
+      "pub_ts": 1798266227,
+      "pub_kst": "2026-12-26 15:23",
+      "age_hours": 13.6,
+      "related_articles": [],
+      "crawled_at": "2026-12-27 05:01:33"
+    },
+    {
+      "source": "CNBC",
+      "title_ko": "금은 연준의 금리 인상 우려로 3주 연속 하락세로 향함",
+      "title_en": "Gold heads for third straight weekly loss on Fed rate hike concerns",
+      "summary_ko": "",
+      "tags": [
+        "#연준",
+        "#금리",
+        "#전력·원자재"
+      ],
+      "original_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPT1Q5MHIycmMtdDdYcWY5RVNBNlhMWmlRWWdDMmZ4UW5YMVlNc3FoWnZCVjVUajFuWm0yQml0MWFxRWtZQWZSWXVDejh4S1B1QV9rTGtDa3VRdHVHVWV2WHFDdloxaFhkSzRuMDRXT1pralVCekVQREQwWUU3bGxlbl9n0gGHAUFVX3lxTFBUVWEtb01HaTVoOFhaeTZjSHlHUjRhcFNtbGVIWUgyeENqc3JnVjNEOGdzWDlZYzFldEEyckRweEViMXMxOUY5RGtFc090SG9uRzdXVWoxUXc5emZiaFlWTWpsT2N4ZW5tVXd3cDRuZ19zbzUzTXVVY05zWlF1MDZLTk9TZUVQSQ?oc=5",
+      "translated_url": "https://translate.google.com/translate?sl=auto&tl=ko&u=https%3A//news.google.com/rss/articles/CBMiggFBVV95cUxPT1Q5MHIycmMtdDdYcWY5RVNBNlhMWmlRWWdDMmZ4UW5YMVlNc3FoWnZCVjVUajFuWm0yQml0MWFxRWtZQWZSWXVDejh4S1B1QV9rTGtDa3VRdHVHVWV2WHFDdloxaFhkSzRuMDRXT1pralVCekVQREQwWUU3bGxlbl9n0gGHAUFVX3lxTFBUVWEtb01HaTVoOFhaeTZjSHlHUjRhcFNtbGVIWUgyeENqc3JnVjNEOGdzWDlZYzFldEEyckRweEViMXMxOUY5RGtFc090SG9uRzdXVWoxUXc5emZiaFlWTWpsT2N4ZW5tVXd3cDRuZ19zbzUzTXVVY05zWlF1MDZLTk9TZUVQSQ%3Foc%3D5",
+      "category": "fed_liquidity",
+      "section_no": 2,
+      "section_title": "연준 정책 및 유동성 동향",
+      "section_icon": "🏛️",
+      "importance_score": 45,
+      "rank_score": 45,
+      "badge_label": "⭐ 주요 파도",
+      "badge_class": "tier-wave",
+      "pub_date": "Thu, 24 Dec 2026 04:29:00 GMT",
+      "pub_ts": 1798086540,
+      "pub_kst": "2026-12-24 13:29",
+      "age_hours": 63.5,
+      "related_articles": [],
+      "crawled_at": "2026-12-27 05:01:19"
     },
     {
       "source": "연합인포맥스",
@@ -1194,138 +1311,19 @@
       "section_title": "연준 정책 및 유동성 동향",
       "section_icon": "🏛️",
       "importance_score": 25,
-      "rank_score": 56,
+      "rank_score": 41,
       "badge_label": "📌 체크",
       "badge_class": "tier-check",
       "pub_date": "2026-12-25 00:35:52",
       "pub_ts": 1798158952,
       "pub_kst": "2026-12-25 09:35",
-      "age_hours": 19.4,
+      "age_hours": 43.4,
       "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:10"
-    },
-    {
-      "source": "매일경제",
-      "title_ko": "“40억 건물주도 은퇴가 두렵다”…부동산 부자들이 뒤늦게 후회하는 이유",
-      "title_en": "",
-      "summary_ko": "평생 부동산 투자로 재산을 불린 자산가들이 정작 은퇴 뒤에는 관리와 처분 문제로 골머리를 앓는다는 지적이 나왔다.",
-      "tags": [],
-      "original_url": "https://www.mk.co.kr/news/realestate/12242785",
-      "translated_url": "https://www.mk.co.kr/news/realestate/12242785",
-      "category": "korea_economy",
-      "section_no": 6,
-      "section_title": "국내 경제 관련 주요 뉴스 요약",
-      "section_icon": "📈",
-      "importance_score": 25,
-      "rank_score": 56,
-      "badge_label": "📌 체크",
-      "badge_class": "tier-check",
-      "pub_date": "Fri, 25 Dec 2026 13:46:32 +09:00",
-      "pub_ts": 1798206392,
-      "pub_kst": "2026-12-25 22:46",
-      "age_hours": 6.2,
-      "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:27"
-    },
-    {
-      "source": "연합인포맥스",
-      "title_ko": "국민연금 내년 국내주식 투자상한 28.8%→26.8% 축소",
-      "title_en": "",
-      "summary_ko": "국민연금공단이 내년 국내주식 투자 한도를 축소 조정한다. 25일 국민연금 기금운용위원회는 전일 2026년 9차 기금운용위원회 회의를 열고 내년부터 한시적인 전략적자산배분(SAA) 확대 조치를 종료한다고 밝혔다.",
-      "tags": [],
-      "original_url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451329",
-      "translated_url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451329",
-      "category": "korea_economy",
-      "section_no": 6,
-      "section_title": "국내 경제 관련 주요 뉴스 요약",
-      "section_icon": "📈",
-      "importance_score": 25,
-      "rank_score": 56,
-      "badge_label": "📌 체크",
-      "badge_class": "tier-check",
-      "pub_date": "2026-12-25 12:59:32",
-      "pub_ts": 1798203572,
-      "pub_kst": "2026-12-25 21:59",
-      "age_hours": 7.0,
-      "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:27"
-    },
-    {
-      "source": "연합인포맥스",
-      "title_ko": "일본 12월 근원 도쿄 CPI 전년비 3.1%↑…예상치 3.2%↑ 하회",
-      "title_en": "",
-      "summary_ko": "일본 도쿄 지역의 12월 근원 소비자물가지수(CPI) 상승률이 시장 예상치를 소폭 하회했다.",
-      "tags": [
-        "#물가"
-      ],
-      "original_url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451326",
-      "translated_url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451326",
-      "category": "korea_economy",
-      "section_no": 6,
-      "section_title": "국내 경제 관련 주요 뉴스 요약",
-      "section_icon": "📈",
-      "importance_score": 25,
-      "rank_score": 56,
-      "badge_label": "📌 체크",
-      "badge_class": "tier-check",
-      "pub_date": "2026-12-25 12:17:01",
-      "pub_ts": 1798201021,
-      "pub_kst": "2026-12-25 21:17",
-      "age_hours": 7.7,
-      "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:27"
-    },
-    {
-      "source": "연합뉴스",
-      "title_ko": "與, '세종 이전 반발' 한은 노사에 \"무엇 지키기 위해 죽창 드나\"",
-      "title_en": "",
-      "summary_ko": "박성준 수석대변인은 이날 서면 브리핑에서 \"지키고자 하는 것이 중앙은행의 정책적 독립성인가, 소재지인가\"라며 이같이 반문했다.",
-      "tags": [],
-      "original_url": "https://www.yna.co.kr/view/AKR20261225047800001",
-      "translated_url": "https://www.yna.co.kr/view/AKR20261225047800001",
-      "category": "korea_economy",
-      "section_no": 6,
-      "section_title": "국내 경제 관련 주요 뉴스 요약",
-      "section_icon": "📈",
-      "importance_score": 25,
-      "rank_score": 56,
-      "badge_label": "📌 체크",
-      "badge_class": "tier-check",
-      "pub_date": "Fri, 25 Dec 2026 17:01:33 +0900",
-      "pub_ts": 1798185693,
-      "pub_kst": "2026-12-25 17:01",
-      "age_hours": 12.0,
-      "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:28"
-    },
-    {
-      "source": "매일경제",
-      "title_ko": "[속보] 美 11월 PCE 물가 전년 대비 3.8%↑…예상치 상회",
-      "title_en": "",
-      "summary_ko": "미국의 물가 상승세가 시장의 예상보다 강했던 것으로 나타났다.",
-      "tags": [
-        "#물가"
-      ],
-      "original_url": "https://www.mk.co.kr/news/world/12241763",
-      "translated_url": "https://www.mk.co.kr/news/world/12241763",
-      "category": "fed_liquidity",
-      "section_no": 2,
-      "section_title": "연준 정책 및 유동성 동향",
-      "section_icon": "🏛️",
-      "importance_score": 25,
-      "rank_score": 41,
-      "badge_label": "📌 체크",
-      "badge_class": "tier-check",
-      "pub_date": "Wed, 23 Dec 2026 22:36:14 +09:00",
-      "pub_ts": 1798065374,
-      "pub_kst": "2026-12-24 07:36",
-      "age_hours": 45.4,
-      "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:10"
+      "crawled_at": "2026-12-27 05:01:19"
     },
     {
       "source": "CNBC",
-      "title_ko": "비트코인의 4년 주기는 금리 인상, 양자 우려가 제도적 수요에 도전하면서 2027년에 큰 시험대에 직면합니다.",
+      "title_ko": "비트코인의 4년 주기는 금리 인상과 양자 우려가 제도적 수요에 도전하면서 2027년에 큰 시험대에 직면하게 됩니다.",
       "title_en": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
       "summary_ko": "비트코인의 4년 주기는 투자자들이 반등 가능성, 연준 금리 인상에 대한 베팅, 양자 컴퓨팅에 대한 우려로 인해 2027년에 시험대에 직면하게 됩니다.",
       "tags": [
@@ -1345,9 +1343,9 @@
       "pub_date": "Wed, 23 Dec 2026 21:02:02 GMT",
       "pub_ts": 1798059722,
       "pub_kst": "2026-12-24 06:02",
-      "age_hours": 47.0,
+      "age_hours": 71.0,
       "related_articles": [],
-      "crawled_at": "2026-12-26 05:02:11"
+      "crawled_at": "2026-12-27 05:01:20"
     }
   ]
 }
